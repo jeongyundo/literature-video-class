@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>문학과 영상의 형상화 방법 장면 탐험</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap">
+<style>
+/* Layout: 장면 목록 | 밤 공원 무대(질문·그림·자막·조작) | 쉬운 문장·원문·낱말. 좁으면 목록이 위로, 자료가 아래로 내려간다. */
+:root{
+  --bg:#eceff6; --surface:#ffffff; --ink:#141a2d; --muted:#596181; --line:#d6dbe8;
+  --accent:#2a61d6; --accent-ink:#ffffff; --hot:#c95f17; --meta:#6a4bd0; --ok:#12805a; --bad:#bf3a31;
+  --mark:#ffe1c2; --chip:#e2e7f3; --stage:#090e21; --stage-2:#141c3c;
+  --ex:#150b29; --ex-2:#2c1852; --exb:#7a4fd6;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Nanum Myeongjo","AppleMyungjo",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48;
+  --accent:#6ea4ff; --accent-ink:#0a0e1b; --hot:#ff9a3c; --meta:#b28cff; --ok:#3fcf92; --bad:#ff6f61;
+  --mark:#4c3217; --chip:#1c2540; --stage:#060a18; --stage-2:#111934; --ex:#100720; --ex-2:#26144a; --exb:#b892ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48;
+  --accent:#6ea4ff; --accent-ink:#0a0e1b; --hot:#ff9a3c; --meta:#b28cff; --ok:#3fcf92; --bad:#ff6f61;
+  --mark:#4c3217; --chip:#1c2540; --stage:#060a18; --stage-2:#111934; --ex:#100720; --ex-2:#26144a; --exb:#b892ff; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{max-width:1440px;margin:0 auto 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:800;font-size:24px;letter-spacing:-.01em}
+.brand small{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--muted);margin-left:10px;letter-spacing:0}
+.count{font-family:var(--mono);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.app{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:184px minmax(0,1fr) 320px;gap:18px;align-items:start}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav button{width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;display:flex;gap:10px;align-items:baseline;color:var(--muted)}
+nav button .n{font-family:var(--mono);font-size:12px;width:20px;font-variant-numeric:tabular-nums}
+nav button:hover{background:var(--chip);color:var(--ink)}
+nav button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+nav button.done .n::after{content:"✓";margin-left:2px;color:var(--ok)}
+nav button[aria-current="true"].done .n::after{color:inherit}
+main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.qhead{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--hot)}
+h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(21px,2.4vw,28px);line-height:1.35;text-wrap:balance}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,var(--stage-2),var(--stage));aspect-ratio:800/480;max-width:100%}
+.stage svg{display:block;width:100%;height:100%}
+.stage.ex{background:radial-gradient(120% 90% at 30% 20%,var(--ex-2),var(--ex))}
+.stage svg text{font-family:var(--sans)}
+.tagline{margin-left:auto;font-size:12px;color:var(--muted)}
+.capbar{display:flex;flex-direction:column;gap:4px;min-height:58px}
+#cap{margin:0;font-size:19px;font-weight:600;line-height:1.45}
+#note{margin:0;font-size:14px;color:var(--muted)}
+#say{margin:0;display:flex;gap:8px;align-items:baseline;font-size:16px;font-weight:600;line-height:1.45}
+#say b{flex:none;font-size:12px;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor}
+#say span{color:var(--ink)}
+.say-m{color:var(--accent)} .say-a{color:var(--hot)} .say-q{color:var(--meta)} .say-p{color:var(--muted)}
+#note.bad{color:var(--bad)} #note.good{color:var(--ok)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)} .dots i.now{background:var(--hot);transform:scale(1.25)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:-4px}
+.tools .btn{padding:6px 12px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.controls .ask{width:100%;font-size:16px;font-weight:600;margin:0}
+.controls .btn.primary{width:100%;padding:15px 18px;font-size:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.controls .btn.primary small{font-family:var(--mono);font-size:13px;font-weight:500;opacity:.8}
+.controls .btn.choice{flex:1 1 220px;padding:14px 16px;font-size:17px;border-width:2px;border-radius:12px}
+.quiz h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.pager .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:10px;font-weight:500}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.choice{border-color:var(--accent);color:var(--accent);background:var(--surface);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.spacer{flex:1}
+.final{border:1px dashed var(--accent);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.final b{display:block;font-size:12px;color:var(--accent);letter-spacing:.06em;margin-bottom:2px}
+.final p{margin:0;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.5}
+.final .nx{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--muted);margin-top:6px}
+aside{min-width:0;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h2,.panel summary{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+details.panel summary{cursor:pointer;list-style:none;margin:0}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary::after{content:"▾";float:right}
+details.panel:not([open]) summary::after{content:"▸"}
+details.panel[open] summary{margin-bottom:8px}
+.role{font-weight:700;font-size:16px;margin:0}
+.goal{margin:4px 0 0;color:var(--muted);font-size:14px}
+blockquote{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.85}
+blockquote mark{background:var(--mark);color:inherit;padding:1px 2px;border-radius:3px;font-weight:700}
+blockquote u{text-decoration-color:var(--muted);text-underline-offset:3px}
+.link{border:0;background:none;padding:0;margin-top:8px;color:var(--accent);font-weight:600;font-size:14px}
+.qq{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 11px}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.opts button.used{opacity:.4}
+.picked{min-height:22px;font-size:14px;margin:0 0 8px;color:var(--accent);font-weight:600}
+.fb{margin:10px 0 0;font-size:14px}
+.fb.good{color:var(--ok)} .fb.bad{color:var(--bad)}
+.easy p{margin:0 0 9px;font-size:14.5px;line-height:1.6}
+.easy p:last-child{margin:0}
+.easy p b{display:block;font-size:13px;color:var(--accent)}
+.pager{max-width:1440px;margin:16px auto 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pager .hint{flex:1;min-width:0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:1120px){
+  .app{grid-template-columns:minmax(0,1fr) 300px}
+  nav{grid-column:1/-1;overflow-x:auto}
+  nav ol{flex-direction:row;gap:4px;padding-bottom:4px}
+  nav button{white-space:nowrap;width:auto}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  #cap{font-size:17px}
+  .pager .hint{order:3;width:100%;flex-basis:100%}
+}
+.band{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13px;color:var(--muted)}
+.band span{padding:3px 10px;border-radius:999px;background:var(--chip)}
+.band span.past{color:var(--ink)}
+.band span.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.band i{font-style:normal;opacity:.6}
+.controls .btn.ex{width:100%;padding:14px 18px;font-size:17px;border-radius:12px;border:2px solid var(--exb);color:var(--exb);background:var(--surface);font-weight:700;text-align:left}
+.ez p{margin:0 0 10px;font-size:15px;line-height:1.65}
+.ez p:last-child{margin:0}
+.ez .es{margin:0 0 10px}.ez .es:last-child{margin:0}.ez .es p{margin:0}
+.ez p b{color:var(--accent);margin-right:6px;font-family:var(--mono)}
+.ez .cut{display:block;margin-top:2px;font-size:13px}
+.ez .cutt{display:block;margin-top:4px;padding:6px 9px;border-radius:8px;background:var(--chip);color:var(--ink);font-size:13.5px}
+.map{width:100%;border-collapse:collapse;font-size:14px}
+.map td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+.map td:nth-child(2){width:24px;text-align:center;color:var(--muted)}
+.map td:first-child{color:var(--exb);font-weight:600}
+/* 칠판: 페이지 위 투명한 판 + 아래쪽 도구 막대 */
+.topr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end}
+#bBoard{padding:6px 12px;font-size:14px;font-weight:600}
+#bBoard[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:var(--accent-ink)}
+#board{position:fixed;left:0;top:0;width:100%;height:100%;z-index:40;touch-action:none;cursor:crosshair}
+.boardbar{position:fixed;z-index:41;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(10,14,30,.22)}
+.boardbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:7px 11px;font-size:14px;font-weight:600}
+.boardbar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.boardbar .sw{display:flex;gap:6px;padding:0 4px}
+.boardbar .sw button{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.boardbar .sw button[aria-pressed="true"]{background:var(--c);border-color:var(--ink);outline:3px solid var(--accent);outline-offset:2px}
+body.board-on{padding-bottom:120px}
+@media (max-width:760px){body.board-on{padding-bottom:200px}}
+/* 수업 연결: 상태 칩 · 알림 · 학생 상태 창 · 전체화면 안내 · 학생 화면(따라보기) */
+.live{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;cursor:default}
+.live::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.live.ok{color:var(--ok);border-color:var(--ok)} .live.warn{color:var(--hot);border-color:var(--hot)} .live.bad{color:var(--bad);border-color:var(--bad);border-width:2px}
+.live.own{cursor:pointer}
+#bView{padding:6px 12px;font-size:14px}
+#bView[aria-pressed="true"]{background:var(--meta);border-color:var(--meta);color:var(--accent-ink)}
+.toast{position:fixed;z-index:70;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:12px;background:var(--surface);border:2px solid var(--line);box-shadow:0 6px 24px rgba(10,14,30,.25);font-size:15px;font-weight:700}
+.toast.bad{border-color:var(--bad);color:var(--bad)} .toast.warn{border-color:var(--hot);color:var(--hot)} .toast.good,.toast.info{border-color:var(--ok);color:var(--ok)}
+.mon{position:fixed;z-index:65;top:calc(60px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:min(360px,calc(100vw - 32px));max-height:min(72vh,600px);overflow:auto;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 30px rgba(10,14,30,.25);font-size:14px}
+.mon h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.mon .who{margin:0 0 12px;padding:9px 11px;border-radius:10px;background:var(--bg);line-height:1.7}
+.mon .who b{display:block}
+.mon ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.mon li{display:flex;gap:8px;align-items:baseline} .mon li time{flex:none;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mon li.bad{color:var(--bad)} .mon li.warn{color:var(--hot)} .mon li.good{color:var(--ok)}
+.mon .tip{margin:10px 0 0;color:var(--muted);font-size:13px}
+.gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.gate>div{max-width:460px;text-align:center}
+.gate h2{margin:0 0 8px;font-family:var(--serif);font-weight:800;font-size:26px;line-height:1.35}
+.gate p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.gate .btn{padding:15px 28px;font-size:18px;border-radius:12px}
+.gate small{display:block;margin-top:16px;color:var(--muted);font-size:13px}
+body.view #bBoard,body.view #tools,body.view #bNext,body.view #bEx,body.view #prevP,body.view #nextP{display:none!important}
+body.view #board{pointer-events:none!important;cursor:default}
+body.view main .btn,body.view nav button,body.view .opts button,body.view summary,body.view .link{cursor:default}
+body.view.board-on{padding-bottom:28px}
+.controls .btn.ex small{display:block;margin-top:2px;font-size:13px;font-weight:500;opacity:.85}
+.say-w{color:#0f7f8f}.say-e{color:#1f7a45}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .say-w{color:#57d9e6}:root:not([data-theme="light"]) .say-e{color:#5fd38a}}
+:root[data-theme="dark"] .say-w{color:#57d9e6}:root[data-theme="dark"] .say-e{color:#5fd38a}
+@media (prefers-reduced-motion: reduce){ .dots i.now{transform:none} }
+
+.stage{background:#efe6d2}
+</style>
+
+
+<header class="top" data-a="top">
+  <div class="brand" data-a="brand">문학과 영상의 형상화 방법<small>문학과 영상 1-2 · 갈래별 형상화 · 시각적 · 청각적 요소</small></div>
+  <div class="topr"><button class="live vok" id="live" type="button" hidden></button><button class="btn vok" id="bView" type="button" aria-pressed="false" hidden>학생 화면 보기</button><button class="btn" id="bBoard" type="button" aria-pressed="false">칠판 켜기</button><div class="count" id="count">01 / 18</div></div>
+</header>
+
+<div class="app" data-a="app">
+  <nav aria-label="장면 목록" data-a="nav"><ol id="nav"></ol></nav>
+  <main data-a="main">
+    <div class="band" id="band" aria-label="글 전체 흐름" data-a="band" data-s="band"></div>
+    <div class="qhead" data-s="head"><span class="eyebrow" id="eyebrow" data-a="eyebrow"></span><h1 id="q" data-a="q"></h1></div>
+    <div class="stage" id="stage" data-a="stage" data-s="stage">
+      <svg viewBox="0 0 800 480" id="svg" role="img" aria-labelledby="cap">
+        <defs id="defs"></defs><g id="stars"></g><g id="layer"></g>
+      </svg>
+    </div>
+    <div class="tools" id="tools" data-a="tools"></div>
+    <div class="capbar" data-s="cap">
+      <p id="say" data-a="say" hidden></p>
+      <p id="cap" data-a="cap" aria-live="polite"></p>
+      <p id="note" data-a="note"></p>
+      <div class="dots" data-a="dotsl"><span id="dots" class="dots" aria-hidden="true"></span><span class="tagline" id="tag" data-a="tag"></span></div>
+    </div>
+    <div class="controls" id="controls" data-a="ctl" data-s="ctl"></div>
+    <div class="final" id="final" data-a="final" data-s="final" hidden><b>핵심 한 문장</b><p id="finalT" data-a="finalT"></p><p class="nx" id="finalN" data-a="finalN"></p></div>
+    <section class="panel quiz" id="quizBox" data-a="quiz" data-s="quiz" hidden><h2>확인 질문</h2><p class="qq" id="qq" data-a="qq"></p><p class="picked" id="picked" hidden></p><div class="opts" id="qopts"></div><p class="fb" id="qfb" data-a="qfb"></p></section>
+  </main>
+  <aside data-a="aside">
+    <section class="panel" data-a="rolep" data-s="rolep"><h2>이 장면의 역할</h2><p class="role" id="role" data-a="role"></p><p class="goal" id="goal" data-a="goal"></p></section>
+    <section class="panel ez" id="ezBox" data-a="ezBox" data-s="ez"><h2 id="ezH" data-a="ezH">쉬운 문장</h2><div id="ez"></div></section>
+    <details class="panel" id="srcBox" data-a="srcBox" data-s="src" open><summary>원문 근거</summary><blockquote id="src" data-a="src"></blockquote><button class="link" id="full" type="button">장면 전체 읽기</button></details>
+    <details class="panel easy" id="easyBox" data-a="easyBox" data-s="easy" open><summary>낱말 풀이</summary><div id="easy" data-a="easy"></div></details>
+  </aside>
+</div>
+
+<footer class="pager" data-a="pager" data-s="pager">
+  <button class="btn" id="prevP" type="button">← 이전 장면</button>
+  <span class="hint" id="hint" data-a="hint"></span>
+  <button class="btn" id="nextP" type="button">다음 장면 →</button>
+</footer>
+
+<canvas id="board" hidden aria-hidden="true"></canvas>
+<div class="boardbar" id="boardBar" role="toolbar" aria-label="칠판 도구" hidden>
+  <button type="button" data-tool="hand">손</button>
+  <button type="button" data-tool="pen">펜</button>
+  <button type="button" data-tool="hl">형광펜</button>
+  <button type="button" data-tool="eraser">지우개</button>
+  <span class="sw">
+    <button type="button" data-col="pen|#e5484d" aria-label="빨강" style="--c:#e5484d"></button>
+    <button type="button" data-col="pen|#2a61d6" aria-label="파랑" style="--c:#2a61d6"></button>
+    <button type="button" data-col="pen|#141a2d" aria-label="검정" style="--c:#141a2d"></button>
+    <button type="button" data-col="pen|#ffffff" aria-label="흰색" style="--c:#ffffff"></button>
+    <button type="button" data-col="hl|#ffe14d" aria-label="노랑" style="--c:#ffe14d"></button>
+    <button type="button" data-col="hl|#7cf08a" aria-label="연두" style="--c:#7cf08a"></button>
+    <button type="button" data-col="hl|#ff8fc7" aria-label="분홍" style="--c:#ff8fc7"></button>
+  </span>
+  <button type="button" id="bUndo">되돌리기</button>
+  <button type="button" id="bClear">모두 지우기</button>
+  <button type="button" id="bBoardOff">칠판 끄기</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="mon" id="mon" role="dialog" aria-label="학생 화면 상태" hidden></div>
+<div class="gate" id="login" role="dialog" aria-modal="true" aria-labelledby="loginT" hidden><div>
+  <h2 id="loginT">선생님 로그인</h2>
+  <p id="loginP">구글 계정으로 로그인하면 이 화면에서 수업을 진행할 수 있어요.</p>
+  <button class="btn primary vok" id="loginBtn" type="button">Google로 로그인</button>
+  <small><button class="link vok" id="loginStu" type="button">학생 화면으로 보기</button></small>
+</div></div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden><div>
+  <h2 id="gateT">수업 화면은 전체화면으로 봐요</h2>
+  <p id="gateP">아래 버튼을 누르면 수업 화면이 전체화면으로 열려요.</p>
+  <button class="btn primary vok" id="gateBtn" type="button">전체화면으로 보기</button>
+  <small>선생님 화면에 전체화면 여부와 다른 탭으로 나갔는지가 표시돼요.</small>
+</div></div>
+
+<script>
+/* ---------- 그리기 도구 (워드투벡과 같은 방식 + 무대 너비 FS·휴대폰 숨김·화면 안쪽 고정) ---------- */
+const C={txt:'#e6ebf7',dim:'#8b94b0',sp:'#f4f6ff',q:'#5aa2ff',hot:'#ff9a3c',grav:'#43d2a6',meta:'#b892ff',pred:'#8d96ad',bad:'#ff6b6b',line:'#3a4363',bg:'rgba(8,12,28,.86)',card:'rgba(20,28,58,.95)',cell:'#0d1430'};
+const PI=Math.PI;
+const f1=n=>Math.round(n*10)/10;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const L=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const sub=(t,a,b)=>cl((t-a)/(b-a));
+const G=(op,inner)=>op<=0||!inner?'':op>=1?inner:`<g opacity="${f1(op*100)/100}">${inner}</g>`;
+const tw=(s,z)=>{let w=0;for(const ch of s)w+=/[ -~]/.test(ch)?z*.56:z*.98;return w;};
+let FS=1,SM=false;
+/* o.m = 작은 이름표(휴대폰·세로 태블릿에서 숨김). 글자는 무대 밖으로 나가지 않게 x를 안쪽으로 당긴다 */
+const tx=(x,y,s,o={})=>{if(o.m&&SM)return '';const z=(o.z||15)*FS,w=tw(String(s),z),a=o.a||'start';
+  x=a==='middle'?cl(x,w/2+6,794-w/2):a==='end'?cl(x,w+6,794):cl(x,6,Math.max(6,794-w));
+  return `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" fill="${o.c||C.txt}" text-anchor="${a}" font-weight="${o.w||500}">${s}</text>`;};
+function pill(x,y,s,o={}){if(o.m&&SM)return '';const z=(o.z||14)*FS,w=tw(s,z)+22,h=z+14;let x0=o.a==='start'?x:o.a==='end'?x-w:x-w/2;x0=cl(x0,6,Math.max(6,794-w));
+  return `<rect x="${f1(x0)}" y="${f1(y-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h/2)}" fill="${o.bg||C.bg}" stroke="${o.c||C.dim}" stroke-width="1.4"/>`+tx(x0+w/2,y+z*.36,s,{a:'middle',z:o.z||14,c:o.fc||o.c||C.txt,w:o.w||600});}
+const ln=(x1,y1,x2,y2,c,o={})=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${o.w||2}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linecap="round"/>`;
+const MK={sp:C.sp,q:C.q,hot:C.hot,grav:C.grav,meta:C.meta,pred:C.pred,bad:C.bad};
+const ar=(x1,y1,x2,y2,k,o={})=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${MK[k]}" stroke-width="${o.w||3}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linecap="round" marker-end="url(#m-${k})"/>`;
+const pa=(d,c,o={})=>`<path d="${d}" fill="${o.fill||'none'}" stroke="${c}" stroke-width="${o.w||3}"${o.dash?` stroke-dasharray="${o.dash}"`:''}${o.op!=null?` opacity="${o.op}"`:''}${o.mk?` marker-end="url(#m-${o.mk})"`:''} stroke-linecap="round" stroke-linejoin="round"/>`;
+const bx=(x,y,w,h,o={})=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" rx="${o.r??10}" fill="${o.f||C.card}" stroke="${o.c||C.line}" stroke-width="${o.w||1.5}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+const dot=(x,y,r,c)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}"/>`;
+const E=a=>a.map(([t,d])=>`<p><b>${t}</b>${d}</p>`).join('');/* ---------- 1-1 공통 장치: 각색 작업실 코르크 보드(기획안 v1.4) — 배경·인형·표지는 img/의 그림, 글자·쪽지·실·띠는 여기서 그린다 ---------- */
+Object.assign(C,{txt:'#2B211A',dim:'#6b6358',card:'#fbfaf4',bg:'rgba(251,250,244,.97)',line:'#cfc6b4'});
+const MUK='#2B211A',CREAM='#fbfaf4',CORAL='#e0505f',LIT='#c99a16',VID='#2E7E80',HAN='#7a6fb0',NEWC='#d45a82';
+const K={m:'#3f6fb0',a:'#b8650f',q:'#7a2a5a',w:VID,e:LIT,p:'#6b6358',y:'#c99a16',bad:'#c0392b'};
+const mix=(a,b,t)=>{const h=s=>[1,3,5].map(j=>parseInt(s.slice(j,j+2),16)),A=h(a),B=h(b);return '#'+A.map((v,j)=>Math.round(L(v,B[j],cl(t))).toString(16).padStart(2,'0')).join('');};
+const sm=(a,b)=>SM?b:a;
+const SZ={d_baekik_kneel:[132,189],d_deokim:[132,222],d_deokim_kneel:[132,178],d_deokim_kneel_tear:[132,178],d_deokim_out:[132,222],d_hongdeokro:[132,238],d_hwawan:[132,238],d_hyebin:[132,238],d_hyebin_tear:[132,238],
+ d_san:[132,236],d_san_kneel:[132,192],d_san_tear:[132,236],d_san_up:[143,236],d_sigang:[132,233],d_yeongjo:[132,236],d_yeongjo_up:[143,236],p_book:[90,64],p_broom:[112,126],p_coin:[60,60],p_scroll:[94,164],p_shoe:[150,150],
+ s_san_kneel:[137,197],s_yeongjo_up:[148,241],w_great_wave:[900,605],w_la_mer:[420,636],w_novel:[400,513],w_poster:[264,378],w_sunshine_poster:[260,380],w_sunshine_novel:[360,528],w_billy_poster:[361,271],w_billy_novel:[360,544]};
+const ext=n=>n.startsWith('w_')||n.startsWith('bg_')?'.jpg':'.png';
+/* 그림 한 장: x,y = 왼쪽 위 · w,h = 크기 · o.r 회전 · o.flip 좌우 뒤집기 · o.sh 종이 그림자 */
+function pic(n,x,y,w,h,o={}){let tr='';const cx=x+w/2,cy=y+h/2;
+  if(o.flip)tr+=`translate(${f1(2*cx)} 0) scale(-1 1) `;if(o.r)tr+=`rotate(${o.r} ${f1(cx)} ${f1(cy)})`;
+  return G(o.op??1,`<image href="img/${n}${ext(n)}" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="${o.fit||'none'}"${tr?` transform="${tr}"`:''}${o.sh===0?'':' filter="url(#psh)"'}/>`);}
+const bgi=(n,op=1)=>G(op,`<image href="img/${n}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="none"/>`);
+/* 종이 인형: cx = 가운데, fy = 발, k = 크기 */
+function fig(n,cx,fy,o={}){const [w,h]=SZ[n],k=o.k||.85;return pic(n,cx-w*k/2,fy-h*k,w*k,h*k,o);}
+const MOUTH=(cx,fy,k=.85,h=236)=>[cx,fy-h*k-6];
+/* 종이 조각들 */
+function paper(x,y,w,h,o={}){const cx=x+w/2,cy=y+h/2;return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${o.rx??3}" fill="${o.c||'#F0E1A8'}"${o.st?` stroke="${o.st}" stroke-width="${o.sw||2}"`:''} filter="url(#psh)"${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}/>`;}
+const HAND="font-family:'Nanum Pen Script',cursive",SERIF="font-family:'Nanum Myeongjo',serif";
+function note(cx,cy,lines,o={}){if(o.m&&SM)return '';const z=(o.z||21)*FS,lh=z*1.08,w=o.w||Math.max(...lines.map(s=>tw(s,z)*.82))+30,h=o.h||lines.length*lh+22;
+  let s=paper(cx-w/2,cy-h/2,w,h,{c:o.c||'#F0E1A8',r:o.r});
+  s+=`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+lines.map((t,j)=>`<text x="${f1(cx)}" y="${f1(cy-(lines.length-1)*lh/2+j*lh+z*.33)}" font-size="${f1(z)}" text-anchor="middle" fill="${o.fc||'#3a3530'}" style="${HAND}">${t}</text>`).join('')+'</g>';
+  if(o.pin)s+=pin(cx,cy-h/2+4,o.pin);return G(o.op??1,s);}
+function tag(cx,cy,s,o={}){if(o.m&&SM)return '';const z=(o.z||13)*FS,w=tw(s,z)+22,h=z+14;
+  return G(o.op??1,`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+paper(cx-w/2,cy-h/2,w,h,{c:o.bg||CREAM,rx:2})+`<text x="${f1(cx)}" y="${f1(cy+z*.36)}" font-size="${f1(z)}" text-anchor="middle" font-weight="${o.w||700}" fill="${o.fc||MUK}">${s}</text></g>`);}
+const SRC={lit:['#FADE85','원작 소설 그대로'],new:['#F1A1BC','드라마에서 새로'],han:['#CFC8EA','〈한중록〉에서'],vid:['#BFE0DD','영상의 방법']};
+const src=(cx,cy,kind,s,o={})=>tag(cx,cy,s||SRC[kind][1],{bg:SRC[kind][0],z:12,m:1,...o});   /* 출처 꼬리표(장치 바) */
+const pin=(x,y,c=CORAL)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="${c}"/><circle cx="${f1(x-1.6)}" cy="${f1(y-1.8)}" r="1.8" fill="#fff" opacity=".7"/>`;
+function yarn(x1,y1,x2,y2,c,o={}){const mx=(x1+x2)/2,my=(y1+y2)/2+(o.sag??20);const d=`M${f1(x1)} ${f1(y1)}Q${f1(mx)} ${f1(my)} ${f1(x2)} ${f1(y2)}`;
+  return G(o.op??1,`<path d="${d}" fill="none" stroke="${mix(c,'#000000',.35)}" stroke-width="4.2" stroke-linecap="round"${o.dash?` stroke-dasharray="${o.dash}"`:''}/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`);}
+function photo(n,cx,cy,w,o={}){const [iw,ih]=SZ[n],h=w*ih/iw,b=7,cap=o.cap?16*FS:0,W2=w+2*b,H2=h+2*b+cap;
+  let s=`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+paper(cx-W2/2,cy-H2/2,W2,H2,{c:CREAM,rx:2})+pic(n,cx-w/2,cy-H2/2+b,w,h,{sh:0});
+  if(o.cap)s+=`<text x="${f1(cx)}" y="${f1(cy+H2/2-6)}" font-size="${f1(12*FS)}" text-anchor="middle" font-weight="700" fill="${MUK}">${o.cap}</text>`;
+  s+=pin(cx,cy-H2/2+6,o.pin||CORAL)+'</g>';return G(o.op??1,s);}
+/* 영상 표시(결 C): 카메라 프레임 모서리 + 빨간 펜 라벨 */
+function corners(x0,y0,x1,y1,label,o={}){const l=20,c=o.c||CORAL;let s='';
+  [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,a,b])=>{s+=`<path d="M${f1(x+a*l)} ${f1(y)}H${f1(x)}V${f1(y+b*l)}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;});
+  s+=`<text x="${f1(x0+2)}" y="${f1(o.below?y1+20*FS:y0-7)}" font-size="${f1(20*FS)}" fill="${c}" style="${HAND}">${label}</text>`;return G(o.op??1,s);}
+function bub(ax,ay,s,who,o={}){if(o.m&&SM)return '';
+  const col={m:K.m,a:K.a,w:K.w,e:K.e,q:K.q,p:C.dim}[who];
+  if(SM){const d=o.dir||(who==='a'||who==='w'?-1:1),x0=cl(d>0?ax-6:ax-58,6,730),y0=Math.max(56,ay-58);return `<g data-say="${who}|${s}">`+bx(x0,y0,64,36,{r:12,f:C.card,c:col,w:2.4})+tx(x0+32,y0+27,'…',{a:'middle',z:13,c:MUK,w:700})+'</g>';}
+  const z=(o.z||15)*FS,w=tw(s,z)+28,h=z+20,dir=o.dir||(who==='a'||who==='w'?-1:1);
+  let x0=dir>0?ax-18:ax+18-w;x0=cl(x0,6,794-w);const y0=Math.max(50,ay-24-h-(o.up||0)),tx0=cl(ax,x0+16,x0+w-16);
+  return `<g filter="url(#psh)"><path d="M${f1(tx0-8)} ${f1(y0+h-1)}L${f1(ax)} ${f1(ay)}L${f1(tx0+8)} ${f1(y0+h-1)}Z" fill="${C.card}" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/>`+
+    bx(x0,y0,w,h,{r:12,f:C.card,c:col,w:1.8,dash:o.dash})+`<rect x="${f1(tx0-7)}" y="${f1(y0+h-3)}" width="14" height="4.5" fill="${C.card}"/></g>`+tx(x0+w/2,y0+h/2+z*.36,s,{a:'middle',z:o.z||15,c:MUK,w:700});}
+const arrowTo=(x1,y1,x2,y2,c,o={})=>{const a=Math.atan2(y2-y1,x2-x1),hx=x2-11*Math.cos(a),hy=y2-11*Math.sin(a);
+  return G(o.op??1,ln(x1,y1,hx,hy,c,{w:o.w||2.6,dash:o.dash})+`<path d="M${f1(x2)} ${f1(y2)}L${f1(hx-6*Math.sin(a))} ${f1(hy+6*Math.cos(a))}L${f1(hx+6*Math.sin(a))} ${f1(hy-6*Math.cos(a))}Z" fill="${c}"/>`);};
+const hit=(x,y,r=12,o={})=>G(o.op??1,`<path d="${[...Array(16)].map((_,j)=>{const a=j*PI/8,rr=j%2?r*.45:r;return (j?'L':'M')+f1(x+rr*Math.cos(a))+' '+f1(y+rr*Math.sin(a));}).join('')}Z" fill="#ffd166" stroke="#ff7a59" stroke-width="1.6"/>`);
+const big=(x,y,s,z,c,o={})=>G(o.op??1,`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z*FS)}" text-anchor="${o.a||'middle'}" font-weight="800" fill="${c}"${o.hand?` style="${HAND}"`:''}${o.r?` transform="rotate(${o.r} ${f1(x)} ${f1(y)})"`:''}>${s}</text>`);
+/* 상호 작용 띠(장치 마): 왼쪽 위. mode = l2v · han · new · both · v2l · genre */
+function band(mode,label,o={}){const z=13*FS,lw=tw(label,z),w=184+lw+16,h=38;
+  const on=c=>c,off='#b9b4a8',l=o.l||'w_novel',r=o.r||'w_poster',lt=o.lt||'문학',rt=o.rt||'영상';
+  const cL=['l2v','both','han'].includes(mode)?(mode==='han'?HAN:LIT):off,cR=['v2l','both','new'].includes(mode)?VID:off;
+  const a1=mode==='l2v'?LIT:mode==='han'?HAN:mode==='both'?MUK:'#d8d3c8',a2=mode==='v2l'?VID:mode==='both'?MUK:'#d8d3c8';
+  const lc={l2v:LIT,han:HAN,v2l:VID,new:NEWC,both:MUK,genre:MUK}[mode];
+  let s=paper(8,6,w,h,{c:CREAM,rx:3})+pic(l,14,10,22,30,{sh:0})+`<text x="40" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="800" fill="${cL}">${lt}</text>`;
+  s+=ln(76,18,104,18,a1,{w:3})+`<path d="M104 13L112 18L104 23Z" fill="${a1}"/>`+ln(84,32,112,32,a2,{w:3})+`<path d="M84 27L76 32L84 37Z" fill="${a2}"/>`;
+  if(mode==='new')s+=`<text x="94" y="${f1(25+12*.36)}" font-size="14" text-anchor="middle" fill="${NEWC}">✦</text>`;
+  s+=`<text x="148" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="800" fill="${cR}" text-anchor="end">${rt}</text>`+pic(r,152,10,22,30,{sh:0});
+  s+=ln(180,12,180,38,'#d8d3c8',{w:1.2})+`<text x="188" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="700" fill="${lc}">${label}</text>`;
+  return SM?G(1,`<g transform="scale(.8)">`+s+'</g>'):s;}
+const WT=s=>s;   /* 자리 표시: 글자 그대로 */
+/* ---------- 종이 인형 + 드라마 사진 함께: 폴라로이드(누르면 크게) ---------- */
+let PH=0;
+/* 장면별 폴라로이드 자리 [cx,cy,w,회전] 하나, 또는 단계마다 하나씩(null = 이 단계에선 접고 '드라마 사진' 단추만) */
+const TR=[680,90,200,2],LF=[190,140,200,-3];
+const LF2=[150,138,196,-2],PL={'창가의 다짐':[LF2,LF2,LF2,[680,120,190,2]],'시경을 함께 읊다':[TR,TR,TR,null,null],'네 아비처럼 되면':[TR,TR,LF,LF],'곁에 있겠습니다':[TR,[150,126,190,-2]]};
+function pola(p,sc,i){const P=PL[sc.nav]||TR,at=j=>Array.isArray(P[0])||P[0]===null?P[Math.min(j,P.length-1)]:P;
+  const A=at(Math.max(0,i-1)),B=at(i),e=i?ease(sub(p(i),0,.3)):1;
+  if(!A&&!B)return phChip(1);if(!B)return G(1-e,pola2(p,sc,i,A))+phChip(e);if(!A)return G(e,pola2(p,sc,i,B))+phChip(1-e);
+  // 멀리 옮길 때는 화면을 가로질러 미끄러지지 않고, 제자리에서 사라졌다가 앞 단계 글씨가 걷힌 뒤 새 자리에 나타난다
+  if(Math.hypot(A[0]-B[0],A[1]-B[1])>150)return G(1-ease(sub(p(i),0,.12)),pola2(p,sc,i,A))+G(ease(sub(p(i),.55,.75)),pola2(p,sc,i,B));
+  return pola2(p,sc,i,A.map((v,j)=>L(v,B[j],e)));}
+function phChip(op){if(op<=0)return '';const z=13*FS,t='🎬 드라마 사진',w=tw(t,z)+22;return G(op,`<g data-ph="1" style="cursor:pointer"><rect x="${f1(794-w)}" y="8" width="${f1(w)}" height="${f1(z+14)}" rx="6" fill="${CREAM}" stroke="${VID}" stroke-width="2"/><text x="${f1(794-w/2)}" y="${f1(15+z*.86)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${VID}">${t}</text></g>`);}
+function pola2(p,sc,i,[cx,cy,w,r]){const h=w*.5,b=7,cap=15*FS,W2=w+2*b,H2=h+2*b+cap+4,x=cx-w/2,y=cy-H2/2+b;
+  const im=sc.sh.map(([j,n,a=0])=>{const op=j===0&&a===0?1:ease(sub(p(j),a,a+.3));return op>0?G(op,`<image href="img/${n}.jpg" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="xMidYMid slice"/>`):'';}).join('');
+  return `<g data-ph="1" style="cursor:pointer" transform="rotate(${r} ${f1(cx)} ${f1(cy)})">`+paper(cx-W2/2,cy-H2/2,W2,H2,{c:CREAM,rx:2})+im
+   +`<rect x="${f1(x+w-58)}" y="${f1(y+h-22)}" width="54" height="18" rx="9" fill="rgba(14,10,8,.7)"/><text x="${f1(x+w-31)}" y="${f1(y+h-9)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">크게 ▸</text>`
+   +`<text x="${f1(cx)}" y="${f1(cy+H2/2-7)}" font-size="${f1(11.5*FS)}" text-anchor="middle" font-weight="700" fill="${MUK}">드라마 실제 장면 · MBC ${sc.ep} ${sc.tm[i]}</text>`+pin(cx,cy-H2/2+5,VID)+'</g>';}
+function phBack(){const z=13*FS,t='✂ 종이 인형으로',w=tw(t,z)+22;return `<g data-ph="0" style="cursor:pointer"><rect x="${f1(794-w)}" y="36" width="${f1(w)}" height="${f1(z+14)}" rx="6" fill="${CREAM}" stroke="${VID}" stroke-width="2"/><text x="${f1(794-w/2)}" y="${f1(43+z*.86)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${VID}">${t}</text></g>`;}
+/* ---------- 드라마 장면 사진(MBC 공식 클립 캡처) 위에 자막·쪽지 ---------- */
+const SH=(n,op=1)=>G(op,`<image href="img/${n}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="xMidYMid slice"/>`);
+/* 단계 j에서 a 시점부터 사진이 서서히 겹쳐 나온다(앞 사진은 아래에 그대로) */
+const shots=(p,L)=>L.map(([j,n,a=0])=>SH(n,j===0&&a===0?1:ease(sub(p(j),a,a+.3)))).join('');
+/* 단계 j의 a~b 사이에 나타나고, 다음 단계가 시작되면 먼저 사라진다 */
+const VIS=(p,j,a=.4,b)=>(j===0&&a===0?1:ease(sub(p(j),a,b??Math.min(1,a+.3))))*(1-ease(sub(p(j+1),0,.22)));
+/* 같은 단계 안에서 c 시점에 사라짐(다음 자막에 자리를 넘김) */
+const UNTIL=(p,j,c)=>1-ease(sub(p(j),c,c+.06));
+function sub2(who,line,op,y=436){if(op<=0)return '';const col={산:K.m,덕임:K.a,영조:K.q,내관:'#6b6358'}[who]||'#6b6358',z=16*FS,cz=12*FS;
+  const cw=who?tw(who,cz)+16:0,w=784,x0=8,h=z+26;   /* 화면 폭 전체: 사진에 박힌 자막을 가림 */
+  return G(op,`<rect x="${f1(x0)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="8" fill="rgba(14,10,8,.84)"/>`
+   +(who?`<rect x="${f1(x0+10)}" y="${f1(y+h/2-cz/2-5)}" width="${f1(cw)}" height="${f1(cz+10)}" rx="4" fill="${col}"/><text x="${f1(x0+10+cw/2)}" y="${f1(y+h/2+cz*.36)}" font-size="${f1(cz)}" font-weight="800" text-anchor="middle" fill="#fff">${who}</text>`:'')
+   +`<text x="${f1(x0+(who?cw+22:13))}" y="${f1(y+h/2+z*.36)}" font-size="${f1(z)}" font-weight="700" fill="#fbfaf4">${line}</text>`);}
+/* 오른쪽 위: 사진 출처(채널 로고 자리를 덮음) */
+function stamp(ep,tm){const z=11*FS,t=`사진 · MBC ${ep} 클립 ${tm}`,w=tw(t,z)+18;
+  return `<rect x="${f1(794-w)}" y="8" width="${f1(w)}" height="${f1(z+12)}" rx="4" fill="rgba(14,10,8,.78)"/><text x="${f1(794-w/2)}" y="${f1(14+z*.86)}" font-size="${f1(z)}" text-anchor="middle" fill="#fbfaf4">${t}</text>`;}
+const dim=(op)=>G(op,`<rect x="0" y="0" width="800" height="480" fill="rgba(10,6,14,.55)"/>`);
+
+
+/* ---------- 문학과 영상 1-2 · 3-1 · 3-2 공통 (1-1 도구 위에 덧붙임): 평면 무대(코르크 ✕) · 영상 작업 그림 재사용 · 핵심 낱말 띠 · 원문 밖 표시 ---------- */
+const BGC=['#f3ecdc','#e3edf0','#f3e6df','#e8e5f3'];
+const flat=c=>`<rect width="800" height="480" fill="${c}"/>`+[...Array(9)].map((_,j)=>`<line x1="0" y1="${48*(j+1)}" x2="800" y2="${48*(j+1)}" stroke="#000" stroke-opacity=".035"/>`).join('');
+/* 나타남 · 사라짐: 단계 j의 a~b에 나타남 / 단계 j가 시작되면 사라짐 */
+const IN=(p,j,a=0,b)=>ease(sub(p(j),a,b??a+.35));
+const OUT=(p,j)=>1-ease(sub(p(j),0,.25));
+const ON=(p,j,k,a=0)=>IN(p,j,a)*(k==null?1:OUT(p,k));
+/* 조각 그림(투명 PNG): cx 가운데 · fy 발 · h 높이 */
+function pc(n,cx,fy,h,o={}){const [w0,h0]=SZ[n],w=h*w0/h0;return pic(n,cx-w/2,fy-h,w,h,o);}
+/* 포스터 · 표지 · 제목 화면: 높이 h인 사진 카드(핀 · 캡션) */
+const pst=(n,cx,cy,h,o={})=>{const [w0,h0]=SZ[n];return photo(n,cx,cy,h*w0/h0,o);};
+/* 장면 그림을 창 안에: z 확대 · fx,fy 초점(0~1). 창 밖으로 그림이 비지 않게 막는다 */
+function win(n,x,y,w,h,o={}){const [iw,ih]=SZ[n]||[960,540],z=o.z||1,s=Math.max(w/iw,h/ih)*z,W=iw*s,H=ih*s;
+  const ix=cl(x+w/2-W*(o.fx??.5),x+w-W,x),iy=cl(y+h/2-H*(o.fy??.5),y+h-H,y),id=`w${Math.round(x)}_${Math.round(y)}_${Math.round(w)}_${Math.round(h)}`;
+  const ext=n.startsWith('w_')||n.startsWith('bg_')?'.jpg':'.png';
+  return G(o.op??1,paper(x-6,y-6,w+12,h+12,{c:o.fc||CREAM,rx:4})+`<clipPath id="${id}"><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="2"/></clipPath>`
+   +`<image href="img/${n}${ext}" x="${f1(ix)}" y="${f1(iy)}" width="${f1(W)}" height="${f1(H)}" preserveAspectRatio="none" clip-path="url(#${id})"/>`
+   +(o.cap?`<text x="${f1(x+w/2)}" y="${f1(y+h+22*FS)}" font-size="${f1(13*FS)}" text-anchor="middle" font-weight="800" fill="${MUK}">${o.cap}</text>`:''));}
+/* 원문 밖 표시: 상상 장면(빨간 점선 테두리) · 예시(청록 딱지) */
+const IMG=(x0,y0,x1,y1,op=1)=>G(op,`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="6" fill="none" stroke="${CORAL}" stroke-width="3.5" stroke-dasharray="11 6"/>`+tag(x0+50,y0,'상상 장면',{bg:CORAL,fc:'#fff',z:12}));
+const EXT=(x,y,op=1,s='예시')=>tag(x,y,s,{bg:VID,fc:'#fff',z:12,op});
+/* 핵심 낱말 띠: 짙은 띠 + 한 자씩 올라오는 글자(노란 강조) */
+function kw(cx,cy,s,v,o={}){if(v<=0)return '';const z=(o.z||24)*FS,tw0=tw(s,z),w=tw0+34,h=z+22;let x=cx-tw0/2,t='';const n=[...s].length;
+  [...s].forEach((ch,j)=>{const a=ease(sub(v,j/n*.5,j/n*.5+.45)),cw=tw(ch,z);if(a>0)t+=`<text x="${f1(x+cw/2)}" y="${f1(cy+z*.36+(1-a)*12)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${o.c||'#ffd166'}" opacity="${f1(a)}">${ch}</text>`;x+=cw;});
+  return G(Math.min(1,v*3)*(o.op??1),`<rect x="${f1(cx-w/2)}" y="${f1(cy-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="8" fill="#1d2433" opacity=".93"/>`+t);}
+/* 장면 머리 띠(왼쪽 위) */
+function head(s,c=MUK){const z=14*FS,w=tw(s,z)+28;return paper(8,8,w,z+16,{c:CREAM,rx:4})+`<rect x="8" y="8" width="6" height="${f1(z+16)}" fill="${c}"/><text x="${f1(11+w/2)}" y="${f1(16+z*.9)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${c}">${s}</text>`;}
+/* 네모 칸: 제목 + 줄들(글자는 칸 가운데) */
+function box(cx,cy,w,lines,o={}){const z=(o.z||15)*FS,lh=z*1.3,h=o.h||lines.length*lh+20+(o.t?z+8:0);let s=paper(cx-w/2,cy-h/2,w,h,{c:o.c||CREAM,rx:6,st:o.st,sw:o.sw});
+  let y=cy-h/2+12+z*.9;if(o.t){s+=`<text x="${f1(cx)}" y="${f1(y)}" font-size="${f1(z*1.05)}" text-anchor="middle" font-weight="800" fill="${o.tc||MUK}">${o.t}</text>`;y+=z+8;}
+  lines.forEach(l=>{s+=`<text x="${f1(cx)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" font-weight="${o.w||600}" fill="${o.fc||MUK}">${l}</text>`;y+=lh;});
+  return G(o.op??1,o.r?`<g transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})">${s}</g>`:s);}
+/* 카메라 */
+function cam(x,y,k=1,o={}){const c=o.c||MUK;return G(o.op??1,`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${o.r||0}) scale(${k})"><rect x="-22" y="-14" width="34" height="28" rx="4" fill="${c}"/><path d="M12 -8L28 -16V16L12 8Z" fill="${c}"/><circle cx="-14" cy="-20" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="2" cy="-20" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="-5" cy="0" r="6" fill="#9fd3d4"/></g>`);}
+/* 막대(0~1 비율 v) */
+const barH=(x,y,w,h,v,c,o={})=>bx(x,y,w,h,{r:4,f:o.bg||'#e9e2d2',c:'#cfc6b4',w:1})+bx(x,y,w*cl(v),h,{r:4,f:c,c,w:1});
+/* 줄글 한 줄(왼쪽 맞춤, 손글씨 아님) */
+const say=(x,y,s,o={})=>tx(x,y,s,{z:o.z||15,c:o.c||MUK,w:o.w||700,a:o.a,m:o.m});
+Object.assign(SZ,{"bg_tomato": [960, 540], "bg_seonbi": [960, 540], "bg_hall": [960, 540], "bg_alley": [960, 540], "bg_cafe": [960, 540], "bg_romcom": [960, 540], "w_light1": [249, 420], "w_light2": [249, 420], "w_light3": [249, 420], "an-eye": [125, 420], "an-high": [195, 420], "an-low": [235, 420], "bb-farmhand": [185, 420], "bb-father": [202, 420], "bb-girl": [155, 420], "bk-father": [283, 420], "bk-jasmine": [304, 420], "bk-plumber": [264, 420], "ku-class": [514, 420], "ku-face": [291, 420], "ku-puppy": [243, 318], "ku-tteok": [348, 218], "mo-clock": [488, 402], "mo-gate": [1419, 420], "mo-zombie": [870, 420], "mu-landlady-up": [311, 420], "mu-landlady": [188, 420], "mu-mother-up": [298, 420], "mu-mother": [152, 420], "mu-young-up": [277, 420], "mu-young": [148, 420], "pp-a": [109, 420], "pp-b": [125, 420], "pp-tall": [122, 420], "sf-fest": [191, 420], "sf-high": [149, 420], "sf-low": [308, 420], "w_budapest": [220, 344], "w_extremejob": [265, 378], "w_parasite": [265, 378], "w_fortress": [264, 378], "w_lalaland": [260, 385], "w_rocky": [260, 383], "w_moderntimes": [276, 420], "w_babydriver": [220, 326], "w_nurse": [259, 375], "w_deokhee": [264, 377], "w_reply1994": [265, 374], "w_insideout2": [260, 385], "w_jaws": [279, 420], "w_quietplace": [220, 330], "w_hansan": [260, 371], "w_bongsoon": [265, 378], "w_nap": [640, 360], "w_laundry": [640, 360], "w_cinepoem": [640, 360], "w_yeongjin": [640, 360], "w_omurice": [640, 360]});
+/* ---------- 1-2 문학과 영상의 형상화 방법 (교과서 p.30~43 · 유인물 개념 정리 · 〈시민 덕희〉 촬영 감독 인터뷰) — 그림은 영상 1-2_형상화방법의 그림·조각·포스터 ---------- */
+const SENTS=[
+/* 00 형상화란 */
+["형상화란 형체로는 분명히 나타나 있지 않은 것을 어떤 방법이나 매체를 통하여 구체적이고 명확한 형상으로 나타내는 것으로, 특히 어떤 소재를 예술적으로 재창조하는 것을 이른다.",
+ "웹툰 <오무라이스 잼잼>은 말풍선 모양, 음성 상징어, 글꼴 모양 등으로 인물의 기분이나 소리를 형상화한다.",
+ "문학과 영상은 전하고자 하는 메시지나 정서 또는 미적 체험과 같은 추상적 대상을 구체적이고 명확한 형상으로 표현한다.",
+ "문학은 문자와 구술을 이용한 언어적 형상화 방법을 갈래에 따라 다양하게 발전시켜 왔다.",
+ "한편 영상은 시각적 요소와 청각적 요소를 조화롭게 결합하는 형상화 방법을 활용하여 다양한 장르를 창출해 왔다.",
+ "문학 작품과 영상물의 수용과 생산 그리고 상호 작용이 더욱 활발해진 오늘날, 우리가 주체적·능동적 태도로 수용하고 생산하려면 문학과 영상의 형상화 방법을 파악하고 그 특성을 이해해야 한다."],
+/* 01 서정 */
+["문학은 갈래에 따라 주제를 형상화하는 방법이 다르다. 왜냐하면 갈래별 구성 요소들이 유기적으로 어우러져 조화를 이루며 의미를 만들어 내기 때문이다.",
+ "서정 갈래는 개인의 주관적 정서나 사상을 운율이 느껴지는 함축적 언어로 형상화하는 문학 양식이다.",
+ "또한 비유나 상징과 같은 표현 방법과 감각적 심상을 통해 작품의 주제를 형상화한다.",
+ "이 시는 ‘살아 봐야지’, ‘공이 되어’ 등의 반복으로 운율을 형성하고, 바람직한 삶의 자세를 ‘떨어져도 튀는’ 공의 모습에 비유하면서 시각적 심상을 사용하여 형상화하고 있다.",
+ "이러한 형상화 방법을 통해 실패와 난관을 만나더라도 공처럼 유연하고 탄력적인 힘으로 맞서 이겨 내자는 주제를 함축적으로 드러내고 있다.",
+ "(활동 1) 오은의 <나는 오늘>은 시시각각 변하는 마음을 토마토, 나무, 유리, 구름, 종이 같은 다양한 대상에 빗대어 표현한다. — 나는 오늘 토마토 / 네 앞에서 온몸이 그만 / 붉게 물들고 말았다"],
+/* 02 서사 */
+["서사 갈래는 작가의 상상력을 바탕으로 꾸며 낸 이야기를 전개하는 문학 양식이다.",
+ "서사 갈래는 특정한 시간적·공간적 배경 속에서 인물들이 겪는 사건을 바탕으로 갈등이 구체화된다.",
+ "서사 갈래에서는 이야기를 전달하는 주체인 서술자의 서술 방식과 문체 등의 표현 방식을 통해 작품의 주제를 형상화한다.",
+ "“장인님! 인젠 저…….” 내가 이렇게 뒤통수를 긁고, 나이가 찼으니 성례를 시켜 줘야 하지 않겠느냐고 하면, 대답이 늘, “이 자식아! 성례구 뭐구 미처 자라야지!” 하고 만다.",
+ "이 자라야 한다는 것은 내가 아니라 장차 내 아내가 될 점순이의 키 말이다.",
+ "내가 여기에 와서 돈 한 푼 안 받고 일하기를 삼 년 하고 꼬박이 일곱 달 동안을 했다. 그런데도 미처 못 자랐다니까 이 키는 언제야 자라는 겐지 짜장 영문 모른다.",
+ "이 소설은 1930년대 농촌을 배경으로 우직하고 순박한 데릴사위와 교활한 장인이 혼인 문제를 두고 벌이는 갈등을 보여 준다.",
+ "사건을 주인공 ‘나’의 시점으로 서술하면서 해학적 문체를 활용하여 당대 농촌 현실을 효과적으로 비판하는 한편 꾸밈없는 삶의 건강성을 형상화하고 있다."],
+/* 03 극 */
+["극 갈래는 허구적 사건을 통해 삶의 진실을 전달한다는 점에서 서사 갈래와 같다.",
+ "그러나 서술자 없이 인물의 대사와 행동으로 사건이 전개되고, 사건이 눈앞에서 일어나는 것처럼 현재화하여 표현한다는 점에서 차이가 있다.",
+ "또한 상연 또는 상영을 위한 구체적인 해설과 지시문이 사용된다는 점도 특징이다.",
+ "나영: 난 지치지 않을 거야. 자, 힘을 내. / 주인 할매: (노래) 자, 힘을 내. / 희정 엄마: (노래) 자, 힘을 내.",
+ "주인 할매, 희정 엄마, 나영: (양손을 머리 위로 올리고 합창) 자, 힘을 내, 어서.",
+ "이 뮤지컬 대본은 인물들의 대사와 노래, 행동을 중심으로 하여 고단한 현실 속에서도 희망을 잃지 않는 우리 이웃들의 모습을 형상화하고 있다."],
+/* 04 교술 */
+["교술 갈래는 글쓴이가 경험한 사실이나 생각, 깨달음 등을 있는 그대로 표현하는 문학 양식이다.",
+ "교술 갈래는 자유로운 형식으로 글쓴이의 세계관이나 독특한 발상 등을 표현함으로써 개성을 드러내고 독자에게 교훈이나 감동 또는 깨달음을 준다.",
+ "벗이란 술잔을 건네며 도타운 정을 나누는 사람이나, 손을 부여잡고 무릎을 가까이하여 앉은 자를 의미하는 것만은 아닙니다.",
+ "말하고 싶은 것이 있어도 입 밖으로 꺼내지 않는 벗이 있고, 말하고 싶지 않은 것이 있으나 저도 모르게 저절로 입 밖으로 튀어 나오는 벗이 있습니다. 이 두 부류의 벗에서 우정의 깊이를 짐작할 수 있습니다.",
+ "이 고전 수필에서 글쓴이 박제가는 우정에 대한 자신의 생각을 꾸밈없는 문체로 자유롭고 진솔하게 형상화하고 있다."],
+/* 05 빛 */
+["영상은 빛, 색상, 구도, 동작 등의 시각적 요소와 대사, 음향 효과, 배경 음악 등의 청각적 요소를 결합하거나 배치하면서 영화, 드라마, 광고, 애니메이션 등 다양한 장르로 발전해 왔다.",
+ "빛은 영상의 전반적 분위기를 형성한다. 예술은 전통적으로 빛이나 어둠에 상징적 의미를 부여해 왔다.",
+ "일반적으로 빛은 ‘진실, 안전, 즐거움’ 등을, 어둠은 ‘악, 공포, 미지의 것’ 등을 상징한다.",
+ "그래서 코미디, 뮤지컬 장르의 영상들은 밝고 화려하며 그림자가 거의 없는 하이 키(high key) 조명을, 범죄, 스릴러 장르의 영상들은 그림자가 많고 어두운 로 키(low key) 조명을 주로 사용한다.",
+ "물론 어떤 연출가는 이러한 관습적 상징을 뒤집으면서 개성적 표현을 만들어 내기도 한다.",
+ "영화 <남한산성>에서 청과의 항전을 주장하는 신하와 항복을 주장하는 신하 사이에서 고뇌하는 인조의 얼굴을 반은 밝게, 반은 어둡게 처리했다."],
+/* 06 색상 */
+["영상에서 색상은 강한 정서적 호소력을 지니며 영상의 전반적 분위기 조성에 관여한다.",
+ "색은 문화권마다 다소 다른 의미를 갖기는 하지만 대체로 푸른색과 같은 차가운 색은 ‘냉정, 평온, 정숙’ 등을, 붉은색이나 노란색과 같은 따뜻한 색은 ‘욕망, 공격성, 흥분 상태’ 등을 암시한다.",
+ "드라마 <보건 교사 안은영>에서 밝고 다양한 원색의 젤리를 활용하여 사랑의 감정을 표현했다."],
+/* 07 숏 */
+["구도와 관련된 시각적 요소에는 ‘숏(shot)’과 ‘앵글(angle)’이 있다.",
+ "우리가 보는 영상은 카메라를 끊지 않고 촬영한 하나의 장면인 숏을 기본으로 하여 이루어지며, 이러한 숏이 모여 신과 시퀀스를 이룬다.",
+ "신(scene): 동일한 시간과 공간에서 일어나는 연결된 이야기 단위로, 숏들이 모여 이루어짐. / 시퀀스(sequence): 신들이 모여 하나의 이야기 단위를 이룬 것. / 프레임(frame): 영상을 담는 일정한 비율을 가진 사각 틀.",
+ "숏은 일반적으로 스크린의 프레임 안에 인물이 어느 정도의 거리에서 어느 정도의 크기로 보이는가에 따라 익스트림 롱 숏, 롱 숏, 미디엄 숏, 클로즈업, 익스트림 클로즈업 등으로 나눌 수 있다.",
+ "익스트림 롱 숏: 광대한 배경을 촬영하여 주로 도입 부분에서 장소에 대한 정보를 전달할 때 사용한다. / 롱 숏: 인물이 처한 배경과 공간을 넓게 촬영하여 상황의 전반적 맥락을 보여 줄 때 사용한다.",
+ "미디엄 숏: 인물의 허리부터 머리까지 촬영하여 동작을 강조할 때 사용한다.",
+ "클로즈업: 사람의 얼굴이나 사물을 크게 촬영하여 인물의 심리나 사물의 상징성을 표현할 때 사용한다. / 익스트림 클로즈업: 특정 신체 부위나 사물의 한 부분을 극단적으로 크게 촬영하여 인물의 심리나 사물의 상징성을 더욱 강조할 때 사용한다."],
+/* 08 앵글 */
+["한편 대상은 카메라가 비추는 각도 즉 앵글에 따라서도 다양하게 표현될 수 있다.",
+ "우리의 눈높이에 카메라를 위치시키면 대상은 가장 평범하고 객관적으로 표현되며 대상에 대한 연출가의 해석은 최소화된다.",
+ "하지만 대상을 밑에서 올려다보는 로 앵글(low angle)과 위에서 내려다보는 하이 앵글(high angle)은 대상의 모습을 왜곡하여 표현함으로써 다양한 느낌을 만들어 낸다.",
+ "로 앵글: 드라마 <힘쎈여자 도봉순>에서 여성 영웅 도봉순을 로 앵글로 촬영한 장면은 그녀를 더욱 크고 강하게 보이게 한다.",
+ "하이 앵글: 드라마 <힘쎈여자 도봉순>에서 도봉순에게 혼쭐이 난 뒤 절에 찾아간 악당을 하이 앵글로 촬영한 장면은 그를 더욱 작고 약하게 보이게 한다."],
+/* 09 동선 */
+["동작과 관련된 요소에는 ‘동선’과 ‘카메라의 이동 방식’이 있다.",
+ "프레임 내에서 대상의 동선만으로도 다양한 느낌을 표현할 수 있다.",
+ "예를 들어 인물이 카메라를 향해 움직일 때 관객이나 시청자는 그 인물이 주인공과 적대적 관계에 있는 인물이라면 위협을 느끼고, 주인공과 우호적 관계에 있는 인물이라면 호감을 느낀다.",
+ "곡선적 움직임은 우아한 느낌을, 직선적 움직임은 강렬한 느낌을 만든다.",
+ "또 상승하는 움직임은 기쁨과 자유로움의 정서를, 하강하는 움직임은 슬픔과 좌절의 정서를 표현한다."],
+/* 10 카메라 이동 */
+["카메라를 어떻게 움직이는가에 따라서도 다양하고 풍부한 의미를 만들어 낼 수 있다. 카메라의 이동 방식에는 대표적으로 팬(pan), 틸트(tilt), 달리(dolly) 등이 있다.",
+ "팬은 카메라를 고정한 채 좌우로 움직여 촬영함으로써 배경의 광활함을 수평적으로 담아내고, 틸트는 카메라를 고정한 채 수직으로 움직여 대상을 위아래로 훑듯이 촬영함으로써 대상을 자세히 보여 준다.",
+ "달리는 바퀴가 달린 삼각대를 이용하여 카메라가 대상에 가까워지는 달리 인(dolly in) 방식이나 멀어지는 달리 아웃(dolly out) 방식으로, 풍부한 공간감과 운동감을 준다.",
+ "최근에는 무인 항공기인 드론(drone)을 이용하여 카메라를 좀 더 자유롭게 이동할 수 있게 되면서 예전에는 촬영하기 어려웠던 장면이나 컴퓨터 그래픽스로만 표현할 수 있었던 장면까지 촬영할 수 있게 되었다.",
+ "핸드헬드(handheld): 사람이 직접 카메라를 들고 이동하며 촬영하는 방식으로, 거칠고 투박하지만 긴장감과 생생한 역동감을 주는 효과가 있다.",
+ "크레인(crane): 크레인이라는 장치를 사용하여 카메라를 이동하는 방식으로, 자유롭게 이동하며 촬영함으로써 앵글에 다양한 변화를 주어 극적 운동감을 표현할 수 있다."],
+/* 11 미장센 · 몽타주 */
+["시각적 요소에는 ‘미장센(mise-en-scène)’과 ‘몽타주(montage)’도 있다.",
+ "미장센은 프레임 안에 기본 배경뿐 아니라 인물·조명·의상·분장·카메라의 움직임 등 모든 시각적 요소들을 배치하는 연출 방법이다.",
+ "잘 짜인 미장센은 시청자에게 시각적 쾌감을 주며, 인물이 처한 상황, 인물들 간의 관계, 사건의 전개 양상, 주제와 관련된 메시지 등을 표현할 수도 있다.",
+ "몽타주는 따로따로 촬영한 숏들을 적절하게 떼어 붙여서 하나의 긴밀하고도 새로운 장면이나 내용으로 만드는 편집 구성의 한 방법이다.",
+ "몽타주를 활용한 숏과 숏의 결합은 관객이 그 이미지들을 연관 지어 해석하게 만듦으로써 이야기를 효과적으로 전달할 수 있다.",
+ "예를 들어 찰리 채플린의 영화 <모던 타임스>는 세 숏의 결합으로 시작한다. ㄱ은 시계가 클로즈업되어 있고 ㄴ은 떼 지어 가는 양떼들, ㄷ은 지하철역에서 나오고 있는 사람들을 보여 준다.",
+ "세 숏을 각각 떼어 놓고 본다면 서로 아무런 연관이 없는 것으로 보인다. 그러나 세 숏을 붙이면 ㄴ의 양떼들이 ㄷ의 출근하는 사람들의 모습을 비유하고 있으며 ㄱ의 시계는 출근 시간을 의미한다는 것을 자연스럽게 깨닫게 된다."],
+/* 12 청각적 요소 */
+["시나리오의 대사는 배우에 의해 구현된다. 배우는 대사에 담긴 의미나 의도를 해석하고 그에 따라 억양을 달리하거나 특정 단어를 강조하는 등의 방식으로 풍부한 의미를 담아 표현할 수 있다.",
+ "인물이 속한 계층, 지역, 직업적 특성 등도 배우의 연기를 통해 각각에 어울리는 음성적 특질을 활용한 대사로써 표현될 수 있다.",
+ "음향 효과는 영상에 결합되면서 다양한 의미를 만들어 낸다. 음향 효과는 관습적으로 사용되는 경우가 많다. 예를 들어 밤길의 발자국 소리, 음산하고 무거운 소리 등은 공포감을 조성한다.",
+ "음향 효과는 때로 인물의 심리나 상징적 의미를 표현하기도 한다.",
+ "배경 음악은 관객이나 시청자의 정서적 체험을 더욱 극대화한다. 예를 들어 공포 영화에서는 날카롭고 긴장감 있는 현악을 통해 관객의 공포감을 배가한다.",
+ "추격 장면에서는 빠른 템포의 음악이 사용되고, 역사극의 전투 장면에서는 장중한 오케스트라 음악이 사용된다.",
+ "음악은 이처럼 특정 상황을 묘사하는 데 쓰이거나 주제 음악으로 반복적으로 사용되면서 전하려는 의미를 효과적으로 형상화한다."],
+/* 13 비교 · 활동 */
+["(유인물 비교) 전달 방식: 문학은 서술자나 시적 화자의 말과 글로 간접적으로 전달하고, 영상은 시각적·청각적 이미지로 전달한다.",
+ "(유인물 비교) 매체: 문학은 문자 언어와 음성 언어, 영상은 카메라 촬영(필름·디지털)이다. / 수용: 문학은 독자가 상상력을 발휘하며 수용하고, 영상은 직관적으로 수용한다.",
+ "(활동 2) 애니메이션 <낮잠>: 동요 <우리 유치원> → 드르륵 문 열리는 소리에 동요가 멈춤 → 끼이익 문소리, 스산한 바람 소리, 아빠의 터벅터벅 발소리 → “어? 여기야, 여기.”와 희망찬 종소리 → 휠체어가 계단에 부딪히는 ‘쿵’ → 스산한 바람과 슬픈 느낌의 종소리. 시각적 요소와 청각적 요소를 결합·배치하여 장애아를 둔 가족의 현실을 형상화한다.",
+ "(활동 3) 박철의 시 <영진설비 돈 갖다주기>는 아내의 심부름으로 영진설비에 노임 4만 원을 갖다주러 길을 나섰다가 비를 만나고, 럭키슈퍼 앞에서 병맥주를 마시고, 재스민 한 그루를 사는 가장의 모습을 절제된 언어로 보여 준다. 현실과 이상 사이에서 갈등하며 생활에 적응하지 못하는 가장을 형상화한다.",
+ "(활동 3) EBS <시네포엠>은 시를 접할 때 떠오르는 이미지와 감각을 드라마 형식으로 담은 영상 시이다.",
+ "(활동 4) 로맨틱 코미디의 관습: 밝고 따뜻한 색감(설렘·희망), 미끄러져 넘어지거나 음료를 쏟는 과장된 동작, 데이트 과정을 짧은 장면들의 몽타주로 보여 주어 전개 속도를 높임, 호감은 경쾌하고 밝은 음악·로맨틱한 순간은 부드러운 음악·진전과 절정은 리듬감 있고 격정적인 음악."],
+/* 14 시민 덕희 인터뷰 */
+["(유인물 · 《씨네21》 2024. 12. 6.) <시민 덕희>는 범죄 수사물이지만 과감한 추격이나 격렬한 액션은 적고 택시, 전화 장면이 주를 이룬다. 그래서 관객이 지루하게 받아들일 수 있다는 걱정이 있었다.",
+ "핸드헬드로 화면이 계속 움직이게 해서 컷과 신의 리듬이 끊이지 않게 했다. 콘티에서는 고정인 장면도 편안한 호흡으로 움직여야겠다 싶으면 감독과 상의했고, 해 보니 그 편이 맞았다.",
+ "칭다오 거리에서 수선집으로 변장한 장면은 달리 숏으로 전경에서 덕희에게 초점을 맞추고, 3~5초의 짧은 컷으로 속도감을 유지했다. 계획된 아주 중요한 숏이었다.",
+ "코로나19로 해외 로케이션이 막혀 군산 구시가지에 세트를 지었다. 세트 양쪽을 크로마키로 막고 CG로 후반 작업을 했는데, 실제 중국의 모습을 찍어 올 수 없어 불안했다. CG의 위험을 줄이고 실제 세트를 살려 효율적으로 프레이밍한 것이 달리 숏이다.",
+ "한국의 덕희는 아이 레벨 숏으로, 칭다오의 재민은 수평에 맞지 않게 기울인 더치 앵글이나 과감한 클로즈업으로 찍었다. 렌즈로도 나누어 한국은 일반 렌즈, 중국은 특수 렌즈로 색감과 질감을 달리했다.",
+ "콜센터는 창문을 신문과 인쇄물로 막아 투과되는 빛으로 시간대를 보여 주었고, 형광등의 푸른 톤에 호박빛 조명등을 더했다.",
+ "감독은 중요한 단서인 ‘춘화루’ 간판을 붉은색으로 하는 것, 극적인 상황에서 붉은빛이 재민의 얼굴에 드리우는 조명을 핵심으로 여겼다.",
+ "코미디가 가장 어려웠다. 웃음은 편집과 음악, 배우의 연기에 기대므로, 카메라는 계획된 기교보다 현장의 애드리브와 호흡을 포착하려 했다."]];
+const PARA=SENTS.map(a=>a.join(' '));
+const EZ=[
+["형상화: 눈에 보이지 않는 것(마음·생각)을 어떤 방법으로 눈에 보이게, 또렷한 모양으로 만들어 내는 것. 특히 예술로 다시 만들어 내는 것.","웹툰은 말풍선 모양, 소리 흉내 말(음성 상징어), 글자 모양으로 인물 기분과 소리를 보이게 만든다.","문학과 영상은 메시지·감정·아름다움 같은 눈에 안 보이는 것을 또렷한 모양으로 보여 준다.","문학은 글자와 말(구술)로 형상화한다(언어적 형상화). 갈래마다 방법이 다르다.","영상은 보이는 요소와 들리는 요소를 함께 엮어서 형상화한다.","요즘은 누구나 보고 만들고 영향을 주고받으니, 형상화 방법을 알아야 주인답게 즐기고 만들 수 있다."],
+["갈래마다 주제를 드러내는 방법이 다르다. 갈래의 요소들이 떼어 낼 수 없이(유기적으로) 어울려 뜻을 만들기 때문.","서정(시): 내 마음·생각을 리듬(운율) 있고 뜻이 담긴(함축적) 말로 표현한다.","비유·상징 같은 표현과, 눈·귀·코로 느끼는 듯한 그림(감각적 심상)으로 주제를 드러낸다.","〈떨어져도 튀는 공처럼〉: ‘살아 봐야지’, ‘공이 되어’를 되풀이해 리듬을 만들고, 좋은 삶의 자세를 튀어 오르는 공에 빗대 눈에 그려지게 했다.","실패해도 공처럼 다시 튀어 올라 이겨 내자는 주제를 넌지시 드러낸다.","〈나는 오늘〉: 바뀌는 마음을 토마토·나무·유리·구름·종이에 빗댄다. ‘네 앞에서 온몸이 붉게 물든’ 토마토 = 좋아하는 사람 앞에서 빨개진 나."],
+["서사(소설): 작가가 상상으로 꾸며 낸 이야기.","언제·어디서(배경) 인물이 겪는 사건으로 갈등이 또렷해진다.","이야기를 들려주는 사람(서술자)의 말하는 방식과 문체로 주제를 드러낸다.","나: “장인님! 이제 저…….” 혼례(성례)를 시켜 달라고 하면 장인은 늘 “이놈아! 아직 덜 컸잖아!” 한다.","덜 컸다는 건 내가 아니라, 내 아내가 될 점순이의 키다.","돈 한 푼 안 받고 3년 7개월이나 일했는데, 키가 아직 안 컸다니 언제 크는 건지 정말 모르겠다.","1930년대 농촌, 우직하고 순한 데릴사위(나)와 꾀 많은 장인이 결혼 문제로 다툰다.","‘나’의 눈으로 우스꽝스럽게(해학적 문체) 말하면서 그때 농촌 현실을 꼬집고, 꾸밈없는 삶의 건강함을 보여 준다."],
+["극: 꾸민 사건으로 삶의 진실을 전한다는 점은 소설(서사)과 같다.","다른 점: 들려주는 사람(서술자) 없이 대사와 행동만으로 진행되고, 지금 눈앞에서 벌어지는 것처럼 보여 준다(현재화).","무대·화면에 올리려고 해설과 지시문(행동 지시)을 쓴다.","나영: “난 지치지 않을 거야. 자, 힘을 내.” 할매·희정 엄마가 노래로 받는다.","(양손을 머리 위로 올리고 합창) ← 이 괄호가 지시문. 셋이 함께 “자, 힘을 내, 어서.”","뮤지컬 〈빨래〉는 대사·노래·행동으로, 힘든 현실에서도 희망을 놓지 않는 이웃들을 보여 준다."],
+["교술(수필 등): 겪은 일·생각·깨달음을 있는 그대로 쓴다.","형식이 자유롭고, 글쓴이만의 생각이 드러나 개성이 있으며, 읽는 사람에게 교훈·감동·깨달음을 준다.","벗은 술잔을 나누거나 손잡고 가까이 앉은 사람만이 아니다.","말하고 싶어도 참는 벗, 말 안 하려 해도 저절로 털어놓게 되는 벗 — 이 두 벗에서 우정이 얼마나 깊은지 알 수 있다.","박제가는 우정에 대한 생각을 꾸밈없이, 자유롭고 솔직하게 썼다."],
+["영상은 보이는 요소(빛·색상·구도·동작)와 들리는 요소(대사·음향 효과·배경 음악)를 엮어 영화·드라마·광고·애니메이션을 만든다.","빛은 영상 전체 분위기를 만든다. 예술은 오래전부터 빛과 어둠에 뜻을 담아 왔다.","빛 = 진실·안전·즐거움, 어둠 = 악·공포·알 수 없는 것.","코미디·뮤지컬은 밝고 그림자 거의 없는 하이 키 조명, 범죄·스릴러는 그림자 많고 어두운 로 키 조명.","어떤 감독은 이 익숙한 공식을 일부러 뒤집어 개성 있게 표현한다.","〈남한산성〉: 싸우자는 신하와 항복하자는 신하 사이에서 고민하는 인조의 얼굴을 반은 밝게, 반은 어둡게 찍었다."],
+["색은 감정을 강하게 건드리고 전체 분위기를 만든다.","문화마다 조금 다르지만, 차가운 색(파랑) = 냉정·평온·조용함 / 따뜻한 색(빨강·노랑) = 욕망·공격성·흥분.","〈보건 교사 안은영〉: 밝고 알록달록한 젤리로 사랑의 감정을 보여 줬다."],
+["구도에 관한 요소: 숏과 앵글.","숏 = 카메라를 끊지 않고 찍은 한 장면. 숏이 모여 신, 신이 모여 시퀀스.","신 = 같은 시간·같은 곳의 이야기 묶음 / 시퀀스 = 신이 모인 큰 이야기 묶음 / 프레임 = 화면 네모 틀.","숏은 화면 안에서 인물이 얼마나 멀리·크게 보이는지로 나눈다.","익스트림 롱 숏: 아주 넓게, 첫머리에서 ‘여기가 어디’를 알려 줌. 롱 숏: 인물과 주변을 넓게, 상황 전체를 보여 줌.","미디엄 숏: 허리~머리, 동작을 강조.","클로즈업: 얼굴·물건을 크게, 마음이나 물건의 상징을 보여 줌. 익스트림 클로즈업: 눈·손 같은 한 부분을 아주 크게, 더 강하게."],
+["앵글 = 카메라가 대상을 비추는 각도. 각도에 따라 느낌이 달라진다.","눈높이: 가장 평범하고 객관적, 감독의 해석이 가장 적다.","로 앵글(밑에서 올려다봄)과 하이 앵글(위에서 내려다봄)은 모습을 일부러 비틀어 여러 느낌을 만든다.","〈힘쎈여자 도봉순〉: 도봉순을 로 앵글로 → 더 크고 강해 보임.","혼쭐난 악당을 하이 앵글로 → 더 작고 약해 보임."],
+["동작에 관한 요소: 동선(인물이 움직이는 길)과 카메라 이동 방식.","화면 안에서 인물이 어떻게 움직이는지만으로도 느낌이 달라진다.","카메라 쪽으로 다가오는 인물이 적이면 위협, 친구면 호감을 느낀다.","곡선으로 움직이면 우아하고, 직선으로 움직이면 강렬하다.","위로 올라가면 기쁨·자유, 아래로 내려가면 슬픔·좌절."],
+["카메라를 어떻게 움직이느냐로도 뜻이 생긴다. 대표: 팬·틸트·달리.","팬: 제자리에서 좌우로 → 넓은 배경을 가로로. 틸트: 제자리에서 위아래로 → 대상을 훑어 자세히.","달리: 바퀴 달린 받침으로 다가가거나(달리 인) 멀어짐(달리 아웃) → 공간감·움직임.","드론: 하늘을 나는 카메라로 예전엔 못 찍던 장면, CG로만 만들던 장면까지 찍는다.","핸드헬드: 손에 들고 찍음. 거칠지만 긴장감·생생함.","크레인: 장치로 높이·위치를 자유롭게 바꿔 극적인 움직임."],
+["보이는 요소에는 미장센과 몽타주도 있다.","미장센: 화면 안에 배경·인물·조명·옷·분장·카메라 움직임 등 보이는 모든 것을 배치하는 연출.","잘 짜인 미장센은 보기 좋고, 인물의 상황·관계·사건 흐름·주제까지 보여 준다.","몽타주: 따로 찍은 숏들을 떼어 붙여 새로운 장면·뜻을 만드는 편집.","숏을 이어 붙이면 관객이 스스로 연결해 해석해서 이야기가 잘 전달된다.","〈모던 타임스〉 첫머리: ㄱ 시계 클로즈업 → ㄴ 몰려가는 양 떼 → ㄷ 지하철역에서 나오는 사람들.","따로 보면 상관없어 보이지만 붙이면 ‘양 떼 = 출근하는 사람들’, ‘시계 = 출근 시간’으로 읽힌다."],
+["대사는 배우가 살려 낸다. 뜻을 해석해 억양을 바꾸거나 한 낱말을 세게 말해 뜻을 풍부하게 한다.","인물의 계층·지역·직업도 목소리(말투·사투리)로 드러낼 수 있다.","음향 효과는 뜻을 만든다. 익숙한 공식이 많다: 밤길 발소리, 음산하고 무거운 소리 → 공포.","소리가 인물의 마음이나 상징을 나타내기도 한다.","배경 음악은 감정을 더 크게 만든다. 공포 영화의 날카로운 현악 → 무서움 두 배.","쫓는 장면은 빠른 음악, 사극 전투는 웅장한 오케스트라.","음악은 상황을 그리거나, 주제 음악으로 되풀이되며 뜻을 전한다."],
+["전달: 문학은 서술자·화자의 말과 글로 간접적으로 / 영상은 보이고 들리는 이미지로.","매체: 문학은 글자·말 / 영상은 카메라(필름·디지털). 받아들이기: 문학은 상상하며 / 영상은 바로(직관적으로).","〈낮잠〉: 밝은 동요 → 문소리에 멈춤 → 스산한 소리·발소리 → 희망찬 종소리 → 휠체어 ‘쿵’ → 슬픈 종소리. 보이는 것과 들리는 것을 엮어 장애아 가족의 현실을 보여 줌.","〈영진설비 돈 갖다주기〉: 4만 원 심부름을 가다 비를 만나 맥주를 마시고 재스민을 사는 가장. 현실과 꿈 사이에서 흔들리는 가장을 담담한 말로.","〈시네포엠〉: 시에서 떠오르는 그림과 느낌을 드라마처럼 찍은 ‘영상 시’.","로맨틱 코미디의 공식: 밝고 따뜻한 색, 과장된 넘어짐·음료 쏟기, 데이트는 짧은 장면 몽타주로 빠르게, 장면마다 어울리는 음악."],
+["〈시민 덕희〉는 범죄 수사 영화인데 추격·액션이 적고 택시·전화 장면이 많아 지루할까 걱정했다.","그래서 손에 든 카메라(핸드헬드)로 화면을 계속 움직여 리듬이 끊기지 않게 했다.","칭다오 수선집 장면은 달리 숏으로 덕희에게 초점을 맞추고 3~5초 짧은 컷으로 빠르게.","코로나로 중국에 못 가 군산에 세트를 지었다. 양옆은 CG로. 진짜 세트를 살리려고 달리 숏을 썼다.","한국의 덕희는 눈높이(아이 레벨), 중국의 재민은 기울인 더치 앵글·과감한 클로즈업. 렌즈도 달리했다.","콜센터: 창을 신문으로 막아 스미는 빛으로 시간을 보여 주고, 형광등 푸른빛 + 호박빛 조명.","중요한 단서 ‘춘화루’ 간판은 빨강, 극적인 순간 재민 얼굴에 붉은빛.","코미디가 가장 어려웠다. 그래서 카메라는 미리 짠 기술보다 현장의 즉흥 연기와 호흡을 담았다."]];
+const CUT={"0-0":"형상화란 / 형체로는 분명히 나타나 있지 않은 것을 / 어떤 방법이나 매체를 통하여 / 구체적이고 명확한 형상으로 / 나타내는 것","4-3":"말하고 싶은 것이 있어도 / 입 밖으로 꺼내지 않는 벗이 있고, / 말하고 싶지 않은 것이 있으나 / 저도 모르게 저절로 / 입 밖으로 튀어 나오는 벗이 있습니다."};
+
+const LITC='#c99a16',SEE='#2E7E80',HEAR='#7a6fb0';
+const SC=[
+/* 00 형상화란 */
+{nav:'형상화란',role:'생각 불러오기 · 들어가며',goal:'형상화의 뜻을 알고, 문학과 영상이 각각 무엇으로 형상화하는지 구분한다.',
+ easy:E([["형상화","눈에 안 보이는 것을 구체적이고 또렷한 모양으로 나타냄"],["추상적","눈에 보이는 모양이 없는"],["구술","입으로 말함"],["음성 상징어","소리나 모양을 흉내 낸 말(쾅, 반짝반짝)"],["주체적·능동적","스스로, 적극적으로"]]),
+ q:'눈에 보이지 않는 마음은 어떻게 ‘보이게’ 만들까?',
+ steps:[{cap:'형상화란 형체로 분명히 나타나 있지 않은 것을 구체적이고 명확한 형상으로 나타내는 것이다. 특히 어떤 소재를 예술적으로 재창조하는 것을 말한다.',s:[1]},
+  {cap:'웹툰 〈오무라이스 잼잼〉은 말풍선 모양, 음성 상징어(소리를 흉내 낸 말), 글꼴 모양으로 인물의 기분과 소리를 형상화한다.',btn:'웹툰의 형상화',d:2.6,s:[2]},
+  {cap:'문학과 영상은 메시지·정서·미적 체험 같은 추상적 대상을 구체적 형상으로 표현한다. 문학은 문자와 구술로(언어적 형상화), 영상은 시각적 요소와 청각적 요소를 결합해서.',btn:'문학 ↔ 영상',d:3,s:[3,4,5],
+   ch:{q:'영상의 형상화 방법은?',key:'vid',o:[{t:'시각적 요소 + 청각적 요소의 결합',v:1,fb:'맞아. 이어서 보자.'},{t:'문자와 구술',v:0,ok:false,fb:'문자와 구술은 문학의 형상화(언어적 형상화)야.'}]}},
+  {cap:'수용과 생산, 상호 작용이 활발한 오늘날, 주체적·능동적으로 즐기고 만들려면 형상화 방법을 알아야 한다. 먼저 문학을 갈래별로, 다음 영상을 시각·청각으로 나누어 보자.',btn:'왜 알아야 할까',d:2.8,s:[6]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3),o1=OUT(p,1),o2=OUT(p,2);let s=flat(BGC[0])+head('형상화 · 形象化',MUK);
+  /* 1단계: 흐릿한 마음 → 또렷한 모양 */
+  if(o1>0){const g=o1;s+=G(g*a,`<circle cx="190" cy="230" r="${f1(70)}" fill="#cfc6b4" opacity=".35"/><circle cx="170" cy="215" r="44" fill="#cfc6b4" opacity=".35"/><circle cx="215" cy="250" r="40" fill="#cfc6b4" opacity=".35"/>`+big(190,238,'마음 · 생각',20,'#8a8174'))
+    +G(g*IN(p,0,.3),arrowTo(290,230,480,230,MUK,{w:3,dash:'8 6'}))
+    +G(g*IN(p,0,.5),`<path d="M600 300C520 240 520 170 565 160C590 155 600 175 600 185C600 175 610 155 635 160C680 170 680 240 600 300Z" fill="${CORAL}" filter="url(#psh)"/>`+big(600,345,'구체적 · 명확한 형상',20,MUK))
+    +kw(400,410,'보이지 않는 것을 보이게',ease(sub(a,.6,1))*g,{z:22});}
+  /* 2단계: 웹툰 */
+  if(b>0&&o2>0){const g=b*o2;s+=G(g,win('w_omurice',90,70,400,225,{cap:'웹툰 〈오무라이스 잼잼〉'}))
+    +[['말풍선 모양','#FADE85',650,110],['음성 상징어 (쿵! 반짝)','#F1A1BC',650,185],['글꼴 모양','#BFE0DD',650,260]].map(([t,c,x,y],j)=>G(g*IN(p,1,.2+j*.15),tag(x,y,t,{bg:c,z:17})+arrowTo(560,y,500,y,MUK,{w:2}))).join('')
+    +G(g*IN(p,1,.6),note(600,390,['인물의 기분 · 소리','→ 눈에 보이게'],{r:2}));}
+  /* 3단계: 문학 ↔ 영상 */
+  if(c>0){const g=c;s+=G(g*IN(p,2,0),box(220,220,300,['문자 · 구술(입말)','갈래마다 다르게 발전'],{t:'문학 = 언어적 형상화',tc:LITC,st:LITC,sw:3,z:17}))
+    +G(g*IN(p,2,.25),box(580,220,300,['시각적 요소 + 청각적 요소','조화롭게 결합 → 다양한 장르'],{t:'영상',tc:SEE,st:SEE,sw:3,z:17})+cam(700,145,1,{c:SEE}))
+    +G(g*IN(p,2,.5),tag(400,110,'메시지 · 정서 · 미적 체험 (추상적 대상)',{bg:'#FADE85',z:16})+arrowTo(330,125,250,160,MUK)+arrowTo(470,125,550,160,MUK));}
+  if(d>0)s+=G(d,kw(400,350,'주체적 · 능동적으로 수용하고 생산하려면',1,{z:20})+tag(250,420,'① 문학: 갈래별',{bg:'#FADE85',z:16})+tag(550,420,'② 영상: 시각 · 청각',{bg:'#BFE0DD',z:16}));
+  return s;},
+ quiz:{q:'형상화의 뜻으로 알맞은 것은?',o:[{t:'형체가 분명하지 않은 것을 구체적이고 명확한 형상으로 나타냄',ok:1,fb:'맞아. 마음 → 하트, 소리 → 음성 상징어처럼.'},{t:'실제 있었던 일을 있는 그대로 기록함',fb:'그건 기록이야. 형상화는 보이지 않는 것을 보이게 만드는 것(①).'}]},
+ final:'형상화 = 보이지 않는 것을 구체적·명확한 형상으로. 문학은 문자·구술로(언어적 형상화, 갈래별), 영상은 시각적 요소 + 청각적 요소의 결합으로 형상화한다.',next:'시(서정 갈래)는 마음을 어떻게 보이게 할까?'},
+
+/* 01 서정 */
+{nav:'서정 · 튀는 공',role:'문학의 형상화 ① 서정 갈래',goal:'서정 갈래의 형상화 요소(운율 · 함축 · 비유 · 상징 · 감각적 심상)를 작품에서 찾는다.',
+ easy:E([["유기적","떼어 낼 수 없이 서로 이어진"],["운율","시의 리듬. 같은 말·소리의 반복 등"],["함축적","뜻을 속에 담은"],["감각적 심상","눈·귀·코·혀·피부로 느끼는 듯한 그림"],["탄력적","튀어 오르는 힘이 있는"]]),
+ q:'시는 ‘다시 일어서는 마음’을 어떻게 보이게 할까?',
+ steps:[{cap:'문학은 갈래마다 주제를 형상화하는 방법이 다르다. 서정 갈래는 개인의 정서를 운율이 느껴지는 함축적 언어로, 비유·상징과 감각적 심상으로 형상화한다.',s:[1,2,3]},
+  {cap:'정현종의 〈떨어져도 튀는 공처럼〉: ‘살아 봐야지’, ‘공이 되어’를 반복해 운율을 만들고, 바람직한 삶의 자세를 떨어져도 튀는 공에 비유했다(시각적 심상).',btn:'튀는 공',d:3,s:[4]},
+  {cap:'실패와 난관을 만나더라도 공처럼 유연하고 탄력적인 힘으로 맞서 이겨 내자는 주제를 함축적으로 드러낸다.',btn:'주제',d:2.4,s:[5],
+   ch:{q:'이 시가 주제를 드러내는 방법이 아닌 것은?',key:'how',o:[{t:'서술자가 사건을 차례로 들려줌',v:1,fb:'맞아, 그건 서사 갈래의 방법이야. 서정은 운율·비유·심상.'},{t:'같은 말의 반복으로 운율을 만듦',v:0,ok:false,fb:'반복은 이 시가 쓴 방법이야(‘살아 봐야지’). 아닌 것을 골라 봐.'}]}},
+  {cap:'(활동 1) 오은의 〈나는 오늘〉은 시시각각 변하는 마음을 토마토·나무·유리·구름·종이에 빗댄다. “나는 오늘 토마토 / 네 앞에서 온몸이 그만 / 붉게 물들고 말았다”',btn:'나는 오늘 토마토',d:3,s:[6]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3),ob=OUT(p,1),od=OUT(p,3);let s=flat(BGC[1])+head('문학 ① 서정 갈래',LITC);
+  if(ob>0)s+=G(ob,box(400,210,520,['개인의 주관적 정서 · 사상','운율이 느껴지는 함축적 언어'],{t:'서정 갈래',tc:LITC,st:LITC,sw:3,z:18})
+    +['운율','함축','비유 · 상징','감각적 심상'].map((t,j)=>G(IN(p,0,.25+j*.12),tag(165+j*157,330,t,{bg:['#FADE85','#F1A1BC','#BFE0DD','#CFC8EA'][j],z:17}))).join('')
+    +G(IN(p,0,.7),note(400,410,['요소들이 유기적으로 어우러져 의미를 만든다'],{z:20})));
+  if(b>0&&od>0){const g=b*od,t=p(1),bx0=L(120,560,ease(Math.min(1,t*1.1))),fl=330,by=fl-Math.abs(Math.sin(t*PI*3.2))*170*(1-.45*t);
+   s+=G(g,ln(60,fl+22,740,fl+22,'#8a8174',{w:3})+`<circle cx="${f1(bx0)}" cy="${f1(by)}" r="22" fill="${CORAL}" filter="url(#psh)"/><path d="M${f1(bx0-16)} ${f1(by-6)}Q${f1(bx0)} ${f1(by+6)} ${f1(bx0+16)} ${f1(by-6)}" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`
+    +big(400,82,'〈떨어져도 튀는 공처럼〉 정현종',20,MUK)+G(IN(p,1,.2),tag(200,130,'살아 봐야지',{bg:'#FADE85',z:18,r:-3}))+G(IN(p,1,.45),tag(420,130,'공이 되어',{bg:'#FADE85',z:18,r:2}))+G(IN(p,1,.6),tag(620,130,'살아 봐야지',{bg:'#FADE85',z:18,r:-2}))
+    +G(IN(p,1,.75),kw(400,410,'반복 → 운율 · 공에 비유 → 시각적 심상',1,{z:19})));
+   if(c>0)s+=G(c*g,tag(560,240,'실패 · 난관',{bg:'#cfc6b4',z:16})+note(250,240,['유연하고 탄력적인 힘으로','맞서 이겨 내자'],{c:'#BFE0DD',r:-2,z:21}));}
+  if(d>0){s+=G(d,win('bg_tomato',40,60,430,242,{z:L(1,1.25,IN(p,3,.3,1)),fx:.22,fy:.35,cap:'상상 장면 그림: 좋아하는 사람 앞에서'})+IMG(34,54,476,308,1)
+    +box(630,150,260,['나는 오늘 토마토','네 앞에서 온몸이 그만','붉게 물들고 말았다'],{t:'오은 〈나는 오늘〉',tc:CORAL,z:16})
+    +['토마토','나무','유리','구름','종이'].map((t,j)=>G(IN(p,3,.3+j*.1),tag(530+(j%3)*95,290+Math.floor(j/3)*44,t,{bg:j?CREAM:'#F1A1BC',z:15}))).join('')
+    +G(IN(p,3,.7),kw(400,420,'시시각각 변하는 마음 → 여러 대상에 빗댐',1,{z:19})));}
+  return s;},
+ quiz:{q:'〈떨어져도 튀는 공처럼〉에서 ‘공’은 무엇을 형상화할까?',o:[{t:'실패해도 다시 일어서는 삶의 자세',ok:1,fb:'맞아. 떨어져도 튀는 공 = 유연하고 탄력적으로 이겨 내는 자세(④⑤).'},{t:'어린 시절의 놀이 추억',fb:'공은 비유야. 바람직한 삶의 자세를 공에 빗댔어(④).'}]},
+ final:'서정 갈래: 주관적 정서를 운율 있는 함축적 언어로, 비유·상징·감각적 심상으로 형상화. 〈떨어져도 튀는 공처럼〉은 반복(운율)과 공의 비유(시각적 심상)로 ‘실패에도 탄력 있게 이겨 내자’는 주제를 드러낸다.',next:'소설(서사 갈래)은 무엇으로 주제를 드러낼까?'},
+
+/* 02 서사 */
+{nav:'서사 · 봄·봄',role:'문학의 형상화 ② 서사 갈래',goal:'서사 갈래의 요소(배경 · 인물 · 사건 · 갈등 · 서술자 · 문체)를 〈봄·봄〉에서 찾는다.',
+ easy:E([["성례","혼인의 예식을 지냄(혼례)"],["데릴사위","처가에 들어가 사는 사위"],["해학적","익살스럽고 우스운"],["짜장","과연 정말로"],["서술자","소설에서 이야기를 들려주는 사람"]]),
+ q:'소설은 웃기는 이야기로 무엇을 꼬집을까?',
+ steps:[{cap:'서사 갈래는 작가의 상상력으로 꾸며 낸 이야기다. 시간적·공간적 배경 속 인물들이 겪는 사건으로 갈등이 구체화되고, 서술자의 서술 방식과 문체로 주제를 형상화한다.',s:[1,2,3]},
+  {cap:'김유정 〈봄·봄〉: “장인님! 인젠 저…….” 혼례(성례)를 시켜 달라는 ‘나’에게 장인은 늘 “이 자식아! 성례구 뭐구 미처 자라야지!” 한다.',btn:'장인님!',d:2.8,s:[4]},
+  {cap:'자라야 하는 것은 ‘나’가 아니라 점순이의 키다. ‘나’는 돈 한 푼 안 받고 3년 7개월을 일했는데, 키가 언제 자랄지 ‘짜장 영문 모른다’.',btn:'점순이의 키',d:3,s:[5,6]},
+  {cap:'1930년대 농촌, 우직하고 순박한 데릴사위와 교활한 장인의 혼인 갈등. ‘나’의 시점과 해학적 문체로 농촌 현실을 비판하고 꾸밈없는 삶의 건강성을 형상화한다.',btn:'형상화 방법',d:3,s:[7,8],
+   ch:{q:'〈봄·봄〉의 문체는?',key:'tone',o:[{t:'해학적 문체 — 웃기게',v:1,fb:'맞아. 이어서 보자.'},{t:'비장한 문체 — 무겁고 슬프게',v:0,ok:false,fb:'‘짜장 영문 모른다’처럼 익살스러워. 해학적 문체야.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3),oa=OUT(p,1);let s=flat(BGC[1])+head('문학 ② 서사 갈래',LITC);
+  if(oa>0)s+=G(oa,box(400,150,560,['작가의 상상력으로 꾸며 낸 이야기'],{t:'서사 갈래',tc:LITC,st:LITC,sw:3,z:18})
+    +[['배경 (시간 · 공간)',150],['인물 → 사건 → 갈등',400],['서술자 · 문체',650]].map(([t,x],j)=>G(IN(p,0,.2+j*.15),box(x,280,210,[t],{z:16,c:['#FADE85','#F1A1BC','#BFE0DD'][j]}))).join('')
+    +G(IN(p,0,.7),arrowTo(255,280,290,280,MUK)+arrowTo(505,280,540,280,MUK)+kw(400,400,'이 요소들로 주제를 형상화',1,{z:20})));
+  if(b>0){const dim=1-.75*d;s+=G(b*dim,pc('bb-father',590,440,300,{flip:1})+pc('bb-farmhand',230,440,300))+G(OUT(p,2),G(IN(p,1,.1),bub(250,150,'장인님! 인젠 저…….','m',{z:17}))
+    +G(IN(p,1,.45),bub(580,150,'이 자식아! 성례구 뭐구 미처 자라야지!','q',{z:17,dir:-1})));
+   s+=G(IN(p,1,.75)*OUT(p,2),tag(400,60,'김유정 〈봄·봄〉(1935) · ‘나’의 시점',{bg:'#FADE85',z:15}));}
+  if(c>0){const h=L(150,175,ease(sub(c,.3,.9)));s+=G(c*(1-.75*d),pc('bb-girl',410,440,h)+ln(370,440-h,450,440-h,CORAL,{w:2.4,dash:'5 4'})+tag(410,440-h-18,'점순이의 키',{bg:'#F1A1BC',z:14}));
+   const mo=Math.round(43*ease(sub(c,.2,.8)));s+=G(c*OUT(p,3),box(400,105,250,[`${Math.floor(mo/12)}년 ${mo%12}개월째 · 품삯 0원`],{z:17,c:CREAM,st:CORAL,sw:2})+G(IN(p,2,.8),note(400,170,['짜장 영문 모른다'],{z:22,r:-2})));}
+  if(d>0)s+=G(d,box(400,120,620,['1930년대 농촌 · 우직하고 순박한 데릴사위 ↔ 교활한 장인','혼인 문제를 둘러싼 갈등'],{z:15,c:CREAM,st:LITC,sw:2})
+    +tag(170,205,'‘나’의 시점',{bg:'#BFE0DD',z:16})+tag(400,205,'해학적 문체',{bg:'#FADE85',z:16})+tag(630,205,'농촌 현실 비판 · 삶의 건강성',{bg:'#F1A1BC',z:15}));
+  return s;},
+ quiz:{q:'〈봄·봄〉에서 장인이 ‘미처 자라야지’라고 할 때 자라야 하는 것은?',o:[{t:'점순이의 키',ok:1,fb:'맞아(⑤). 장인은 키를 핑계로 혼례를 미루며 ‘나’를 부려 먹어.'},{t:'‘나’의 나이',fb:'‘나’가 아니라 장차 아내가 될 점순이의 키야(⑤).'}]},
+ final:'서사 갈래: 꾸며 낸 이야기, 배경 속 인물의 사건과 갈등, 서술자의 서술 방식·문체로 주제를 형상화. 〈봄·봄〉은 1930년대 농촌의 혼인 갈등을 ‘나’의 시점과 해학적 문체로 그려 현실을 비판하고 삶의 건강성을 보여 준다.',next:'서술자가 없는 갈래(극)는 어떻게 이야기를 전할까?'},
+
+/* 03 극 */
+{nav:'극 · 빨래',role:'문학의 형상화 ③ 극 갈래',goal:'극 갈래가 서사와 같은 점 · 다른 점(서술자 없음, 대사 · 행동, 현재화, 해설 · 지시문)을 구분한다.',
+ easy:E([["현재화","지금 눈앞에서 벌어지는 것처럼 보여 줌"],["상연","연극을 무대에서 공연함"],["상영","영화를 화면에 비춤"],["지시문","배우의 행동·표정·무대를 지시하는 글(괄호)"],["해설","등장인물·무대·때와 곳을 알려 주는 글"]]),
+ q:'들려주는 사람이 없으면 이야기는 무엇으로 흘러갈까?',
+ steps:[{cap:'극 갈래는 허구적 사건으로 삶의 진실을 전한다는 점에서 서사와 같다. 그러나 서술자 없이 대사와 행동으로 사건이 전개되고, 눈앞에서 일어나는 것처럼 현재화한다.',s:[1,2]},
+  {cap:'또 상연·상영을 위한 구체적인 해설과 지시문을 쓴다. 뮤지컬 〈빨래〉: 나영 “난 지치지 않을 거야. 자, 힘을 내.” — 주인 할매와 희정 엄마가 노래로 받는다.',btn:'자, 힘을 내',d:2.8,s:[3,4]},
+  {cap:'“(양손을 머리 위로 올리고 합창) 자, 힘을 내, 어서.” 괄호 속 지시문대로 세 사람이 손을 올린다. 대사·노래·행동으로 희망을 잃지 않는 이웃을 형상화한다.',btn:'지시문',d:2.8,s:[5,6],
+   ch:{q:'‘(양손을 머리 위로 올리고 합창)’은 무엇일까?',key:'dir',o:[{t:'지시문',v:1,fb:'맞아. 배우의 행동을 지시하는 글이야.'},{t:'서술자의 설명',v:0,ok:false,fb:'극에는 서술자가 없어. 괄호 속 행동 지시는 지시문.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),oa=OUT(p,1);let s=flat(BGC[1])+head('문학 ③ 극 갈래',LITC);
+  if(oa>0)s+=G(oa,box(220,200,300,['허구적 사건 → 삶의 진실'],{t:'서사와 같은 점',tc:LITC,z:17})+G(IN(p,0,.3),box(580,200,320,['서술자 ✕ → 대사와 행동','눈앞에서처럼 (현재화)'],{t:'다른 점',tc:CORAL,st:CORAL,sw:2,z:17}))
+    +G(IN(p,0,.5),`<g opacity=".8"><circle cx="580" cy="320" r="24" fill="none" stroke="${CORAL}" stroke-width="3"/>${ln(563,337,597,303,CORAL,{w:3})}</g>`+tag(580,370,'들려주는 사람(서술자) 없음',{bg:CREAM,z:15}))+G(IN(p,0,.7),kw(400,430,'지금 · 여기 · 눈앞에서',1,{z:20})));
+  if(b>0){const up=ease(sub(p(2),.15,.55));const P=[['mu-young',230,'나영'],['mu-landlady',400,'주인 할매'],['mu-mother',570,'희정 엄마']];
+   s+=G(b,win('w_laundry',590,60,190,107,{cap:''})+tag(685,185,'뮤지컬 〈빨래〉 추민주',{bg:'#FADE85',z:13}));
+   P.forEach(([n,x,nm],j)=>{const v=IN(p,1,j*.15);s+=G(v*(1-up),pc(n,x,440,240))+G(v*up,pc(n+'-up',x,440,240))+G(v,tag(x,458,nm,{bg:CREAM,z:13}));});
+   s+=G(IN(p,1,.1)*OUT(p,2),bub(230,180,'난 지치지 않을 거야. 자, 힘을 내.','a',{z:15}))+G(IN(p,1,.45)*OUT(p,2),bub(470,150,'♪ 자, 힘을 내.','p',{z:15}));
+   if(c>0)s+=G(c,tag(400,72,'(양손을 머리 위로 올리고 합창)',{bg:'#F1A1BC',z:17})+tag(400,105,'↑ 지시문',{bg:CREAM,z:13,fc:CORAL})+G(IN(p,2,.5),bub(400,170,'♪ 자, 힘을 내, 어서.','p',{z:17})));}
+  return s;},
+ quiz:{q:'극 갈래가 서사 갈래와 다른 점은?',o:[{t:'서술자 없이 인물의 대사와 행동으로 사건이 전개된다',ok:1,fb:'맞아(②). 그래서 눈앞에서 일어나는 것처럼(현재화) 보여.'},{t:'허구적 사건으로 삶의 진실을 전한다',fb:'그건 서사와 같은 점이야(①). 다른 점을 골라 봐.'}]},
+ final:'극 갈래: 허구로 삶의 진실을 전하는 점은 서사와 같지만, 서술자 없이 대사·행동으로 전개되고 현재화하며, 해설과 지시문을 쓴다. 〈빨래〉는 대사·노래·행동으로 희망을 잃지 않는 이웃들을 형상화한다.',next:'겪은 일을 있는 그대로 쓰는 갈래는?'},
+
+/* 04 교술 */
+{nav:'교술 · 궁핍한 날의 벗',role:'문학의 형상화 ④ 교술 갈래',goal:'교술 갈래의 특징(있는 그대로 · 자유로운 형식 · 개성 · 교훈과 감동)을 〈궁핍한 날의 벗〉에서 찾는다.',
+ easy:E([["교술","겪은 일·생각을 있는 그대로 알려 주는 갈래(수필 등)"],["세계관","세상을 보는 생각"],["발상","새로운 생각을 떠올림"],["도탑다","서로의 정이 깊다"],["진솔","진실하고 솔직함"]]),
+ q:'진짜 친구는 어떤 친구일까?',
+ steps:[{cap:'교술 갈래는 글쓴이가 경험한 사실이나 생각, 깨달음을 있는 그대로 표현한다. 자유로운 형식으로 세계관과 독특한 발상을 드러내 개성을 보이고, 독자에게 교훈·감동·깨달음을 준다.',s:[1,2]},
+  {cap:'박제가 〈궁핍한 날의 벗〉(18세기): 벗이란 술잔을 건네며 정을 나누거나, 손을 잡고 무릎을 맞대고 앉은 사람만을 뜻하지 않는다.',btn:'술잔만이 아니다',d:2.6,s:[3]},
+  {cap:'말하고 싶어도 꺼내지 않는 벗, 말하지 않으려 해도 저절로 털어놓게 되는 벗 — 이 두 부류에서 우정의 깊이를 안다. 우정에 대한 생각을 꾸밈없는 문체로 자유롭고 진솔하게 형상화했다.',btn:'두 부류의 벗',d:3,s:[4,5],
+   ch:{q:'이 글은 어떤 문체로 쓰였을까?',key:'st',o:[{t:'꾸밈없는 문체로 자유롭고 진솔하게',v:1,fb:'맞아. 교술의 특징 그대로야.'},{t:'운율이 있는 함축적 언어로',v:0,ok:false,fb:'그건 서정 갈래의 방법이야.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),oa=OUT(p,1);let s=flat(BGC[1])+head('문학 ④ 교술 갈래',LITC);
+  if(oa>0)s+=G(oa,box(400,150,560,['경험한 사실 · 생각 · 깨달음을 있는 그대로'],{t:'교술 갈래',tc:LITC,st:LITC,sw:3,z:18})
+    +['자유로운 형식','세계관 · 독특한 발상 → 개성','교훈 · 감동 · 깨달음'].map((t,j)=>G(IN(p,0,.25+j*.15),tag(160+j*240,280,t,{bg:['#FADE85','#BFE0DD','#F1A1BC'][j],z:16}))).join(''));
+  if(b>0){s+=G(b,win('bg_seonbi',60,60,420,236,{z:L(1.1,1,b),cap:'박제가 〈궁핍한 날의 벗〉(18세기)'}));
+   s+=G(IN(p,1,.3)*OUT(p,2),box(630,150,250,['술잔을 건네는 사람','손잡고 무릎 맞댄 사람'],{t:'벗이란…',z:16})+G(IN(p,1,.6),big(630,240,'…만은 아니다',22,CORAL)));
+   if(c>0)s+=G(c,box(630,120,260,['말하고 싶어도','입 밖으로 꺼내지 않는 벗'],{z:15,c:'#BFE0DD'})+G(IN(p,2,.25),box(630,225,260,['말하고 싶지 않아도','저절로 튀어 나오는 벗'],{z:15,c:'#FADE85'}))
+     +G(IN(p,2,.5),kw(270,380,'두 부류의 벗 → 우정의 깊이',1,{z:20}))+G(IN(p,2,.7),tag(630,330,'꾸밈없는 문체 · 자유롭고 진솔하게',{bg:'#F1A1BC',z:15})));}
+  return s;},
+ quiz:{q:'교술 갈래의 특징이 아닌 것은?',o:[{t:'서술자 없이 대사와 행동으로 전개된다',ok:1,fb:'맞아, 그건 극 갈래야. 교술은 겪은 일·생각을 있는 그대로.'},{t:'자유로운 형식으로 개성을 드러낸다',fb:'그건 교술의 특징이 맞아(②). 아닌 것을 골라 봐.'}]},
+ final:'교술 갈래: 경험한 사실·생각·깨달음을 있는 그대로, 자유로운 형식으로 표현해 개성을 드러내고 교훈·감동·깨달음을 준다. 〈궁핍한 날의 벗〉은 우정에 대한 생각을 꾸밈없는 문체로 진솔하게 형상화한다.',next:'이제 영상! 빛은 무엇을 만들까?'},
+
+/* 05 빛 */
+{nav:'빛',role:'영상 · 시각적 요소 ① 빛',goal:'빛과 어둠의 상징, 하이 키 · 로 키 조명, 관습을 뒤집는 표현을 구분한다.',
+ easy:E([["하이 키 조명","밝고 화려하며 그림자가 거의 없는 조명"],["로 키 조명","그림자가 많고 어두운 조명"],["관습적","예전부터 흔히 해 오던"],["스릴러","공포감·긴장감을 주려고 만든 연극·영화·소설"],["항전","적에 맞서 싸움"]]),
+ q:'같은 얼굴, 빛만 바꾸면 어떻게 달라질까?',
+ steps:[{cap:'영상은 빛·색상·구도·동작 같은 시각적 요소와 대사·음향 효과·배경 음악 같은 청각적 요소를 결합·배치하며 영화·드라마·광고·애니메이션으로 발전해 왔다.',s:[1]},
+  {cap:'빛은 영상의 전반적 분위기를 만든다. 일반적으로 빛은 진실·안전·즐거움을, 어둠은 악·공포·미지의 것을 상징한다.',btn:'빛과 어둠',d:2.6,s:[2,3]},
+  {cap:'그래서 코미디·뮤지컬은 밝고 그림자가 거의 없는 하이 키 조명을, 범죄·스릴러는 그림자가 많고 어두운 로 키 조명을 주로 쓴다.',btn:'하이 키 · 로 키',d:2.8,s:[4],
+   ch:{q:'범죄 · 스릴러에 주로 쓰는 조명은?',key:'key',o:[{t:'로 키 조명',v:1,fb:'맞아. 그림자 많고 어둡게.'},{t:'하이 키 조명',v:0,ok:false,fb:'하이 키는 코미디 · 뮤지컬처럼 밝은 장르야.'}]}},
+  {cap:'어떤 연출가는 이 관습적 상징을 뒤집어 개성적으로 표현한다. 영화 〈남한산성〉은 항전과 항복 사이에서 고뇌하는 인조의 얼굴을 반은 밝게, 반은 어둡게 처리했다.',btn:'반은 밝게, 반은 어둡게',d:3,s:[5,6]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3),oa=OUT(p,1);let s=flat(BGC[2])+head('영상 · 시각적 요소 ① 빛',SEE);
+  if(oa>0){s+=G(oa,big(220,92,'시각적 요소',22,SEE)+big(580,92,'청각적 요소',22,HEAR)
+    +['빛','색상','구도','동작'].map((t,j)=>G(IN(p,0,.1+j*.08),tag(130+(j%2)*180,150+Math.floor(j/2)*60,t,{bg:'#BFE0DD',z:20}))).join('')
+    +['대사','음향 효과','배경 음악'].map((t,j)=>G(IN(p,0,.4+j*.08),tag(580,150+j*55,t,{bg:'#CFC8EA',z:20}))).join('')
+    +G(IN(p,0,.65),kw(400,350,'결합 · 배치 → 영화 · 드라마 · 광고 · 애니메이션',1,{z:19})));}
+  if(b>0){const g=b*OUT(p,3);s+=G(g,pst('w_light1',210,220,250,{r:-2,cap:'빛 = 진실 · 안전 · 즐거움'})+G(IN(p,1,.35),pst('w_light2',590,220,250,{r:2,cap:'어둠 = 악 · 공포 · 미지의 것'}))+G(IN(p,1,.5),IMG(470,80,712,372,1))
+    +G(IN(p,1,.6),kw(400,425,'빛은 영상의 전반적 분위기를 형성',1,{z:19})));
+   if(c>0)s+=G(c*g,tag(210,62,'하이 키 → 코미디 · 뮤지컬',{bg:'#FADE85',z:16})+tag(590,62,'로 키 → 범죄 · 스릴러',{bg:'#3a3550',fc:'#fff',z:16})
+     +G(IN(p,2,.4),pst('w_extremejob',400,165,100,{r:-4,cap:'코미디'})+pst('w_quietplace',400,300,100,{r:4,cap:'스릴러'}))+G(IN(p,2,.4),EXT(400,385)));}
+  if(d>0)s+=G(d,pst('w_light3',200,230,260,{r:-2,cap:'반은 밝게, 반은 어둡게'})+pst('w_fortress',440,215,170,{r:3,cap:'영화 〈남한산성〉'})
+    +G(IN(p,3,.3),box(640,150,250,['항전 주장 신하','↕','항복 주장 신하'],{t:'고뇌하는 인조',tc:CORAL,z:15}))+G(IN(p,3,.55),kw(560,330,'관습적 상징 뒤집기 → 개성적 표현',1,{z:18})));
+  return s;},
+ quiz:{q:'〈남한산성〉에서 인조의 얼굴을 반은 밝게, 반은 어둡게 처리한 까닭은?',o:[{t:'항전과 항복 사이에서 고뇌하는 마음을 보여 주려고',ok:1,fb:'맞아(⑥). 빛으로 갈라진 마음을 형상화했어.'},{t:'촬영 장소의 조명이 부족해서',fb:'의도한 연출이야. 두 신하 사이의 고뇌를 빛으로 보여 줘(⑥).'}]},
+ final:'빛 = 분위기. 빛(진실·안전·즐거움) ↔ 어둠(악·공포·미지의 것). 하이 키(코미디·뮤지컬) ↔ 로 키(범죄·스릴러). 관습을 뒤집는 표현도 있다: 〈남한산성〉 인조의 반은 밝고 반은 어두운 얼굴.',next:'색은 어떤 감정을 부를까?'},
+
+/* 06 색상 */
+{nav:'색상',role:'영상 · 시각적 요소 ② 색상',goal:'차가운 색 · 따뜻한 색이 암시하는 정서를 구분하고, 〈보건 교사 안은영〉의 젤리를 해석한다.',
+ easy:E([["정서적 호소력","감정을 움직이는 힘"],["암시","넌지시 알림"],["정숙","조용하고 엄숙함"],["원색","섞이지 않은 기본 색(빨강·노랑·파랑 등)"]]),
+ q:'푸른빛과 붉은빛, 마음이 어떻게 달라질까?',
+ steps:[{cap:'영상에서 색상은 강한 정서적 호소력을 지니고 전반적 분위기를 만든다.',s:[1]},
+  {cap:'문화권마다 조금 다르지만 대체로 푸른색 같은 차가운 색은 냉정·평온·정숙을, 붉은색·노란색 같은 따뜻한 색은 욕망·공격성·흥분 상태를 암시한다.',btn:'차가운 색 ↔ 따뜻한 색',d:3,s:[2],
+   ch:{q:'붉은색 · 노란색이 주로 암시하는 것은?',key:'warm',o:[{t:'욕망 · 공격성 · 흥분 상태',v:1,fb:'맞아. 이어서 보자.'},{t:'냉정 · 평온 · 정숙',v:0,ok:false,fb:'그건 푸른색 같은 차가운 색이야.'}]}},
+  {cap:'드라마 〈보건 교사 안은영〉은 밝고 다양한 원색의 젤리로 사랑의 감정을 표현했다.',btn:'원색 젤리',d:2.6,s:[3]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[2])+head('영상 · 시각적 요소 ② 색상',SEE);
+  const sp=ease(sub(b,.1,.8));s+=G(a*OUT(p,2),`<rect x="${f1(400-380*sp)}" y="60" width="${f1(380*sp)}" height="300" rx="8" fill="#2f6fb0" opacity=".85"/><rect x="400" y="60" width="${f1(380*sp)}" height="300" rx="8" fill="#e0504a" opacity=".85"/>`
+    +G(1-sp,kw(400,200,'색상 = 강한 정서적 호소력',a,{z:24}))
+    +G(sp,big(210,140,'차가운 색',28,'#fff')+['냉정','평온','정숙'].map((t,j)=>tag(210,200+j*50,t,{bg:'#dbe8f6',z:18})).join('')
+     +big(590,140,'따뜻한 색',28,'#fff')+['욕망','공격성','흥분 상태'].map((t,j)=>tag(590,200+j*50,t,{bg:'#fde3d6',z:18})).join(''))
+    +G(sp,note(400,410,['문화권마다 다소 다르지만 대체로'],{z:20})));
+  if(c>0){s+=G(c,pst('w_nurse',220,220,280,{r:-3,cap:'드라마 〈보건 교사 안은영〉'}));
+   const J=['#ff5c8a','#ffd23f','#3fc1ff','#7bd389','#b07bff','#ff8c42'];J.forEach((col,j)=>{const v=IN(p,2,.15+j*.08),x=430+(j%3)*110,y=150+Math.floor(j/3)*120-12*Math.sin(v*PI);
+    s+=G(v,`<path d="M${x-30} ${y+30}Q${x-34} ${y-24} ${x} ${y-28}Q${x+34} ${y-24} ${x+30} ${y+30}Z" fill="${col}" opacity=".85" filter="url(#psh)"/><circle cx="${x-8}" cy="${y-8}" r="5" fill="#fff" opacity=".7"/>`);});
+   s+=G(IN(p,2,.7),kw(540,420,'밝은 원색의 젤리 → 사랑의 감정',1,{z:19}));}
+  return s;},
+ quiz:{q:'푸른색 같은 차가운 색이 대체로 암시하는 것은?',o:[{t:'냉정 · 평온 · 정숙',ok:1,fb:'맞아(②).'},{t:'욕망 · 공격성 · 흥분 상태',fb:'그건 붉은색 · 노란색 같은 따뜻한 색이야(②).'}]},
+ final:'색상 = 강한 정서적 호소력 · 분위기. 차가운 색(냉정·평온·정숙) ↔ 따뜻한 색(욕망·공격성·흥분 상태). 〈보건 교사 안은영〉: 밝은 원색 젤리로 사랑의 감정.',next:'카메라는 얼마나 멀리서, 얼마나 크게 찍을까?'},
+
+/* 07 숏 */
+{nav:'숏 · 신 · 시퀀스',role:'영상 · 시각적 요소 ③ 구도(숏)',goal:'숏 · 신 · 시퀀스 · 프레임의 관계를 알고, 숏의 크기 다섯 가지와 쓰임을 구분한다.',
+ easy:E([["숏","카메라를 끊지 않고 찍은 한 장면"],["신","같은 시간·공간의 이야기 단위(숏이 모임)"],["시퀀스","신들이 모인 큰 이야기 단위"],["프레임","영상을 담는 일정한 비율의 네모 틀"],["광대한","크고 넓은"]]),
+ q:'얼마나 가까이 찍느냐로 무엇이 달라질까?',
+ steps:[{cap:'구도와 관련된 시각적 요소에는 숏과 앵글이 있다. 카메라를 끊지 않고 찍은 하나의 장면이 숏이고, 숏이 모여 신, 신이 모여 시퀀스를 이룬다.',s:[1,2,3]},
+  {cap:'숏은 프레임 안에 인물이 얼마나 멀리, 얼마나 크게 보이는지로 나눈다. 익스트림 롱 숏은 광대한 배경으로 장소 정보를, 롱 숏은 인물이 처한 배경과 공간으로 상황의 전반적 맥락을 보여 준다.',btn:'롱 숏',d:2.8,s:[4,5]},
+  {cap:'미디엄 숏은 인물의 허리부터 머리까지 찍어 동작을 강조한다.',btn:'미디엄 숏',d:2.4,s:[6]},
+  {cap:'클로즈업은 얼굴이나 사물을 크게 찍어 인물의 심리나 사물의 상징성을, 익스트림 클로즈업은 특정 부위를 극단적으로 크게 찍어 그것을 더욱 강조한다.',btn:'클로즈업',d:2.8,s:[7],
+   ch:{q:'인물의 심리를 보여 주려면 어떤 숏이 알맞을까?',key:'cu',o:[{t:'클로즈업',v:1,fb:'맞아. 얼굴을 크게!'},{t:'익스트림 롱 숏',v:0,ok:false,fb:'익스트림 롱 숏은 넓은 배경으로 장소 정보를 줄 때 써.'}]}}],
+ draw(p){const a=IN(p,0),oa=OUT(p,1);let s=flat(BGC[2])+head('영상 · 시각적 요소 ③ 구도 · 숏',SEE);
+  if(oa>0){s+=G(oa,box(400,250,620,[''],{h:300,c:'#e7efe9',st:SEE,sw:2})+tx(110,122,'시퀀스',{z:16,c:SEE,w:800})
+    +[0,1].map(j=>G(IN(p,0,.2+j*.15),box(260+j*290,265,250,[''],{h:220,c:'#fbfaf4',st:'#87ADD1',sw:2})+tx(150+j*290,175,`신 ${j+1}`,{z:15,c:'#3f6fb0',w:800})
+     +[0,1,2].map(m=>G(IN(p,0,.4+m*.1),bx(160+j*290+m*68,210,58,40,{r:4,f:'#2B211A',c:'#2B211A'})+tx(189+j*290+m*68,236,'숏',{a:'middle',z:12,c:'#fff',w:700}))).join(''))).join('')
+    +G(IN(p,0,.75),note(400,345,['숏 → 신 → 시퀀스'],{z:22})));}
+  if(p(1)>0){const z1=ease(sub(p(1),0,1)),z2=ease(sub(p(2),0,1)),z3=ease(sub(p(3),0,.5)),z4=ease(sub(p(3),.5,1));
+   const Z=L(L(L(L(1,1.3,z1),2.6,z2),6,z3),14,z4),fy=L(L(L(.5,.3,z2),.17,z3),.176,z4);
+   const lab=z4>.5?['익스트림 클로즈업','특정 부위를 극단적으로 → 심리 · 상징 더욱 강조']:z3>.5?['클로즈업','얼굴 · 사물을 크게 → 심리 · 상징성']:z2>.5?['미디엄 숏','허리부터 머리까지 → 동작 강조']:z1>.5?['롱 숏','배경과 공간 → 상황의 전반적 맥락']:['익스트림 롱 숏','광대한 배경 → 장소 정보(도입)'];
+   s+=G(IN(p,1),win('bg_hall',150,60,500,281,{z:Z,fx:.5,fy})+corners(150,60,650,341,'프레임',{below:1})+kw(400,410,lab[0]+' · '+lab[1],1,{z:18}))
+    +G(IN(p,1),['익스트림 롱','롱','미디엄','클로즈업','익스트림 클로즈업'].map((t,j)=>{const on=t===lab[0].replace(' 숏','')||lab[0]===t;return tag(720,90+j*48,t,{bg:on?'#FADE85':CREAM,z:12,m:1});}).join(''))
+    +G(IN(p,1),tag(80,90,'상상 장면 그림',{bg:CORAL,fc:'#fff',z:11,m:1}));}
+  return s;},
+ quiz:{q:'숏 · 신 · 시퀀스의 관계로 알맞은 것은?',o:[{t:'숏이 모여 신, 신이 모여 시퀀스',ok:1,fb:'맞아(②③). 숏이 가장 작은 단위.'},{t:'시퀀스가 모여 신, 신이 모여 숏',fb:'거꾸로야. 숏 → 신 → 시퀀스(②).'}]},
+ final:'숏(끊지 않고 찍은 한 장면) → 신 → 시퀀스. 숏의 크기: 익스트림 롱(장소 정보) · 롱(상황 맥락) · 미디엄(동작 강조) · 클로즈업(심리 · 상징성) · 익스트림 클로즈업(더욱 강조). 교과서 사진은 영화 〈시민 덕희〉.',next:'카메라 각도만 바꿔도 사람이 달라 보일까?'},
+
+/* 08 앵글 */
+{nav:'앵글',role:'영상 · 시각적 요소 ④ 구도(앵글)',goal:'눈높이 · 로 앵글 · 하이 앵글이 대상을 어떻게 보이게 하는지 구분한다.',
+ easy:E([["앵글","카메라가 대상을 비추는 각도"],["객관적","내 생각을 넣지 않은"],["왜곡","사실과 다르게 비틀어 나타냄"],["혼쭐이 나다","몹시 꾸지람을 듣거나 혼나다"]]),
+ q:'같은 사람, 어디서 찍느냐에 따라 강해 보일까 약해 보일까?',
+ steps:[{cap:'대상은 카메라가 비추는 각도, 즉 앵글에 따라 다양하게 표현된다. 눈높이에 카메라를 두면 대상은 가장 평범하고 객관적으로 보이고 연출가의 해석은 최소화된다.',s:[1,2]},
+  {cap:'밑에서 올려다보는 로 앵글은 대상을 왜곡해 다른 느낌을 만든다. 〈힘쎈여자 도봉순〉은 여성 영웅 도봉순을 로 앵글로 찍어 더욱 크고 강하게 보이게 했다.',btn:'로 앵글',d:2.8,s:[3,4]},
+  {cap:'위에서 내려다보는 하이 앵글은 반대다. 도봉순에게 혼쭐이 난 뒤 절에 찾아간 악당을 하이 앵글로 찍어 더욱 작고 약하게 보이게 했다.',btn:'하이 앵글',d:2.8,s:[5],
+   ch:{q:'하이 앵글로 찍으면 대상은?',key:'hi',o:[{t:'더 작고 약해 보인다',v:1,fb:'맞아.'},{t:'더 크고 강해 보인다',v:0,ok:false,fb:'그건 로 앵글(올려다보기)이야.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[2])+head('영상 · 시각적 요소 ④ 구도 · 앵글',SEE);
+  const C3=[['an-eye','눈높이','평범 · 객관적',400,310,0],['an-low','로 앵글','더 크고 강하게',180,370,-30],['an-high','하이 앵글','더 작고 약하게',620,240,30]];
+  s+=G(a,pc('an-eye',400,410,300)+cam(250,230,1.2,{c:SEE})+ln(275,230,370,230,SEE,{w:2,dash:'6 5'})+tag(250,285,'눈높이',{bg:'#BFE0DD',z:16})+G(IN(p,0,.4),tag(250,320,'평범 · 객관적 · 해석 최소',{bg:CREAM,z:14})));
+  if(b>0)s+=G(b,`<rect x="20" y="60" width="760" height="370" fill="${BGC[2]}" opacity="${f1(.94*b)}"/>`+pc('an-low',230,440,L(300,380,b))+cam(420,420,1.2,{c:CORAL,r:-35})+arrowTo(400,400,300,250,CORAL,{dash:'6 5'})
+    +tag(470,350,'로 앵글 — 올려다보기',{bg:'#F1A1BC',z:16})+G(IN(p,1,.4),pst('w_bongsoon',620,200,200,{r:3,cap:'드라마 〈힘쎈여자 도봉순〉'}))+G(IN(p,1,.6),kw(400,450,'여성 영웅을 더욱 크고 강하게',1,{z:18})));
+  if(c>0)s+=G(c,`<rect x="20" y="60" width="760" height="410" fill="${BGC[2]}" opacity=".97"/>`+pc('an-high',560,440,L(300,220,c))+cam(380,110,1.2,{c:'#3f6fb0',r:35})+arrowTo(400,130,520,250,'#3f6fb0',{dash:'6 5'})
+    +tag(250,170,'하이 앵글 — 내려다보기',{bg:'#ADCBE7',z:16})+G(IN(p,2,.4),pst('w_bongsoon',200,320,170,{r:-3,cap:'혼쭐난 악당 장면'}))+G(IN(p,2,.6),kw(560,455,'악당을 더욱 작고 약하게',1,{z:18})));
+  return s;},
+ quiz:{q:'연출가의 해석이 가장 적게 들어가는 앵글은?',o:[{t:'눈높이',ok:1,fb:'맞아(②). 가장 평범하고 객관적.'},{t:'로 앵글',fb:'로 앵글은 대상을 왜곡해 크고 강하게 보이게 해(③④).'}]},
+ final:'앵글 = 카메라 각도. 눈높이(평범·객관적, 해석 최소) · 로 앵글(올려다봄 → 크고 강하게: 도봉순) · 하이 앵글(내려다봄 → 작고 약하게: 혼쭐난 악당).',next:'인물이 움직이는 길만으로도 느낌이 생길까?'},
+
+/* 09 동선 */
+{nav:'동선',role:'영상 · 시각적 요소 ⑤ 동작(동선)',goal:'카메라를 향한 움직임, 곡선 · 직선 · 상승 · 하강 움직임의 느낌을 구분한다.',
+ easy:E([["동선","인물이 움직이는 길"],["적대적","적으로 맞서는"],["우호적","사이가 좋은"],["좌절","뜻이 꺾임"]]),
+ q:'나를 향해 걸어오는 사람, 무서울까 반가울까?',
+ steps:[{cap:'동작과 관련된 요소에는 동선과 카메라의 이동 방식이 있다. 프레임 안에서 대상의 동선만으로도 다양한 느낌을 표현할 수 있다.',s:[1,2]},
+  {cap:'인물이 카메라를 향해 움직일 때, 그 인물이 주인공과 적대적이면 위협을, 우호적이면 호감을 느낀다.',btn:'다가오는 인물',d:3,s:[3]},
+  {cap:'곡선적 움직임은 우아한 느낌을, 직선적 움직임은 강렬한 느낌을 만든다. 상승하는 움직임은 기쁨과 자유로움을, 하강하는 움직임은 슬픔과 좌절을 표현한다.',btn:'곡선 · 직선 · 상승 · 하강',d:3.2,s:[4,5],
+   ch:{q:'하강하는 움직임이 표현하는 정서는?',key:'down',o:[{t:'슬픔과 좌절',v:1,fb:'맞아.'},{t:'기쁨과 자유로움',v:0,ok:false,fb:'그건 상승하는 움직임이야.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),ob=OUT(p,2);let s=flat(BGC[2])+head('영상 · 시각적 요소 ⑤ 동작 · 동선',SEE);
+  if(ob>0){const t=ease(sub(p(1),0,1));s+=G(ob,win('bg_hall',150,60,500,281,{z:L(1,1.25,t)})+corners(150,60,650,341,'프레임',{below:1}));
+   s+=G(ob*a*(1-b),tag(400,400,'동작 = 동선 + 카메라의 이동 방식',{bg:'#BFE0DD',z:18}));
+   if(b>0)s+=G(ob*b,pc('pp-tall',400,340+40*t,L(140,330,t))+IMG(144,54,656,347,1)
+     +G(IN(p,1,.5),tag(190,400,'적대적 인물 → 위협',{bg:'#3a3550',fc:'#fff',z:16})+tag(610,400,'우호적 인물 → 호감',{bg:'#F1A1BC',z:16})));}
+  if(c>0){const M=[['곡선','우아함',(u)=>[120+u*180,200-40*Math.sin(u*PI*2)],'#7a6fb0'],['직선','강렬함',(u)=>[440+u*220,200],'#e0504a'],['상승','기쁨 · 자유로움',(u)=>[120+u*200,420-u*110],'#c99a16'],['하강','슬픔 · 좌절',(u)=>[440+u*220,310+u*110],'#3f6fb0']];
+   M.forEach(([t,f,P,col],j)=>{const v=IN(p,2,j*.15,j*.15+.5);if(v<=0)return;let d='';for(let u=0;u<=v+1e-6;u+=.04){const [x,y]=P(Math.min(u,v));d+=(u?'L':'M')+f1(x)+' '+f1(y);}
+    const [hx,hy]=P(v);s+=G(c,`<path d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`+dot(hx,hy,10,col)+tag(j%2?550:220,j<2?120:270,`${t} → ${f}`,{bg:CREAM,z:16,fc:col}));});}
+  return s;},
+ quiz:{q:'주인공과 적대적인 인물이 카메라를 향해 다가오면 관객은?',o:[{t:'위협을 느낀다',ok:1,fb:'맞아(③). 우호적인 인물이면 호감.'},{t:'자유로움을 느낀다',fb:'자유로움은 상승하는 움직임의 정서야(⑤).'}]},
+ final:'동선만으로도 느낌이 생긴다: 카메라를 향해 오는 인물(적대 → 위협, 우호 → 호감) · 곡선(우아) · 직선(강렬) · 상승(기쁨·자유) · 하강(슬픔·좌절).',next:'이번엔 카메라가 움직인다!'},
+
+/* 10 카메라 이동 */
+{nav:'카메라 이동',role:'영상 · 시각적 요소 ⑥ 동작(카메라 이동)',goal:'팬 · 틸트 · 달리(인/아웃) · 드론 · 핸드헬드 · 크레인의 움직임과 효과를 구분한다.',
+ easy:E([["팬","카메라를 고정하고 좌우로 돌림"],["틸트","카메라를 고정하고 위아래로 돌림"],["달리","바퀴 달린 받침으로 카메라가 다가가거나 멀어짐"],["광활함","막힌 데 없이 넓음"],["역동감","힘차게 움직이는 느낌"]]),
+ q:'카메라가 움직이는 방향마다 무엇이 달라질까?',
+ steps:[{cap:'카메라를 어떻게 움직이느냐로도 풍부한 의미가 생긴다. 팬은 카메라를 고정한 채 좌우로 움직여 배경의 광활함을 수평으로 담는다.',s:[1,2]},
+  {cap:'틸트는 카메라를 고정한 채 수직으로 움직여 대상을 위아래로 훑듯이 자세히 보여 준다.',btn:'틸트',d:2.8,s:[2]},
+  {cap:'달리는 바퀴 달린 삼각대로 카메라가 대상에 가까워지거나(달리 인) 멀어져(달리 아웃) 풍부한 공간감과 운동감을 준다.',btn:'달리 인 · 아웃',d:3,s:[3],
+   ch:{q:'카메라가 대상에 가까워지는 달리 방식은?',key:'din',o:[{t:'달리 인',v:1,fb:'맞아.'},{t:'달리 아웃',v:0,ok:false,fb:'달리 아웃은 멀어지는 방식이야.'}]}},
+  {cap:'드론은 예전엔 촬영하기 어려웠던 장면, CG로만 표현하던 장면까지 찍게 했다. 핸드헬드는 거칠지만 긴장감과 생생한 역동감을, 크레인은 앵글에 변화를 주어 극적 운동감을 준다.',btn:'드론 · 핸드헬드 · 크레인',d:3,s:[4,5,6]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3);let s=flat(BGC[2])+head('영상 · 시각적 요소 ⑥ 카메라 이동',SEE);
+  const pan=ease(sub(p(0),0,1)),tilt=ease(sub(p(1),0,1)),din=ease(sub(p(2),0,.5)),dout=ease(sub(p(2),.5,1));
+  if(d<=0){const z=b>0?1.9:c>0?L(L(1,2.4,din),1,dout):1.6,fx=b>0?.5:c>0?.55:L(.1,.9,pan),fy=b>0?L(.05,.95,tilt):c>0?.5:.5;
+   s+=win('bg_alley',150,60,500,281,{z,fx,fy})+corners(150,60,650,341,'프레임',{below:1});
+   const lab=c>0?(dout>.3?'달리 아웃 — 멀어지며':'달리 인 — 가까워지며'):b>0?'틸트 — 위아래로 훑기':'팬 — 좌우로 넓게';
+   s+=kw(400,405,lab,1,{z:20});
+   s+=c>0?G(c,cam(L(720,600,din)+L(0,120,dout),200,1.2,{c:SEE})+`<circle cx="${f1(L(705,585,din)+L(0,120,dout))}" cy="232" r="7" fill="none" stroke="${SEE}" stroke-width="3"/><circle cx="${f1(L(735,615,din)+L(0,120,dout))}" cy="232" r="7" fill="none" stroke="${SEE}" stroke-width="3"/>`+tag(720,270,'바퀴 달린 삼각대',{bg:CREAM,z:12,m:1}))
+    :b>0?cam(720,200,1.2,{c:SEE,r:L(-25,25,tilt)})+`<path d="M720 140V260" stroke="${SEE}" stroke-width="2" stroke-dasharray="5 4"/>`:cam(720,200,1.2,{c:SEE,r:0})+`<path d="M660 160H780" stroke="${SEE}" stroke-width="2" stroke-dasharray="5 4"/>`+tag(720,260,'카메라 고정',{bg:CREAM,z:12,m:1});
+   s+=tag(80,90,'상상 장면 그림',{bg:CORAL,fc:'#fff',z:11,m:1});}
+  else{const jit=Math.sin(p(3)*90)*3;s+=G(d,[['드론','하늘에서 · 예전엔 어렵던 장면 · CG로만 하던 장면까지',150,'#87ADD1'],['핸드헬드','손에 들고 · 거칠지만 긴장감 · 생생한 역동감',270,'#F1A1BC'],['크레인','장치로 자유롭게 · 앵글 변화 · 극적 운동감',390,'#FADE85']]
+    .map(([t,dsc,y,col],j)=>G(IN(p,3,j*.2),box(400+(j===1?jit:0),y-30,640,[dsc],{t,z:16,c:col}))).join(''));}
+  return s;},
+ quiz:{q:'카메라를 고정한 채 대상을 위아래로 훑듯이 찍는 방식은?',o:[{t:'틸트',ok:1,fb:'맞아(②). 좌우로는 팬.'},{t:'팬',fb:'팬은 좌우로 움직여 배경의 광활함을 담아(②).'}]},
+ final:'카메라 이동: 팬(좌우 · 광활함) · 틸트(위아래 · 자세히) · 달리 인/아웃(공간감 · 운동감) · 드론(어렵던 장면까지) · 핸드헬드(긴장감 · 역동감) · 크레인(앵글 변화 · 극적 운동감).',next:'숏을 이어 붙이면 새로운 뜻이 생길까?'},
+
+/* 11 미장센 · 몽타주 */
+{nav:'미장센 · 몽타주',role:'영상 · 시각적 요소 ⑦ 미장센과 몽타주',goal:'미장센(화면 안 배치)과 몽타주(숏의 편집 결합)를 구분하고, 〈모던 타임스〉의 세 숏을 해석한다.',
+ easy:E([["미장센","화면 안에 배경·인물·조명·의상·분장 등을 배치하는 연출"],["몽타주","따로 찍은 숏을 떼어 붙여 새 뜻을 만드는 편집"],["쾌감","기분 좋은 느낌"],["긴밀하다","서로 바싹 붙어 있다"]]),
+ q:'아무 상관 없는 세 장면을 이으면 무슨 뜻이 될까?',
+ steps:[{cap:'미장센은 프레임 안에 배경·인물·조명·의상·분장·카메라 움직임 등 모든 시각적 요소를 배치하는 연출이다. 잘 짜인 미장센은 시각적 쾌감을 주고, 상황·관계·사건 전개·주제 메시지까지 표현한다.',s:[1,2,3]},
+  {cap:'몽타주는 따로 찍은 숏들을 떼어 붙여 새로운 장면이나 내용을 만드는 편집 방법이다. 관객이 이미지들을 연관 지어 해석하게 해 이야기를 효과적으로 전한다.',btn:'몽타주',d:2.8,s:[4,5]},
+  {cap:'〈모던 타임스〉는 ㄱ 시계 클로즈업, ㄴ 떼 지어 가는 양 떼, ㄷ 지하철역에서 나오는 사람들, 세 숏으로 시작한다. 붙이면 양 떼 = 출근하는 사람들, 시계 = 출근 시간으로 읽힌다.',btn:'세 숏 붙이기',d:3.2,s:[6,7],
+   ch:{q:'〈모던 타임스〉에서 ‘양 떼’는 무엇을 비유할까?',key:'sheep',o:[{t:'출근하는 사람들',v:1,fb:'맞아. 숏을 붙여서 생긴 뜻이야.'},{t:'시골의 평화로운 풍경',v:0,ok:false,fb:'따로 보면 그렇지만, ㄷ 숏과 붙이면 출근하는 사람들의 비유가 돼.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),oa=OUT(p,1);let s=flat(BGC[2])+head('영상 · 시각적 요소 ⑦ 미장센 · 몽타주',SEE);
+  if(oa>0)s+=G(oa,pst('w_budapest',190,220,250,{r:-3,cap:'예: 〈그랜드 부다페스트 호텔〉'})+EXT(190,70)
+    +box(540,150,380,['배경 · 인물 · 조명 · 의상 · 분장 · 카메라 움직임'],{t:'미장센 = 프레임 안의 배치',tc:SEE,st:SEE,sw:2,z:15})
+    +['시각적 쾌감','상황 · 관계','사건 전개 · 주제 메시지'].map((t,j)=>G(IN(p,0,.3+j*.15),tag(540,240+j*48,t,{bg:['#FADE85','#BFE0DD','#F1A1BC'][j],z:16}))).join(''));
+  if(b>0){const join=ease(sub(p(2),.2,.7));const X=[L(150,190,join),400,L(650,610,join)];
+   s+=G(b,pst('w_moderntimes',95,300,170,{r:-3,cap:'〈모던 타임스〉'}));
+   const card=(j,inner,lab)=>G(IN(p,1,.1+j*.15),paper(X[j]-105,90,210,150,{c:'#2B211A',rx:3})+inner+tag(X[j],258,lab,{bg:CREAM,z:14}));
+   s+=card(0,pc('mo-clock',X[0],230,130),'ㄱ 시계 클로즈업');
+   s+=card(1,[0,1,2,3,4,5].map(m=>{const x=X[1]-70+(m%3)*55,y=150+Math.floor(m/3)*45;return `<ellipse cx="${x}" cy="${y}" rx="24" ry="16" fill="#eee8dc"/><circle cx="${x+22}" cy="${y-6}" r="8" fill="#7a7068"/>`;}).join(''),'ㄴ 떼 지어 가는 양 떼');
+   s+=card(2,[0,1,2,3,4].map(m=>{const x=X[2]-80+m*40,y=210;return `<circle cx="${x}" cy="${y-52}" r="10" fill="#cfc6b4"/><rect x="${x-12}" y="${y-40}" width="24" height="44" rx="8" fill="#9a9184"/>`;}).join('')+`<rect x="${X[2]-95}" y="100" width="190" height="20" fill="#5a524a"/>`,'ㄷ 지하철역의 사람들');
+   if(c>0)s+=G(c,G(join,ln(375,165,375,165,'#000')+tag(400,300,'양 떼 = 출근하는 사람들 · 시계 = 출근 시간',{bg:'#FADE85',z:16}))+kw(470,400,'숏 + 숏 → 관객이 연관 지어 해석',IN(p,2,.6),{z:19}));
+   else s+=G(IN(p,1,.6),kw(470,400,'따로 보면 → 아무 연관 없어 보임',1,{z:19}));}
+  return s;},
+ quiz:{q:'몽타주에 대한 설명으로 알맞은 것은?',o:[{t:'따로 찍은 숏을 떼어 붙여 새로운 장면 · 내용을 만드는 편집',ok:1,fb:'맞아(④).'},{t:'프레임 안에 배경 · 인물 · 조명 등을 배치하는 연출',fb:'그건 미장센이야(②).'}]},
+ final:'미장센 = 프레임 안 모든 시각적 요소의 배치(쾌감 · 상황 · 관계 · 전개 · 주제). 몽타주 = 숏을 떼어 붙이는 편집 → 관객이 연관 지어 해석. 〈모던 타임스〉: 시계 + 양 떼 + 지하철역 사람들 = 출근 시간, 출근하는 사람들.',next:'이제 귀로! 소리는 무엇을 형상화할까?'},
+
+/* 12 청각적 요소 */
+{nav:'대사 · 음향 · 음악',role:'영상 · 청각적 요소',goal:'대사 · 음향 효과 · 배경 음악이 각각 어떻게 의미와 정서를 만드는지 구분한다.',
+ easy:E([["구현","실제로 나타나게 함"],["음성적 특질","목소리·말투의 특징(사투리 등)"],["관습적","흔히 늘 써 오던"],["배가","두 배로 늘어남"],["장중한","크고 무게 있는"]]),
+ q:'눈을 감아도 무서워지는 건 왜일까?',
+ steps:[{cap:'대사는 배우가 구현한다. 배우는 의미·의도를 해석해 억양을 달리하거나 특정 단어를 강조하고, 인물의 계층·지역·직업 특성도 음성적 특질을 살린 대사로 표현한다.',s:[1,2]},
+  {cap:'음향 효과는 관습적으로 쓰이는 경우가 많다. 밤길의 발자국 소리, 음산하고 무거운 소리는 공포감을 만든다. 때로는 인물의 심리나 상징적 의미를 표현하기도 한다.',btn:'음향 효과',d:3,s:[3,4]},
+  {cap:'배경 음악은 정서적 체험을 극대화한다. 공포 영화는 날카롭고 긴장감 있는 현악, 추격 장면은 빠른 템포, 역사극 전투는 장중한 오케스트라. 주제 음악으로 반복되며 의미를 형상화하기도 한다.',btn:'배경 음악',d:3.2,s:[5,6,7],
+   ch:{q:'역사극의 전투 장면에 주로 쓰는 음악은?',key:'war',o:[{t:'장중한 오케스트라 음악',v:1,fb:'맞아.'},{t:'날카로운 현악',v:0,ok:false,fb:'날카로운 현악은 공포 영화야.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),oa=OUT(p,1),ob=OUT(p,2);let s=flat(BGC[3])+head('영상 · 청각적 요소',HEAR);
+  if(oa>0){s+=G(oa,box(400,100,460,['배우가 의미 · 의도를 해석 → 억양 · 강조'],{t:'대사',tc:HEAR,st:HEAR,sw:2,z:16}));
+   const W=['밥 먹었어?','밥 먹었어?!','밥… 먹었어…?'];W.forEach((w,j)=>{const v=IN(p,0,.2+j*.15);s+=G(v*oa,bub(130+j*230,260,w,['m','a','p'][j],{z:20,dir:1}))+G(v*oa,tag(180+j*230,290,['다정하게','화나서','걱정하며'][j],{bg:CREAM,z:13}));});
+   s+=G(oa*IN(p,0,.2),EXT(80,200))+G(oa*IN(p,0,.65),kw(400,380,'계층 · 지역 · 직업 → 음성적 특질을 살린 대사',1,{z:18})+tag(400,430,'예: 〈응답하라 1994〉의 지역 사투리',{bg:'#CFC8EA',z:14}));}
+  if(b>0&&ob>0){const g=b*ob;s+=G(g,win('bg_alley',60,60,420,236,{z:L(1,1.2,b)})+IMG(54,54,486,302,1));
+   [0,1,2,3].forEach(j=>{const v=IN(p,1,.15+j*.12);s+=G(g*v,tag(150+j*90,330,'터벅',{bg:'#3a3550',fc:'#fff',z:15,r:j%2?4:-4}));});
+   s+=G(g*IN(p,1,.4),box(640,140,250,['밤길 발자국 소리','음산하고 무거운 소리','→ 공포감'],{t:'관습적 음향 효과',tc:HEAR,z:15}))+G(g*IN(p,1,.65),box(640,280,250,['인물의 심리','상징적 의미'],{t:'때로는',z:15,c:'#CFC8EA'}))
+    +G(g*IN(p,1,.7),pst('w_quietplace',560,400,90,{r:-3})+EXT(640,400));}
+  if(c>0){const P=[['w_jaws','공포: 날카롭고 긴장감 있는 현악'],['w_babydriver','추격: 빠른 템포'],['w_hansan','역사극 전투: 장중한 오케스트라']];
+   P.forEach(([n,t],j)=>{const v=IN(p,2,j*.18);s+=G(v,pst(n,150+j*250,190,190,{r:j%2?3:-3})+tag(150+j*250,320,t,{bg:'#CFC8EA',z:14}));});
+   s+=G(IN(p,2,.2),EXT(400,70,1,'예시 작품'))+G(IN(p,2,.6),kw(400,400,'배경 음악 → 정서적 체험 극대화 · 주제 음악으로 반복',1,{z:18}));}
+  return s;},
+ quiz:{q:'밤길의 발자국 소리가 공포감을 주는 것처럼, 흔히 정해진 방식으로 쓰이는 것은?',o:[{t:'관습적으로 사용되는 음향 효과',ok:1,fb:'맞아(③).'},{t:'배우가 해석한 대사의 억양',fb:'억양은 대사의 표현 방법이야(①). 발자국 소리는 음향 효과.'}]},
+ final:'청각적 요소: 대사(억양 · 강조, 계층 · 지역 · 직업의 음성적 특질) · 음향 효과(관습적 — 밤길 발자국 = 공포, 심리 · 상징) · 배경 음악(정서 극대화: 공포 현악 · 추격 빠른 템포 · 전투 오케스트라, 주제 음악 반복).',next:'문학과 영상, 나란히 놓고 비교하면?'},
+
+/* 13 비교 · 활동 */
+{nav:'문학 ↔ 영상 · 활동',role:'비교하기 · 활동 2~4',goal:'문학과 영상의 형상화 방법을 비교표로 정리하고, 〈낮잠〉 · 〈영진설비 돈 갖다주기〉 · 로맨틱 코미디에 적용한다.',
+ easy:E([["간접적","중간에 무엇을 거쳐서"],["직관적","생각을 거치지 않고 바로 느끼는"],["노임","일한 값으로 받는 돈(품삯)"],["관습","오래 써 와서 굳어진 방식"]]),
+ q:'같은 이야기, 글로 읽을 때와 화면으로 볼 때 무엇이 다를까?',
+ steps:[{cap:'(유인물 비교) 문학은 서술자·시적 화자의 말과 글로 간접적으로, 영상은 시각적·청각적 이미지로 전달한다. 매체는 문자·음성 언어 ↔ 카메라 촬영, 수용은 상상력 발휘 ↔ 직관적.',s:[1,2]},
+  {cap:'(활동 2) 애니메이션 〈낮잠〉: 동요 → 문소리에 멈춤 → 스산한 바람과 발소리 → 희망찬 종소리 → 휠체어가 계단에 ‘쿵’ → 슬픈 종소리. 시각·청각 요소의 결합으로 장애아를 둔 가족의 현실을 형상화한다.',btn:'〈낮잠〉의 소리',d:3.4,s:[3]},
+  {cap:'(활동 3) 박철의 시 〈영진설비 돈 갖다주기〉는 현실과 이상 사이에서 갈등하는 가장을 절제된 언어로 그린다. EBS 〈시네포엠〉은 시의 이미지와 감각을 드라마 형식의 영상 시로 담았다.',btn:'시 → 영상 시',d:3,s:[4,5]},
+  {cap:'(활동 4) 로맨틱 코미디의 관습: 밝고 따뜻한 색감, 미끄러지거나 음료를 쏟는 과장된 동작, 데이트 과정의 몽타주, 장면마다 경쾌 · 부드러운 · 격정적인 음악.',btn:'로코의 공식',d:3,s:[6],
+   ch:{q:'로맨틱 코미디에서 데이트 과정을 짧은 장면들로 이어 붙이는 것은?',key:'mon',o:[{t:'몽타주 — 전개 속도를 높임',v:1,fb:'맞아. 11장면의 몽타주!'},{t:'미장센 — 화면 안 배치',v:0,ok:false,fb:'짧은 숏을 이어 붙이는 편집은 몽타주야.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3),oa=OUT(p,1),ob=OUT(p,2),oc=OUT(p,3);let s=flat(BGC[3])+head('문학 ↔ 영상 비교 · 활동',HEAR);
+  if(oa>0){const R=[['전달','서술자 · 시적 화자의 말과 글 (간접)','시각적 · 청각적 이미지'],['매체','문자 언어 · 음성 언어','카메라 촬영 (필름 · 디지털)'],['수용','상상력을 발휘하며','직관적으로']];
+   s+=G(oa,bx(60,70,680,50,{r:6,f:'#2B211A',c:'#2B211A'})+tx(130,102,'구분',{a:'middle',z:16,c:'#fff',w:800})+tx(340,102,'문학',{a:'middle',z:16,c:'#FADE85',w:800})+tx(600,102,'영상',{a:'middle',z:16,c:'#BFE0DD',w:800}));
+   R.forEach(([k0,l,v],j)=>{const y=130+j*80,g=IN(p,0,.15+j*.2);s+=G(oa*g,bx(60,y,680,70,{r:6,f:CREAM,c:'#cfc6b4'})+tx(130,y+42,k0,{a:'middle',z:17,c:MUK,w:800})+tx(340,y+42,l,{a:'middle',z:15,c:MUK,w:600})+tx(600,y+42,v,{a:'middle',z:15,c:MUK,w:600}));});}
+  if(b>0&&ob>0){const g=b*ob;s+=G(g,win('w_nap',40,70,300,169,{cap:'애니메이션 〈낮잠〉'}));
+   const S=[['♪ 동요','#FADE85'],['드르륵 → 멈춤','#cfc6b4'],['스산한 바람 · 터벅터벅','#3a3550'],['희망찬 종소리','#BFE0DD'],['쿵!','#e0504a'],['슬픈 종소리','#87ADD1']];
+   S.forEach(([t,col],j)=>{const v=IN(p,1,j*.12,j*.12+.25),x=390+(j%2)*200,y=95+Math.floor(j/2)*80;s+=G(g*v,tag(x,y,'①②③④⑤⑥'[j]+' '+t,{bg:col,fc:['#3a3550','#e0504a'].includes(col)?'#fff':MUK,z:16}));});
+   s+=G(g*IN(p,1,.8),kw(400,400,'시각 + 청각 요소의 결합 · 배치 → 장애아를 둔 가족의 현실',1,{z:17}));}
+  if(c>0&&oc>0){const g=c*oc;s+=G(g,pc('bk-father',150,420,250)+G(IN(p,2,.2),pc('bk-jasmine',290,420,150))+tag(200,450,'시 〈영진설비 돈 갖다주기〉 박철',{bg:'#FADE85',z:14})
+    +G(IN(p,2,.3),box(210,110,330,['현실 ↔ 이상 사이에서 갈등하는 가장','절제된 언어'],{z:15,c:CREAM,st:LITC,sw:2}))
+    +G(IN(p,2,.45),arrowTo(400,240,460,240,MUK,{w:3}))+G(IN(p,2,.5),win('w_cinepoem',480,140,280,158,{cap:'EBS 〈시네포엠〉 — 영상 시'}))+G(IN(p,2,.7),tag(620,350,'시의 이미지 · 감각 → 드라마 형식',{bg:'#BFE0DD',z:14})));}
+  if(d>0)s+=G(d,win('bg_romcom',40,60,420,236,{z:L(1,1.15,d)})+IMG(34,54,466,302,1)
+    +[['밝고 따뜻한 색감','설렘 · 희망','#FADE85'],['과장된 동작','넘어짐 · 음료 쏟기','#F1A1BC'],['몽타주','데이트 과정 → 빠른 전개','#BFE0DD'],['음악','경쾌 → 부드러움 → 격정','#CFC8EA']]
+     .map(([t,dsc,col],j)=>G(IN(p,3,.15+j*.12),box(620,95+j*85,280,[dsc],{t,z:14,c:col}))).join('')+G(IN(p,3,.7),kw(250,400,'로맨틱 코미디의 관습',1,{z:20})));
+  return s;},
+ quiz:{q:'문학과 영상의 수용 방식 비교로 알맞은 것은?',o:[{t:'문학은 상상력을 발휘하며, 영상은 직관적으로 수용한다',ok:1,fb:'맞아(유인물 비교표).'},{t:'문학은 직관적으로, 영상은 상상력을 발휘하며 수용한다',fb:'거꾸로야. 글은 머릿속에 그려야 하니 상상력, 화면은 바로 보이니 직관.'}]},
+ final:'문학(말과 글로 간접 · 문자/음성 언어 · 상상력) ↔ 영상(시각·청각 이미지 · 카메라 · 직관적). 〈낮잠〉은 소리의 결합 · 배치로, 〈시네포엠〉은 시의 이미지를 영상으로, 로맨틱 코미디는 색 · 동작 · 몽타주 · 음악의 관습으로 형상화한다.',next:'실제 촬영 감독은 이 방법들을 어떻게 썼을까?'},
+
+/* 14 시민 덕희 */
+{nav:'〈시민 덕희〉 촬영 감독',role:'유인물 · 참고 자료(인터뷰)',goal:'촬영 감독이 핸드헬드 · 달리 · 아이 레벨 · 더치 앵글 · 렌즈 · 빛 · 색으로 무엇을 형상화했는지 찾는다.',
+ easy:E([["콘티","촬영 전에 장면을 그려 둔 계획(스토리보드)"],["로케이션","세트가 아닌 실제 장소 촬영"],["크로마키","초록·파랑 배경을 찍고 다른 화면을 합성하는 기법"],["더치 앵글","수평에 맞지 않게 기울여 찍는 앵글"],["애드리브","대본에 없는 즉흥 대사·연기"]]),
+ q:'전화와 택시뿐인 영화, 어떻게 지루하지 않게 찍었을까?',
+ steps:[{cap:'〈시민 덕희〉는 범죄 수사물이지만 추격·액션이 적고 택시·전화 장면이 많아 지루할까 걱정했다. 그래서 핸드헬드로 화면을 계속 움직여 컷과 신의 리듬이 끊이지 않게 했다.',s:[1,2]},
+  {cap:'칭다오 수선집 장면은 달리 숏으로 전경에서 덕희에게 초점을 맞추고 3~5초 짧은 컷으로 속도감을 유지했다. 군산에 지은 세트를 살리고 CG 위험을 줄이는 효율적 프레이밍이었다.',btn:'달리 숏',d:3,s:[3,4]},
+  {cap:'한국의 덕희는 아이 레벨(눈높이) 숏, 칭다오의 재민은 수평에 맞지 않게 기울인 더치 앵글과 과감한 클로즈업. 렌즈도 일반(한국) ↔ 특수(중국)로 나누어 색감과 질감을 달리했다.',btn:'두 공간 나누기',d:3,s:[5],
+   ch:{q:'칭다오의 재민을 찍은 앵글은?',key:'dutch',o:[{t:'수평에 맞지 않게 기울인 더치 앵글',v:1,fb:'맞아. 불안한 느낌!'},{t:'아이 레벨(눈높이)',v:0,ok:false,fb:'아이 레벨은 한국의 덕희야.'}]}},
+  {cap:'콜센터는 창을 신문으로 막아 스미는 빛으로 시간대를, 형광등의 푸른 톤과 호박빛 조명으로 분위기를 만들었다. ‘춘화루’ 간판과 재민 얼굴의 붉은빛이 핵심. 코미디는 현장의 애드리브와 호흡을 담았다.',btn:'빛과 색',d:3.2,s:[6,7,8]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3);let s=flat(BGC[3])+head('〈시민 덕희〉 이형빈 촬영 감독 인터뷰',HEAR)+pst('w_deokhee',90,250,200,{r:-3,cap:'영화 〈시민 덕희〉(2024)'});
+  if(OUT(p,1)>0){const g=OUT(p,1),j2=Math.sin(p(0)*70)*4;s+=G(g,box(470,120,420,['택시 · 전화 장면이 주 → 지루할까 걱정'],{t:'범죄 수사물인데 추격 · 액션은 적다',z:15}))
+    +G(g*IN(p,0,.35),`<g transform="translate(${f1(j2)} ${f1(-j2*.6)})">`+cam(470,260,1.6,{c:CORAL})+'</g>'+tag(470,320,'핸드헬드 — 화면이 계속 움직임',{bg:'#F1A1BC',z:16}))+G(g*IN(p,0,.6),kw(470,400,'컷과 신의 리듬이 끊이지 않게',1,{z:19}));}
+  if(b>0&&OUT(p,2)>0){const g=b*OUT(p,2);s+=G(g,box(470,110,420,['전경 → 덕희에게 초점 · 3~5초 짧은 컷 → 속도감'],{t:'칭다오 수선집 변장 = 달리 숏',tc:SEE,z:15})
+    +cam(L(700,560,ease(b)),240,1.4,{c:SEE})+arrowTo(720,280,560,280,SEE,{dash:'6 5'})+G(IN(p,1,.4),box(470,350,420,['코로나19 → 군산 구시가지 세트 · 양쪽은 크로마키 + CG','→ 실제 세트를 살린 효율적 프레이밍'],{z:14,c:'#BFE0DD'})));}
+  if(c>0&&OUT(p,3)>0){const g=c*OUT(p,3),tilt=L(0,-12,IN(p,2,.3));s+=G(g,box(340,130,200,['아이 레벨 숏','일반 렌즈'],{t:'한국 · 덕희',z:15,c:'#FADE85'})
+    +`<g transform="rotate(${f1(tilt)} 600 220)">`+box(600,220,220,['더치 앵글 · 과감한 클로즈업','특수 렌즈 → 색감 · 질감'],{t:'칭다오 · 재민',z:14,c:'#F1A1BC'})+'</g>'+G(IN(p,2,.6),kw(470,390,'앵글과 렌즈로 두 공간을 나눔',1,{z:19})));}
+  if(d>0)s+=G(d,box(470,110,420,['창을 신문으로 막아 → 스미는 빛으로 시간대','형광등 푸른 톤 + 호박빛 조명'],{t:'콜센터의 빛',z:14,c:'#dbe8f6'})
+    +G(IN(p,3,.3),box(470,235,420,['단서 ‘춘화루’ 간판 = 붉은색','극적인 순간 재민 얼굴에 붉은빛'],{t:'감독이 중시한 붉은색',tc:'#fff',fc:'#fff',z:14,c:'#c0392b'}))
+    +G(IN(p,3,.6),box(470,360,420,['웃음은 편집 · 음악 · 연기에 기댐','→ 계획된 기교보다 현장의 애드리브 · 호흡'],{t:'코미디가 가장 어려웠다',z:14,c:'#FADE85'})));
+  return s;},
+ quiz:{q:'촬영 감독이 콜센터 창문을 신문 · 인쇄물로 막은 까닭은?',o:[{t:'투과되는 빛으로 시간대를 보여 주려고',ok:1,fb:'맞아(⑥). 빛으로 시간을 형상화했어.'},{t:'촬영 장소를 숨기려고',fb:'스며드는 빛으로 시간대를 표현하려고 막았어(⑥).'}]},
+ final:'〈시민 덕희〉: 핸드헬드(리듬 유지) · 달리 숏(초점 이동, 세트 활용) · 아이 레벨(한국 덕희) ↔ 더치 앵글 · 과감한 클로즈업 · 특수 렌즈(칭다오 재민) · 빛(시간대) · 색(푸른 형광등, 붉은 춘화루와 얼굴) · 코미디는 현장 호흡.',next:'끝! 큰 틀 정리로 한 번에 복습해 보자.'}];
+
+/* ---------- 상태와 화면 갱신 (워드투벡 엔진 그대로 + 2-2 수정: 쉬운 문장 카드 · 문장 번호 s · 무대 너비 FS · 새 예시 모드) ---------- */
+const N=SC.length;
+/* 진행 띠: 사건(1~3) → 전반전(4~8) → 후반전(9~15) → 마지막 반격(16~18) */
+const BAND=['형상화란','문학: 갈래별 형상화','영상: 시각적 요소','영상: 청각적 요소 · 비교'],BG=k=>k<1?0:k<5?1:k<12?2:3;
+const $=id=>document.getElementById(id);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k=0,i=0,t=1,st={},auto=false,raf=0,timer=0,full=false,Q={},mode='main',doneAtEnd=true;
+const done=new Set(),cutOpen=new Set();
+const S=()=>mode==='ex'?SC[k].ex:SC[k];
+const pFn=j=>i>j?1:i<j?0:t;
+const last=()=>S().steps.length-1;
+/* 엔진의 문장 나누기 = 스토리보드 ①②… 번호 (18장면 모두 일치 확인) */
+const SENT=SENTS;   /* 스토리보드의 문장 나눔을 그대로 씀(6-1은 엔진 규칙과 결과가 같음) */
+const CIRC='①②③④⑤⑥⑦⑧⑨⑩';
+const TAG='영상 1-2 그림 · 인용 작품은 실제 포스터 · 상상 장면은 빨간 점선',TAGX='원문에 없는 예';
+
+function initDefs(){let d='';
+  for(const n in MK)d+=`<marker id="m-${n}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${MK[n]}"/></marker>`;
+  $('defs').innerHTML=d;
+  let s='';for(let x=20;x<800;x+=40)for(let y=20;y<330;y+=40)s+=`<circle cx="${x}" cy="${y}" r="1" fill="#cfd8ff" opacity=".12"/>`;
+  $('stars').innerHTML=s;}
+
+/* 가장 작은 무대 글자(14)가 화면에서 13px 이상 되게. 1.5배를 넘으면(세로 태블릿·휴대폰) 작은 이름표를 숨긴다 */
+function calcFS(){const w=$('svg').getBoundingClientRect().width||800;FS=Math.min(2.3,Math.max(1,13/(14*w/800)));SM=FS>1.5;}
+const WHO={m:'인물',a:'인물',q:'인물',w:'설명',e:'예',p:'인물'};
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);}
+/* 좁은 화면: 무대에 남은 마지막 말풍선의 문장을 무대 아래 HTML 줄로 옮긴다 */
+function render(){$('layer').innerHTML=S().draw(pFn,st,i);const g=SM&&[...$('layer').querySelectorAll('[data-say]')].pop(),sy=$('say');
+  if(g){const [w,s]=g.dataset.say.split('|');sy.className='say-'+w;sy.innerHTML=`<b>${WHO[w]}</b><span>${esc(s)}</span>`;sy.hidden=false;}else sy.hidden=true;
+  board.draw();}
+
+function srcHTML(){if(mode==='ex')return `새 예시는 시험에 나오지 않아요. 원문은 ${k+1}장면이에요.`;
+  const ss=SENT[k],cur=new Set(S().steps[i].s||[]);
+  if(full)return ss.map((x,j)=>cur.has(j+1)?`<mark>${esc(x)}</mark>`:esc(x)).join(' ');
+  return ss.filter((_,j)=>cur.has(j+1)).map(esc).join(' ');}
+function ezHTML(){
+  if(mode==='ex')return '<table class="map">'+S().map.map(([a,b],j)=>`<tr data-a="mp${j}"><td>${a}</td><td>↔</td><td>${b}</td></tr>`).join('')+'</table>';
+  return (S().steps[i].s||[]).map((n,j)=>{const key=k+'-'+(n-1),c=CUT[key],open=cutOpen.has(key);
+    return `<div class="es"><p data-a="ez${j}"><b>${CIRC[n-1]}</b>${esc(EZ[k][n-1])}</p>`+(c?`<button class="link cut" type="button" data-cut="${key}" aria-expanded="${open}">${open?'끊어 읽기 닫기':'끊어 읽기'}</button>`+(open?`<span class="cutt" data-a="ezc${j}">${esc(c)}</span>`:''):'')+'</div>';}).join('');}
+
+function ui(){const s=S(),stp=s.steps[i],L1=last(),playing=t<1,ex=mode==='ex';
+  $('count').textContent=String(k+1).padStart(2,'0')+' / '+N;
+  $('band').innerHTML=BAND.map((b,j)=>`<span class="${j===BG(k)?'on':j<BG(k)?'past':''}">${b}</span>`).join('<i>→</i>');
+  $('eyebrow').textContent=ex?`${k+1}장면 · 새 예시 · 원문에 없는 예`:`${k+1}장면 · ${SC[k].role}`;$('q').textContent=s.q;
+  $('cap').textContent=stp.cap;
+  const n=$('note');n.textContent=st.note||'';n.className=st.noteBad?'bad':st.note?'good':'';
+  $('dots').innerHTML=s.steps.map((_,j)=>`<i class="${j===i?'now':j<i?'on':''}"></i>`).join('');
+  const c=$('controls');let h='';
+  if(stp.ch&&!playing&&i<L1){h+=`<p class="ask" data-a="ask">${stp.ch.q}</p>`+stp.ch.o.map((o,j)=>`<button class="btn choice" type="button" data-ch="${j}" data-a="ch${j}">${o.t}</button>`).join('');}
+  else if(i<L1){const nb=s.steps[i+1].btn||(i===0?'해 보기':'다음 단계');h+=`<button class="btn primary" type="button" id="bNext"><span>${playing?'바로 보기':nb} ▶</span><small>${i+1} / ${L1}단계</small></button>`;}
+  else if(!playing&&!ex&&SC[k].ex)h+=`<button class="btn ex" type="button" id="bEx">새 예시로 보기 ▸ <small>원문에 없는 예로 한 번 더</small></button>`;
+  c.innerHTML=h;c.hidden=!h;
+  $('tools').innerHTML=(ex?`<button class="btn" type="button" id="bBack">◂ 지문으로 돌아가기</button>`:'')+`<button class="btn" type="button" id="bAuto"${auto?' aria-pressed="true"':''}>${auto?'자동 재생 멈춤':'자동으로 보기'}</button><button class="btn" type="button" id="bPrev"${i===0?' disabled':''}>이전 단계</button><button class="btn" type="button" id="bReset">다시 보기</button>`;
+  c.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{auto=false;pick(stp.ch.o[+b.dataset.ch]);});
+  if($('bNext'))$('bNext').onclick=()=>{if(t<1){t=1;cancelAnimationFrame(raf);fin(false);}else step();};
+  if($('bEx'))$('bEx').onclick=enterEx;if($('bBack'))$('bBack').onclick=exitEx;
+  $('bAuto').onclick=toggleAuto;$('bPrev').onclick=prev;$('bReset').onclick=reset;
+  const showFinal=(i===L1&&t>=1)||Q.ok;
+  $('final').hidden=!showFinal;$('quizBox').hidden=!showFinal;$('nextP').classList.toggle('primary',showFinal&&k<N-1&&!ex);$('finalT').textContent=s.final;$('finalN').textContent='다음 · '+s.next;
+  $('src').innerHTML=srcHTML();$('full').hidden=ex;$('full').textContent=full?'이 단계의 문장만 보기':'장면 전체 읽기';
+  $('ezH').textContent=ex?'지문과 이어 보기':'쉬운 문장';$('ez').innerHTML=ezHTML();
+  $('ez').querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{const key=b.dataset.cut;cutOpen.has(key)?cutOpen.delete(key):cutOpen.add(key);ui();});
+  $('hint').textContent=k<N-1?`다음 장면: ${SC[k+1].q}`:'마지막 장면이에요.';
+  $('prevP').disabled=k===0;$('nextP').disabled=k===N-1;
+  board.draw();sync.changed();}
+
+function quiz(){const z=S().quiz,box=$('qopts'),pk=$('picked');$('qq').textContent=z.q;
+  const fb=$('qfb');fb.textContent=Q.msg||'';fb.className='fb '+(Q.msg?(Q.ok?'good':'bad'):'');
+  pk.hidden=true;
+  box.innerHTML=z.o.map((o,j)=>`<button type="button" data-o="${j}" data-a="qo${j}" class="${Q.sel===j?(o.ok?'right':'wrong'):''}">${o.t}</button>`).join('');
+  box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const j=+b.dataset.o,o=z.o[j];Q.sel=j;Q.ok=!!o.ok;Q.msg=o.fb;if(o.ok&&mode==='main'){done.add(k);nav();}quiz();ui();});}
+
+function nav(){$('nav').innerHTML=SC.map((s,j)=>`<li><button type="button" data-k="${j}"${j===k?' aria-current="true"':''} class="${done.has(j)?'done':''}"><span class="n">${String(j+1).padStart(2,'0')}</span><span>${s.nav}</span></button></li>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.k));
+  const cur=$('nav').querySelector('[aria-current]'),bar=$('nav').parentElement;
+  if(cur&&innerWidth<=1120){const a=cur.getBoundingClientRect(),b=bar.getBoundingClientRect();bar.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2);}}
+
+function stopAll(){cancelAnimationFrame(raf);clearTimeout(timer);}
+function setMode(m){mode=m;$('stage').classList.toggle('ex',m==='ex');$('tag').textContent=m==='ex'?TAGX:TAG;}
+function load(n){stopAll();k=n;i=0;t=1;st={};auto=false;full=false;Q={msg:'',ok:false,sel:null};setMode('main');board.clear(true);
+  const s=SC[k];$('role').textContent=s.role;$('goal').textContent=s.goal;
+  $('easyBox').hidden=!s.easy;$('easy').innerHTML=s.easy||'';
+  nav();render();ui();quiz();
+  try{localStorage.setItem('shape12-k',String(k));}catch(e){}
+  try{history.replaceState(null,'','#p'+(k+1));}catch(e){}}
+/* 새 예시 모드: 같은 엔진으로 SC[k].ex의 단계·그림·확인 질문을 잠시 대신 그린다 */
+function enterEx(){stopAll();setMode('ex');i=0;t=1;st={};auto=false;Q={msg:'',ok:false,sel:null};render();ui();quiz();}
+function exitEx(){stopAll();setMode('main');i=last();t=1;st={};auto=false;Q={msg:'',ok:false,sel:null};render();ui();quiz();}
+function step(){if(i>=last())return;i++;t=0;st.note='';st.noteBad=false;run();}
+function run(){stopAll();const d=(S().steps[i].d||2.8)*1500;
+  if(rm){t=1;render();fin();return;}
+  let t0=null;const f=now=>{if(t0===null)t0=now;t=cl((now-t0)/d);render();if(t<1)raf=requestAnimationFrame(f);else fin();};
+  raf=requestAnimationFrame(f);ui();}
+function fin(){render();if(doneAtEnd&&i===last()&&mode==='main'){done.add(k);nav();}ui();
+  if(auto){if(i<last()){timer=setTimeout(()=>{const ch=S().steps[i].ch;if(ch)pick(ch.o.find(o=>o.ok!==false));else step();},1200);}else{auto=false;ui();}}}
+function pick(o){const ch=S().steps[i].ch;
+  if(o.ok===false){st.wrong=o.v;st.note=o.fb;st.noteBad=true;render();ui();return;}
+  st[ch.key]=o.v;st.wrong=null;const fb=o.fb||'';step();st.note=fb;st.noteBad=false;ui();}
+function prev(){if(i===0)return;stopAll();auto=false;i--;t=1;st.note='';st.noteBad=false;st.wrong=null;render();ui();}
+function reset(){stopAll();auto=false;i=0;t=1;st={};render();ui();}
+function toggleAuto(){if(auto){auto=false;stopAll();if(t<1){t=1;render();}ui();return;}
+  auto=true;if(i===last()){i=0;t=1;st={};render();}
+  const ch=S().steps[i].ch;if(ch)pick(ch.o.find(o=>o.ok!==false));else step();}
+
+$('full').onclick=()=>{full=!full;ui();};
+['srcBox','easyBox'].forEach(id=>$(id).addEventListener('toggle',()=>{board.draw();sync.changed();}));
+$('prevP').onclick=()=>k>0&&load(k-1);$('nextP').onclick=()=>k<N-1&&load(k+1);
+if(innerWidth<=760){$('srcBox').open=false;}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const f=FS;calcFS();if(f!==FS)render();},150);});
+/* ---------- 칠판 선을 '무엇 위에 그렸는지'로 저장 ----------
+   무대 위 = 무대 너비 비율(n) · 글자 위 = 가장 가까운 글자 한 자 기준(c, 글자 크기 단위) · 그 밖 = 그 칸 왼쪽 위 기준(b).
+   그래서 학생 화면 크기·줄바꿈이 달라도 같은 그림·같은 글자 위에 다시 그려진다.
+   글자·칸 기준 선은 그 칸 글이 그릴 때와 같을 때만 보인다(단계가 바뀌어 글이 바뀌면 숨었다가 돌아오면 다시 보임). */
+const A=(()=>{
+  const BIG=new Set(['top','app','main','aside','body']);
+  const hash=s=>{let h=0;for(let j=0;j<s.length;j++)h=(h*31+s.charCodeAt(j))|0;return (h>>>0).toString(36);};
+  const el=id=>id==='body'?document.body:document.querySelector(`[data-a="${id}"]`);
+  const texts=e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),a=[];let n;while((n=w.nextNode()))a.push(n);return a;};
+  function box(e,ci){for(const n of texts(e)){if(ci<n.length){const r=document.createRange();r.setStart(n,ci);r.setEnd(n,ci+1);const b=r.getClientRects()[0];
+      return b&&b.height?{x:b.left+scrollX,y:b.top+scrollY,u:(parseFloat(getComputedStyle(n.parentElement).fontSize)||16)/100}:null;}ci-=n.length;}return null;}
+  function caret(x,y){if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);return c&&[c.offsetNode,c.offset];}
+    if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r&&[r.startContainer,r.startOffset];}return null;}
+  const map=(pts,f)=>pts.flatMap(([x,y])=>f(x,y).map(Math.round));
+  function pin(pts){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+    const cx=(x0+x1)/2-scrollX,cy=(y0+y1)/2-scrollY,g=$('stage').getBoundingClientRect();
+    if(cx>=g.left&&cx<=g.right&&cy>=g.top&&cy<=g.bottom){const L=g.left+scrollX,T=g.top+scrollY,W=g.width/1e4;return {m:'n',a:'stage',p:map(pts,(x,y)=>[(x-L)/W,(y-T)/W])};}
+    const c=caret(cx,cy),h=c&&c[0]&&c[0].nodeType===3&&c[0].parentElement.closest('[data-a]');
+    if(h&&!BIG.has(h.dataset.a)){const tx=h.textContent;let ci=0;for(const n of texts(h)){if(n===c[0]){ci+=Math.min(c[1],n.length-1);break;}ci+=n.length;}
+      if(/\s/.test(tx[ci]||' '))for(let d=1;d<6;d++){if(tx[ci+d]&&!/\s/.test(tx[ci+d])){ci+=d;break;}if(ci-d>=0&&!/\s/.test(tx[ci-d])){ci-=d;break;}}
+      const b=box(h,ci);if(b)return {m:'c',a:h.dataset.a,h:hash(tx),i:ci,p:map(pts,(x,y)=>[(x-b.x)/b.u,(y-b.y)/b.u])};}
+    const e=document.elementsFromPoint(cx,cy).map(x=>x.closest('[data-a]')).find(Boolean)||document.body,id=e===document.body?'body':e.dataset.a,r=e.getBoundingClientRect(),L=r.left+scrollX,T=r.top+scrollY;
+    return {m:'b',a:id,h:BIG.has(id)?'':hash(e.textContent),p:map(pts,(x,y)=>[(x-L)*2,(y-T)*2])};}
+  function place(s){const e=el(s.a);if(!e||(s.h&&hash(e.textContent)!==s.h))return null;let f;
+    if(s.m==='c'){const b=box(e,s.i);if(!b)return null;f=(x,y)=>[b.x+x*b.u,b.y+y*b.u];}
+    else{const r=e.getBoundingClientRect();if(!r.width)return null;const L=r.left+scrollX,T=r.top+scrollY,W=s.m==='n'?r.width/1e4:.5;f=(x,y)=>[L+x*W,T+y*W];}
+    const out=[];for(let j=0;j+1<s.p.length;j+=2)out.push(f(s.p[j],s.p[j+1]));return out;}
+  return {pin,place};})();
+
+/* ---------- 칠판: 페이지 위에 덧그리기 ----------
+   지문 데이터는 바꾸지 않는다. 혼자 볼 때 선은 메모리에만 있고, 수업 연결 중에는 학생 화면으로 보내려고 수업 기록(live/ink)에만 쓴다.
+   장면을 옮기면 지워진다. */
+const board=(()=>{const cv=$('board'),ctx=cv.getContext('2d'),bar=$('boardBar'),W={pen:3,hl:22};
+  let on=false,view=false,tool='pen',col={pen:'#e5484d',hl:'#ffe14d'},strokes=[],hist=[],cur=null,dpr=1,raf=0;
+  const api={hook:null},tell=d=>api.hook&&api.hook(d);
+  function size(){dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);draw();}
+  function line(s,P){ctx.globalAlpha=s.t==='hl'?.38:1;ctx.strokeStyle=s.c;ctx.lineWidth=W[s.t];ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+    P.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));if(P.length===1)ctx.lineTo(P[0][0]+.1,P[0][1]);ctx.stroke();}
+  function draw(){if(!on)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr,0,0,dpr,-scrollX*dpr,-scrollY*dpr);
+    for(const s of strokes){const P=A.place(s);if(P)line(s,P);}if(cur&&cur.raw)line(cur,cur.raw);ctx.globalAlpha=1;}
+  const pt=e=>[e.clientX+scrollX,e.clientY+scrollY];
+  /* 지우개는 닿은 선을 통째로 지운다 */
+  function erase(p){const hit=strokes.filter(s=>{const P=A.place(s);return P&&P.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<14+W[s.t]/2);});
+    if(hit.length){strokes=strokes.filter(s=>!hit.includes(s));hist.push({back:hit});draw();tell({del:hit.map(s=>s.id)});}}
+  /* 손을 떼면 점을 줄이고(1.5px 간격) 무엇 위에 그렸는지 기준으로 바꿔 저장한다. 판·도구 막대는 잠시 비켜서 아래를 본다 */
+  function finish(c){const P=[];for(const q of c.raw){const l=P[P.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>=1.5)P.push(q);}
+    const pe=cv.style.pointerEvents;cv.style.pointerEvents='none';bar.style.pointerEvents='none';
+    try{return {id:Math.random().toString(36).slice(2,9),t:c.t,c:c.c,...A.pin(P)};}finally{cv.style.pointerEvents=pe;bar.style.pointerEvents='';}}
+  cv.addEventListener('pointerdown',e=>{if(tool==='hand'||view)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const p=pt(e);
+    if(tool==='eraser'){cur={eraser:1};erase(p);return;}cur={t:tool,c:col[tool],raw:[p]};draw();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;const p=pt(e);if(cur.eraser){erase(p);return;}cur.raw.push(p);draw();});
+  const end=()=>{const c=cur;cur=null;if(c&&!c.eraser){const s=finish(c);strokes.push(s);hist.push({add:s});draw();tell({add:[s]});}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  function undo(){const h=hist.pop();if(!h)return;if(h.add){strokes=strokes.filter(s=>s!==h.add);tell({del:[h.add.id]});}else{strokes=strokes.concat(h.back);tell({add:h.back});}draw();}
+  function clear(reset){if(reset){strokes=[];hist=[];cur=null;draw();tell({clr:1});return;}if(strokes.length){hist.push({back:strokes});strokes=[];draw();tell({clr:1});}}
+  function setTool(t){tool=t;cv.style.pointerEvents=view||t==='hand'?'none':'auto';paint();}
+  function paint(){const b=$('bBoard');b.textContent=on?'칠판 끄기':'칠판 켜기';b.setAttribute('aria-pressed',on);
+    bar.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tool===tool));
+    bar.querySelectorAll('[data-col]').forEach(x=>{const [t,c]=x.dataset.col.split('|');x.hidden=t!==tool;x.setAttribute('aria-pressed',col[t]===c);});}
+  function setOn(v){on=v;document.body.classList.toggle('board-on',on);cv.hidden=!on;bar.hidden=!on||view;if(on){size();setTool(tool);}paint();}
+  function toggle(){setOn(!on);tell({on:1});}
+  $('bBoard').onclick=toggle;$('bBoardOff').onclick=toggle;$('bUndo').onclick=undo;$('bClear').onclick=()=>clear(false);
+  bar.querySelectorAll('[data-tool]').forEach(x=>x.onclick=()=>setTool(x.dataset.tool));
+  bar.querySelectorAll('[data-col]').forEach(x=>x.onclick=()=>{const [t,c]=x.dataset.col.split('|');col[t]=c;paint();});
+  api.draw=()=>{if(on&&strokes.length){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}};
+  addEventListener('scroll',api.draw,{passive:true});
+  addEventListener('resize',()=>{if(on)size();});
+  new ResizeObserver(api.draw).observe(document.querySelector('.app'));
+  if(document.fonts)document.fonts.ready.then(api.draw);
+  paint();
+  Object.assign(api,{clear,
+    set(list){strokes=list.slice();hist=[];cur=null;draw();},  // 학생 화면: 선생님 선으로 바꾸기
+    setOn(v){v=!!v;if(v!==on)setOn(v);},
+    view(v){view=v;cur=null;setOn(on);}});                     // 학생 화면: 그리기·도구 막대 없음
+  Object.defineProperties(api,{strokes:{get:()=>strokes},on:{get:()=>on}});
+  return api;})();
+
+/* ---------- 수업 연결 (Netlify 같은 보통 사이트 + Firebase): 선생님 화면 → 학생 화면 ----------
+   페이지는 아무 정적 사이트에 올리고, 실시간 전달만 Firebase Realtime Database를 쓴다(config.js에 설정값).
+   선생님: 주소 끝에 ?t 를 붙여 열고 구글로 로그인 — 규칙에 적은 메일만 수업 기록을 쓸 수 있다.
+   학생: 주소만 열면 된다(눈에 안 보이는 익명 로그인). 누르기는 막고 선생님 화면을 그대로 따라 그린다.
+   live/state = 지금 화면 한 장 · live/ink = 칠판 선(선 하나 = 자식 하나) · presence/<학생>/<탭> = 학생 상태(창을 닫으면 저절로 지워짐).
+   Firebase가 없거나 설정 전이면 연결 없이 혼자 보기로 동작한다. */
+const sync=(()=>{
+  const live=$('live'),bView=$('bView'),gateEl=$('gate'),mon=$('mon'),toastEl=$('toast'),loginEl=$('login');
+  const FB=window.firebase,CFG=window.FIREBASE_CONFIG||{};
+  const ready=!!(FB&&CFG.apiKey&&CFG.databaseURL&&!/붙여넣기/.test(CFG.apiKey));
+  const TEACH=/(^|[?&])t(=|&|$)/.test(location.search.slice(1));
+  const TAB=Math.random().toString(36).slice(2,8);
+  let role=ready?'wait':'solo',owner=false,preview=false,db=null,auth=null,myRef=null,
+      maxRev=0,lastJ='',cur=null,seq=0,ink={k:-1,s:[]},inkSeen=false,remote=null,applied=0,applying=false,lastSc='',err='',hasState=false,hadFocus=false,online=true;
+  const nextRev=()=>(maxRev=Math.max(Date.now(),maxRev+1));
+  const okN=v=>Number.isInteger(v)&&v>=0;
+  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  let fsOk=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled),seenFs=false;
+
+  /* --- 지금 화면 한 장 --- */
+  const theme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  /* 선생님 창 맨 위에 걸친 칸과 그 칸을 얼마나 내려 봤는지(0~1000). 넓은 화면에서는 가운데 열만 본다 */
+  function scAnchor(){if(scrollY<4)return 'top';const one=innerWidth<=760;
+    for(const e of document.querySelectorAll('[data-s]')){if(!one&&e.closest('aside'))continue;const r=e.getBoundingClientRect();if(!r.height||r.bottom<=1)continue;
+      return e.dataset.s+':'+Math.round(Math.max(0,Math.min(1,-r.top/r.height))*1000);}return 'end';}
+  const snap=()=>({k,i,m:mode,p:t<1?1:0,st,f:full?1:0,c:[...cutOpen],d:[...done],q:Q.sel??null,
+    o:[$('srcBox').open?1:0,$('easyBox').open?1:0],b:board.on?1:0,sc:scAnchor(),th:theme()});
+
+  /* --- 선생님: 바뀌면 쓴다(40ms 모아서). Firebase가 순서대로 보내 준다 --- */
+  let ct=0;
+  function changed(){if(role!=='teacher'||applying)return;clearTimeout(ct);ct=setTimeout(commit,40);}
+  const fail=e=>setErr(e&&/PERMISSION_DENIED/i.test(String(e.code||e.message))?'저장 권한이 없어요 · 규칙의 선생님 메일을 확인하세요':'저장이 잠시 안 돼요');
+  function commit(){if(role!=='teacher')return;const s=snap(),j=JSON.stringify(s);if(j===lastJ)return;lastJ=j;cur={...s,rev:nextRev()};
+    db.ref('shape12/live/state').set(cur).then(()=>setErr(''),fail);}
+  board.hook=d=>{if(d.on){changed();return;}if(role!=='teacher'||applying)return;
+    if(d.clr){ink={k,s:[]};db.ref('shape12/live/ink').set({k}).catch(fail);return;}
+    const u={k};(d.del||[]).forEach(id=>{u['s/'+id]=null;});(d.add||[]).forEach(s=>{u['s/'+s.id]={...s,q:++seq};});
+    db.ref('shape12/live/ink').update(u).catch(fail);};
+  let sct=0;addEventListener('scroll',()=>{if(role!=='teacher')return;clearTimeout(sct);sct=setTimeout(changed,250);},{passive:true});
+
+  /* --- 학생: 받은 상태 그대로 맞추기 (받은 값은 모양부터 확인) --- */
+  const HEX=/^#[0-9a-fA-F]{6}$/,ID=/^[\w-]{1,24}$/;
+  const okS=s=>!!s&&ID.test(s.id)&&(s.t==='pen'||s.t==='hl')&&HEX.test(s.c)&&['n','c','b'].includes(s.m)&&ID.test(s.a)&&Array.isArray(s.p)&&s.p.length<=6000&&s.p.every(Number.isFinite)&&(s.m!=='c'||okN(s.i));
+  const valid=d=>!!d&&okN(d.k)&&d.k<N&&(d.m==='main'||(d.m==='ex'&&!!SC[d.k].ex))&&okN(d.i)&&d.i<(d.m==='ex'?SC[d.k].ex:SC[d.k]).steps.length&&okN(d.rev);
+  const prim=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([,v])=>v===null||['string','number','boolean'].includes(typeof v)));
+  const strokes=m=>Object.values(m&&typeof m==='object'?m:{}).filter(okS).sort((a,b)=>(a.q||0)-(b.q||0));
+  function apply(d,follow){applying=true;
+    try{const same=d.k===k&&d.m===mode,oi=i;
+      if(!same)lastSc='';if(d.k!==k)load(d.k);if(d.m!==mode)setMode(d.m);
+      st=prim(d.st);full=!!d.f;auto=false;
+      cutOpen.clear();(Array.isArray(d.c)?d.c:[]).forEach(x=>typeof x==='string'&&cutOpen.add(x));
+      done.clear();(Array.isArray(d.d)?d.d:[]).forEach(x=>okN(x)&&x<N&&done.add(x));
+      const o=Number.isInteger(d.q)?S().quiz.o[d.q]:null;Q=o?{sel:d.q,ok:!!o.ok,msg:o.fb}:{msg:'',ok:false,sel:null};
+      const so=Array.isArray(d.o)?d.o:[1,1];$('srcBox').open=!!so[0];$('easyBox').open=!!so[1];
+      if(follow&&same&&d.i===oi+1&&d.p&&!rm){i=d.i;t=0;run();}                 // 선생님이 방금 다음 단계로 → 같은 움직임
+      else if(same&&d.i===oi&&t<1&&d.p)ui();                                    // 같은 움직임이 아직 도는 중
+      else{stopAll();i=d.i;t=1;render();ui();}                                   // 그 밖에는 멈춘 그림으로 맞춘다
+      quiz();nav();board.setOn(d.b);
+      if(follow&&(d.th==='dark'||d.th==='light'))document.documentElement.dataset.theme=d.th;
+    }finally{applying=false;}
+    applied=d.rev;if(follow){showInk(false);follow2(d.sc);pres();}}
+  function onState(d){if(!valid(d))return;maxRev=Math.max(maxRev,d.rev);hasState=true;if(!remote||d.rev>remote.rev)remote=d;
+    if(role==='view'&&d.rev>applied)apply(d,true);paintLive();}
+  function onInk(v){if(role==='teacher')return;const had=new Set(ink.s.map(s=>s.id));
+    ink={k:v&&okN(v.k)?v.k:-1,s:strokes(v&&v.s)};showInk(ink.s.some(x=>!had.has(x.id)));}
+  function showInk(fresh){if(role!=='view')return;board.set(ink.k===k?ink.s:[]);
+    if(fresh&&inkSeen&&ink.k===k&&ink.s.length)reveal(ink.s[ink.s.length-1]);inkSeen=true;}
+  /* 새 선이 학생 창 밖에 그려졌으면 그 선이 보이게 굴린다 (휴대폰처럼 배치가 다를 때) */
+  function reveal(s){const P=A.place(s);if(!P)return;let a=1e9,b=-1e9;for(const [,y] of P){a=Math.min(a,y);b=Math.max(b,y);}
+    if(a>=scrollY+48&&b<=scrollY+innerHeight-48)return;scrollTo({top:(a+b)/2-innerHeight/2,behavior:rm?'auto':'smooth'});}
+  /* 선생님이 화면을 굴리면 같은 칸의 같은 곳으로 따라간다 (선생님이 안 굴리면 학생이 자유롭게 본다) */
+  function follow2(sc){if(typeof sc!=='string'||sc===lastSc)return;lastSc=sc;let y=0;
+    if(sc==='end')y=document.documentElement.scrollHeight;
+    else if(sc!=='top'){const [id,r]=sc.split(':'),e=ID.test(id)&&document.querySelector(`[data-s="${id}"]`);if(!e)return;const b=e.getBoundingClientRect();if(!b.height)return;
+      y=b.top+scrollY+b.height*Math.min(1,Math.max(0,(+r||0)/1000));}
+    scrollTo({top:y,behavior:rm?'auto':'smooth'});}
+  /* 학생 화면에서는 누르기를 막는다(읽기·스크롤은 됨). vok 표시가 있는 단추만 통과 */
+  document.addEventListener('click',e=>{if((role==='view'||role==='wait')&&!(e.target.closest&&e.target.closest('.vok'))){e.preventDefault();e.stopImmediatePropagation();}},true);
+  if(role==='wait')document.body.classList.add('view');   // 누구인지 알 때까지는 학생 화면처럼
+
+  /* --- 학생: 전체화면 안내판 + 선생님께 알릴 내 상태 --- */
+  function gate(){gateEl.hidden=!(role==='view'&&!owner&&fsOk&&!fsEl());
+    document.querySelectorAll('header,.app,footer').forEach(x=>x.inert=!gateEl.hidden||!loginEl.hidden);if(gateEl.hidden)return;$('gateBtn').focus();
+    $('gateT').textContent=seenFs?'전체화면이 꺼졌어요':'수업 화면은 전체화면으로 봐요';
+    $('gateP').textContent=seenFs?'다시 전체화면으로 보면 수업 화면이 보여요.':'아래 버튼을 누르면 수업 화면이 전체화면으로 열려요.';}
+  function noFs(){fsOk=false;gate();pres();}   // 이 기기·창이 전체화면을 막으면 안내판을 치우고 그냥 보여 준다(못 들어가게 막지 않음)
+  $('gateBtn').onclick=()=>{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f){noFs();return;}
+    try{const r=f.call(d);if(r&&r.catch)r.catch(noFs);}catch(e){noFs();}};
+  ['fullscreenerror','webkitfullscreenerror'].forEach(v=>document.addEventListener(v,noFs));
+  function pres(){if(!myRef||owner||role!=='view')return;if(document.hasFocus())hadFocus=true;
+    myRef.set({v:1,fs:fsEl()?1:0,fsOk:fsOk?1:0,vis:document.visibilityState==='visible'?1:0,foc:!hadFocus||document.hasFocus()?1:0,r:applied}).catch(()=>{});}
+  ['visibilitychange','fullscreenchange','webkitfullscreenchange'].forEach(v=>document.addEventListener(v,()=>{if(fsEl())seenFs=true;gate();pres();}));
+  addEventListener('focus',pres);addEventListener('blur',pres);
+
+  /* --- 선생님: 학생 상태 알림 --- */
+  const P=new Map(),NUM=new Map(),LOG=[];let tick=0,tt=0,lastPres={};
+  const dur=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?s+'초':Math.floor(s/60)+'분 '+s%60+'초';};
+  function say(m,lv){LOG.unshift([new Date().toTimeString().slice(0,8),m,lv]);LOG.length=Math.min(LOG.length,80);
+    toastEl.textContent=m;toastEl.className='toast '+lv;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,5000);}
+  /* presence 전체가 바뀔 때마다 이전과 비교해 들어옴·바뀜·나감을 가려낸다 (학생 하나 = 기기의 익명 번호, 탭마다 따로) */
+  function onPresence(v){const now={};for(const [uid,tabs] of Object.entries(v&&typeof v==='object'?v:{}))for(const [tab,p] of Object.entries(tabs&&typeof tabs==='object'?tabs:{}))if(p&&p.v===1)now[uid+'/'+tab]={by:uid,p};
+    const ch={joined:[],updated:[],left:[]};
+    for(const [peer,x] of Object.entries(now)){const o=lastPres[peer];if(!o)ch.joined.push({peer,by:x.by,presence:x.p});else if(JSON.stringify(o.p)!==JSON.stringify(x.p))ch.updated.push({peer,by:x.by,presence:x.p});}
+    for(const peer of Object.keys(lastPres))if(!now[peer])ch.left.push({peer});
+    lastPres=now;watch(ch);}
+  function watch(ch){
+    for(const p of [...ch.joined,...ch.updated]){const o=P.get(p.peer),n=p.presence,key=p.by;
+      if(!NUM.has(key))NUM.set(key,NUM.size+1);const nm=(NUM.size>1?'학생 '+NUM.get(key):'학생')+' · ';
+      if(!o){P.set(p.peer,{p:n,out:n.vis?0:Date.now(),n:NUM.get(key),by:p.by});
+        say(nm+'들어왔어요 ('+(!n.fsOk?'전체화면이 안 되는 기기·창':n.fs?'전체화면':'아직 전체화면 아님')+')','info');
+        if([...P.values()].filter(x=>x.by===p.by).length>1)say(nm+'이 페이지를 탭 두 개로 열었어요','warn');continue;}
+      const a=o.p;
+      if(a.vis&&!n.vis){o.out=Date.now();say(nm+'다른 탭이나 다른 앱으로 나갔어요','bad');}
+      else if(!a.vis&&n.vis){say(nm+'돌아왔어요 · '+dur(Date.now()-o.out)+' 동안 나가 있었어요','good');o.out=0;}
+      if(n.fsOk&&n.vis&&a.fs&&!n.fs)say(nm+'전체화면을 껐어요','bad');
+      else if(n.fsOk&&!a.fs&&n.fs)say(nm+'전체화면으로 봐요','good');
+      if(a.vis&&n.vis&&a.foc&&!n.foc)say(nm+'수업 화면 밖(다른 창)을 눌렀어요','warn');
+      o.p=n;}
+    for(const p of ch.left){const o=P.get(p.peer);if(o){P.delete(p.peer);say((NUM.size>1?'학생 '+o.n:'학생')+' · 나갔어요 (창을 닫았거나 연결이 끊김)','bad');}}
+    paintLive();}
+  function setLive(txt,cls){live.textContent=txt;live.className='live vok '+(cls||'')+(owner&&!preview?' own':'');}
+  function setErr(m){if(err!==m){err=m;paintLive();}}
+  function paintLive(){if(role==='solo'||role==='wait')return;
+    const off=!online&&'연결이 끊겼어요 · 다시 연결하는 중';
+    if(role==='view'&&!owner){setLive(off||err||(!hasState?'선생님이 아직 수업을 열지 않았어요':'선생님 화면을 따라가는 중'),off||err?'bad':hasState?'ok':'');return;}
+    if(preview){setLive('학생 화면 미리보기','');return;}
+    const L=[...P.values()],pre=L.length>1?`학생 ${L.length}명 · `:'학생 ';let txt,cls='';
+    if(off||err){txt=off||err;cls='bad';}
+    else if(!L.length)txt='수업 공유 중 · 학생 접속 전';
+    else{const out=L.filter(x=>!x.p.vis);
+      if(out.length){txt=pre+'다른 탭에 있음 '+dur(Date.now()-Math.min(...out.map(x=>x.out)));cls='bad';}
+      else if(L.some(x=>x.p.fsOk&&!x.p.fs)){txt=pre+'전체화면 아님';cls='warn';}
+      else if(L.some(x=>!x.p.foc)){txt=pre+'다른 창 선택됨';cls='warn';}
+      else{txt=pre+'보는 중'+(L.every(x=>x.p.fs)?' · 전체화면':'');cls='ok';}}
+    setLive(txt,cls);
+    const need=L.some(x=>!x.p.vis);if(need&&!tick)tick=setInterval(paintLive,1000);if(!need&&tick){clearInterval(tick);tick=0;}
+    if(!mon.hidden)paintMon();}
+  function paintMon(){const L=[...P.values()],latest=cur?cur.rev:0;
+    mon.innerHTML='<h2>학생 화면 상태</h2>'+(L.length?L.map(x=>{const p=x.p;return `<div class="who"><b>${L.length>1?'학생 '+x.n:'학생'}</b>`
+        +(p.vis?'✓ 이 탭을 보는 중':'✗ 다른 탭·앱 ('+dur(Date.now()-x.out)+')')+'<br>'+(!p.fsOk?'– 전체화면이 안 되는 기기·창':p.fs?'✓ 전체화면':'✗ 전체화면 아님')+'<br>'
+        +(p.foc?'✓ 수업 창 선택됨':'△ 다른 창 선택됨')+'<br>'+((p.r||0)>=latest?'✓ 선생님 화면과 같음':'… 따라오는 중')+'</div>';}).join('')
+      :'<p class="tip">학생이 이 사이트 주소(끝에 ?t 없이)를 열면 여기에 보여요.</p>')
+      +(LOG.length?'<h2>알림 기록</h2><ol>'+LOG.map(([tm,m,lv])=>`<li class="${lv}"><time>${tm}</time><span>${esc(m)}</span></li>`).join('')+'</ol>':'')
+      +'<p class="tip"><button class="link vok" type="button" id="bOut">선생님 로그아웃</button></p>';
+    $('bOut').onclick=()=>auth.signOut().then(()=>location.replace(location.pathname+'?t'));}
+  live.onclick=()=>{if(!owner||preview)return;mon.hidden=!mon.hidden;if(!mon.hidden)paintMon();};
+  document.addEventListener('pointerdown',e=>{if(!mon.hidden&&!mon.contains(e.target)&&e.target!==live)mon.hidden=true;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')mon.hidden=true;});
+  /* 선생님만: 이 탭을 학생 화면으로 바꿔 보기 (같은 페이지를 창 두 개로 열어 연결을 시험할 때도) */
+  bView.onclick=()=>{preview=!preview;bView.setAttribute('aria-pressed',preview);bView.textContent=preview?'선생님 화면으로':'학생 화면 보기';
+    document.body.classList.toggle('view',preview);board.view(preview);mon.hidden=true;
+    if(preview){role='view';applied=0;lastSc='';const r=cur&&(!remote||cur.rev>=remote.rev)?cur:remote;if(r)apply(r,true);showInk(false);}
+    else{role='teacher';lastJ='';changed();}
+    paintLive();};
+
+  /* --- 들어오기: 선생님(구글 로그인 + 쓰기 권한) / 학생(익명) --- */
+  async function canTeach(){try{await db.ref('shape12/live/ping').set(FB.database.ServerValue.TIMESTAMP);return true;}catch(e){return false;}}
+  function askLogin(wrong){loginEl.hidden=false;gate();
+    $('loginT').textContent=wrong?'선생님 계정이 아니에요':'선생님 로그인';
+    $('loginP').textContent=wrong?`${auth.currentUser.email||'이 계정'}은 수업 기록을 쓸 수 없어요. Firebase 규칙에 적은 메일로 로그인하세요.`:'구글 계정으로 로그인하면 이 화면에서 수업을 진행할 수 있어요.';
+    $('loginBtn').textContent=wrong?'다른 구글 계정으로 로그인':'Google로 로그인';}
+  $('loginBtn').onclick=async()=>{const p=new FB.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});$('loginBtn').disabled=true;
+    try{await auth.signInWithPopup(p);if(await canTeach())return asTeacher();askLogin(true);}
+    catch(e){const c=e&&e.code||'';
+      if(/popup-blocked|operation-not-supported/.test(c)){auth.signInWithRedirect(p);return;}
+      $('loginP').textContent=/unauthorized-domain/.test(c)?'이 사이트 주소가 Firebase에 등록되지 않았어요. Authentication → 설정 → 승인된 도메인에 추가하세요.'
+        :/popup-closed|cancelled-popup/.test(c)?'로그인 창이 닫혔어요. 다시 눌러 주세요.':'로그인하지 못했어요 ('+c+')';}
+    finally{$('loginBtn').disabled=false;}};
+  $('loginStu').onclick=()=>{loginEl.hidden=true;asStudent();};
+  async function asTeacher(){loginEl.hidden=true;owner=true;
+    const [a,b]=await Promise.all([db.ref('shape12/live/state').once('value'),db.ref('shape12/live/ink').once('value')]).catch(()=>[null,null]);   // 수업 중 새로고침해도 이어서
+    applying=true;
+    try{const x=b&&b.val();if(x&&okN(x.k)){ink={k:x.k,s:strokes(x.s)};seq=Math.max(0,...ink.s.map(s=>s.q||0));}
+      const s=a&&a.val();if(valid(s)){apply(s,false);remote=s;hasState=true;maxRev=Math.max(maxRev,s.rev);}}
+    finally{applying=false;}
+    if(ink.k===k)board.set(ink.s);
+    role='teacher';document.body.classList.remove('view');bView.hidden=false;gate();commit();
+    db.ref('shape12/live/state').on('value',sn=>{const d=sn.val();if(d)onState(d);});
+    db.ref('shape12/presence').on('value',sn=>onPresence(sn.val()),()=>setErr('학생 상태를 읽을 수 없어요 · 규칙을 확인하세요'));
+    live.hidden=false;paintLive();}
+  async function asStudent(){try{if(!auth.currentUser)await auth.signInAnonymously();}
+    catch(e){role='solo';document.body.classList.remove('view');live.hidden=false;setLive('연결 안 됨 · Firebase에서 익명 로그인을 켜 주세요','bad');return;}
+    role='view';board.view(true);gate();
+    myRef=db.ref('shape12/presence/'+auth.currentUser.uid+'/'+TAB);myRef.onDisconnect().remove();pres();
+    db.ref('shape12/live/state').on('value',sn=>{const d=sn.val();if(d)onState(d);else paintLive();},()=>setErr('수업 기록을 읽을 수 없어요'));
+    db.ref('shape12/live/ink').on('value',sn=>onInk(sn.val()),()=>{});
+    live.hidden=false;paintLive();}
+  async function init(){if(role!=='wait'){if(FB){live.hidden=false;setLive('Firebase 설정 전 · config.js를 채워 주세요','bad');}return;}
+    try{FB.apps.length||FB.initializeApp(CFG);auth=FB.auth();db=FB.database();
+      if(CFG.emulators){auth.useEmulator(CFG.emulators.auth);db.useEmulator(...CFG.emulators.db);}}   // 시험용(실제 설정에는 없음)
+    catch(e){role='solo';document.body.classList.remove('view');live.hidden=false;setLive('연결 안 됨 · config.js 설정을 확인하세요','bad');return;}
+    db.ref('.info/connected').on('value',s=>{online=!!s.val();if(online&&myRef){myRef.onDisconnect().remove();pres();}paintLive();});
+    const u=await new Promise(res=>{const off=auth.onAuthStateChanged(x=>{off();res(x);});});
+    if(u&&!u.isAnonymous&&await canTeach())return asTeacher();
+    if(TEACH)return askLogin(!!(u&&!u.isAnonymous));
+    asStudent();}
+  return {changed,init};})();
+
+initDefs();calcFS();
+let startK=0;const hm=/^#p(\d{1,2})$/.exec(location.hash);
+if(hm&&+hm[1]>=1&&+hm[1]<=N)startK=+hm[1]-1;else{try{const v=+localStorage.getItem('shape12-k');if(v>=0&&v<N)startK=v;}catch(e){}}
+load(startK);
+sync.init();
+</script>
+<script>/* 통합 사이트: 선생님 탭이 보고 있는 단원을 mhub/live에 알리고, 학생 화면은 그 단원으로 저절로 넘어간다 */
+(()=>{const UNITS=["1-2"],U=(location.pathname.match(/\/(\d-\d)\//)||[])[1],FB=window.firebase;const on=v=>!!(v&&v.tabs&&typeof v.tabs==='object'&&Object.keys(v.tabs).length);
+ if(!U||!UNITS.includes(U)||!FB||!FB.apps.length)return;
+ const db=FB.database(),hub=db.ref('mhub/live'),TAB=Math.random().toString(36).slice(2,8);let seen=false;
+ FB.auth().onAuthStateChanged(u=>{if(!u||seen)return;seen=true;
+  if(!u.isAnonymous){   // 선생님(규칙에 적은 메일이 아니면 쓰기가 거절되어 아무 일도 없음)
+   const me=hub.child('tabs/'+TAB),show=()=>{if(document.visibilityState==='visible')hub.update({unit:U,at:FB.database.ServerValue.TIMESTAMP}).catch(()=>{});};
+   db.ref('.info/connected').on('value',s=>{if(s.val())me.onDisconnect().remove().then(()=>me.set(U)).then(show).catch(()=>{});});
+   document.addEventListener('visibilitychange',show);addEventListener('focus',show);return;}
+  hub.on('value',s=>{const v=s.val();if(on(v)&&UNITS.includes(v.unit)&&v.unit!==U)location.replace('../'+v.unit+'/');},()=>{});});})();
+</script>

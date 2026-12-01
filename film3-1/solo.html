@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수용과 생산의 윤리적 책임 혼자 읽기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap">
+<style>
+/* Layout: 장면 목록 | 밤 공원 무대(질문·그림·자막·조작) | 쉬운 문장·원문·낱말. 좁으면 목록이 위로, 자료가 아래로 내려간다. */
+:root{
+  --bg:#eceff6; --surface:#ffffff; --ink:#141a2d; --muted:#596181; --line:#d6dbe8;
+  --accent:#2a61d6; --accent-ink:#ffffff; --hot:#c95f17; --meta:#6a4bd0; --ok:#12805a; --bad:#bf3a31;
+  --mark:#ffe1c2; --chip:#e2e7f3; --stage:#090e21; --stage-2:#141c3c;
+  --ex:#150b29; --ex-2:#2c1852; --exb:#7a4fd6;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Nanum Myeongjo","AppleMyungjo",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48;
+  --accent:#6ea4ff; --accent-ink:#0a0e1b; --hot:#ff9a3c; --meta:#b28cff; --ok:#3fcf92; --bad:#ff6f61;
+  --mark:#4c3217; --chip:#1c2540; --stage:#060a18; --stage-2:#111934; --ex:#100720; --ex-2:#26144a; --exb:#b892ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48;
+  --accent:#6ea4ff; --accent-ink:#0a0e1b; --hot:#ff9a3c; --meta:#b28cff; --ok:#3fcf92; --bad:#ff6f61;
+  --mark:#4c3217; --chip:#1c2540; --stage:#060a18; --stage-2:#111934; --ex:#100720; --ex-2:#26144a; --exb:#b892ff; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{max-width:1440px;margin:0 auto 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:800;font-size:24px;letter-spacing:-.01em}
+.brand small{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--muted);margin-left:10px;letter-spacing:0}
+.count{font-family:var(--mono);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.app{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:184px minmax(0,1fr) 320px;gap:18px;align-items:start}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav button{width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;display:flex;gap:10px;align-items:baseline;color:var(--muted)}
+nav button .n{font-family:var(--mono);font-size:12px;width:20px;font-variant-numeric:tabular-nums}
+nav button:hover{background:var(--chip);color:var(--ink)}
+nav button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+nav button.done .n::after{content:"✓";margin-left:2px;color:var(--ok)}
+nav button[aria-current="true"].done .n::after{color:inherit}
+main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.qhead{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--hot)}
+h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(21px,2.4vw,28px);line-height:1.35;text-wrap:balance}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,var(--stage-2),var(--stage));aspect-ratio:800/480;max-width:100%}
+.stage svg{display:block;width:100%;height:100%}
+.stage.ex{background:radial-gradient(120% 90% at 30% 20%,var(--ex-2),var(--ex))}
+.stage svg text{font-family:var(--sans)}
+.tagline{margin-left:auto;font-size:12px;color:var(--muted)}
+.capbar{display:flex;flex-direction:column;gap:4px;min-height:58px}
+#cap{margin:0;font-size:19px;font-weight:600;line-height:1.45}
+#note{margin:0;font-size:14px;color:var(--muted)}
+#say{margin:0;display:flex;gap:8px;align-items:baseline;font-size:16px;font-weight:600;line-height:1.45}
+#say b{flex:none;font-size:12px;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor}
+#say span{color:var(--ink)}
+.say-m{color:var(--accent)} .say-a{color:var(--hot)} .say-q{color:var(--meta)} .say-p{color:var(--muted)}
+#note.bad{color:var(--bad)} #note.good{color:var(--ok)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)} .dots i.now{background:var(--hot);transform:scale(1.25)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:-4px}
+.tools .btn{padding:6px 12px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.controls .ask{width:100%;font-size:16px;font-weight:600;margin:0}
+.controls .btn.primary{width:100%;padding:15px 18px;font-size:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.controls .btn.primary small{font-family:var(--mono);font-size:13px;font-weight:500;opacity:.8}
+.controls .btn.choice{flex:1 1 220px;padding:14px 16px;font-size:17px;border-width:2px;border-radius:12px}
+.quiz h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.pager .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:10px;font-weight:500}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.choice{border-color:var(--accent);color:var(--accent);background:var(--surface);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.spacer{flex:1}
+.final{border:1px dashed var(--accent);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.final b{display:block;font-size:12px;color:var(--accent);letter-spacing:.06em;margin-bottom:2px}
+.final p{margin:0;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.5}
+.final .nx{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--muted);margin-top:6px}
+aside{min-width:0;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h2,.panel summary{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+details.panel summary{cursor:pointer;list-style:none;margin:0}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary::after{content:"▾";float:right}
+details.panel:not([open]) summary::after{content:"▸"}
+details.panel[open] summary{margin-bottom:8px}
+.role{font-weight:700;font-size:16px;margin:0}
+.goal{margin:4px 0 0;color:var(--muted);font-size:14px}
+blockquote{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.85}
+blockquote mark{background:var(--mark);color:inherit;padding:1px 2px;border-radius:3px;font-weight:700}
+blockquote u{text-decoration-color:var(--muted);text-underline-offset:3px}
+.link{border:0;background:none;padding:0;margin-top:8px;color:var(--accent);font-weight:600;font-size:14px}
+.qq{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 11px}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.opts button.used{opacity:.4}
+.picked{min-height:22px;font-size:14px;margin:0 0 8px;color:var(--accent);font-weight:600}
+.fb{margin:10px 0 0;font-size:14px}
+.fb.good{color:var(--ok)} .fb.bad{color:var(--bad)}
+.easy p{margin:0 0 9px;font-size:14.5px;line-height:1.6}
+.easy p:last-child{margin:0}
+.easy p b{display:block;font-size:13px;color:var(--accent)}
+.pager{max-width:1440px;margin:16px auto 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pager .hint{flex:1;min-width:0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:1120px){
+  .app{grid-template-columns:minmax(0,1fr) 300px}
+  nav{grid-column:1/-1;overflow-x:auto}
+  nav ol{flex-direction:row;gap:4px;padding-bottom:4px}
+  nav button{white-space:nowrap;width:auto}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  #cap{font-size:17px}
+  .pager .hint{order:3;width:100%;flex-basis:100%}
+}
+.band{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13px;color:var(--muted)}
+.band span{padding:3px 10px;border-radius:999px;background:var(--chip)}
+.band span.past{color:var(--ink)}
+.band span.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.band i{font-style:normal;opacity:.6}
+.controls .btn.ex{width:100%;padding:14px 18px;font-size:17px;border-radius:12px;border:2px solid var(--exb);color:var(--exb);background:var(--surface);font-weight:700;text-align:left}
+.ez p{margin:0 0 10px;font-size:15px;line-height:1.65}
+.ez p:last-child{margin:0}
+.ez .es{margin:0 0 10px}.ez .es:last-child{margin:0}.ez .es p{margin:0}
+.ez p b{color:var(--accent);margin-right:6px;font-family:var(--mono)}
+.ez .cut{display:block;margin-top:2px;font-size:13px}
+.ez .cutt{display:block;margin-top:4px;padding:6px 9px;border-radius:8px;background:var(--chip);color:var(--ink);font-size:13.5px}
+.map{width:100%;border-collapse:collapse;font-size:14px}
+.map td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+.map td:nth-child(2){width:24px;text-align:center;color:var(--muted)}
+.map td:first-child{color:var(--exb);font-weight:600}
+/* 칠판: 페이지 위 투명한 판 + 아래쪽 도구 막대 */
+.topr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end}
+#bBoard{padding:6px 12px;font-size:14px;font-weight:600}
+#bBoard[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:var(--accent-ink)}
+#board{position:fixed;left:0;top:0;width:100%;height:100%;z-index:40;touch-action:none;cursor:crosshair}
+.boardbar{position:fixed;z-index:41;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(10,14,30,.22)}
+.boardbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:7px 11px;font-size:14px;font-weight:600}
+.boardbar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.boardbar .sw{display:flex;gap:6px;padding:0 4px}
+.boardbar .sw button{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.boardbar .sw button[aria-pressed="true"]{background:var(--c);border-color:var(--ink);outline:3px solid var(--accent);outline-offset:2px}
+body.board-on{padding-bottom:120px}
+@media (max-width:760px){body.board-on{padding-bottom:200px}}
+/* 수업 연결: 상태 칩 · 알림 · 학생 상태 창 · 전체화면 안내 · 학생 화면(따라보기) */
+.live{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;cursor:default}
+.live::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.live.ok{color:var(--ok);border-color:var(--ok)} .live.warn{color:var(--hot);border-color:var(--hot)} .live.bad{color:var(--bad);border-color:var(--bad);border-width:2px}
+.live.own{cursor:pointer}
+#bView{padding:6px 12px;font-size:14px}
+#bView[aria-pressed="true"]{background:var(--meta);border-color:var(--meta);color:var(--accent-ink)}
+.toast{position:fixed;z-index:70;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:12px;background:var(--surface);border:2px solid var(--line);box-shadow:0 6px 24px rgba(10,14,30,.25);font-size:15px;font-weight:700}
+.toast.bad{border-color:var(--bad);color:var(--bad)} .toast.warn{border-color:var(--hot);color:var(--hot)} .toast.good,.toast.info{border-color:var(--ok);color:var(--ok)}
+.mon{position:fixed;z-index:65;top:calc(60px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:min(360px,calc(100vw - 32px));max-height:min(72vh,600px);overflow:auto;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 30px rgba(10,14,30,.25);font-size:14px}
+.mon h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.mon .who{margin:0 0 12px;padding:9px 11px;border-radius:10px;background:var(--bg);line-height:1.7}
+.mon .who b{display:block}
+.mon ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.mon li{display:flex;gap:8px;align-items:baseline} .mon li time{flex:none;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mon li.bad{color:var(--bad)} .mon li.warn{color:var(--hot)} .mon li.good{color:var(--ok)}
+.mon .tip{margin:10px 0 0;color:var(--muted);font-size:13px}
+.gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.gate>div{max-width:460px;text-align:center}
+.gate h2{margin:0 0 8px;font-family:var(--serif);font-weight:800;font-size:26px;line-height:1.35}
+.gate p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.gate .btn{padding:15px 28px;font-size:18px;border-radius:12px}
+.gate small{display:block;margin-top:16px;color:var(--muted);font-size:13px}
+body.view #bBoard,body.view #tools,body.view #bNext,body.view #bEx,body.view #prevP,body.view #nextP{display:none!important}
+body.view #board{pointer-events:none!important;cursor:default}
+body.view main .btn,body.view nav button,body.view .opts button,body.view summary,body.view .link{cursor:default}
+body.view.board-on{padding-bottom:28px}
+.controls .btn.ex small{display:block;margin-top:2px;font-size:13px;font-weight:500;opacity:.85}
+.say-w{color:#0f7f8f}.say-e{color:#1f7a45}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .say-w{color:#57d9e6}:root:not([data-theme="light"]) .say-e{color:#5fd38a}}
+:root[data-theme="dark"] .say-w{color:#57d9e6}:root[data-theme="dark"] .say-e{color:#5fd38a}
+
+/* 혼자 읽기 */
+#bBoard{display:none}
+#bHelp{padding:6px 12px;font-size:14px}
+.route{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;counter-reset:r}
+.route li{counter-increment:r;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 5px;border-radius:999px;background:var(--chip);color:var(--muted);font-weight:600}
+.route li::before{content:counter(r);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface);color:var(--muted);font-size:12px;font-weight:700}
+.route li.now{background:var(--hot);color:var(--accent-ink)} .route li.now::before{color:var(--hot)}
+.route li.past{color:var(--ok)} .route li.past::before{content:"✓";color:var(--ok)}
+.rr-tip{margin:0 0 8px;color:var(--muted);font-size:14px}
+.rs-s{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 9px;border-radius:9px;font-family:var(--serif);font-size:16.5px;line-height:1.8;color:var(--ink)}
+.rs-s:hover,.rs-s[aria-expanded="true"]{background:var(--chip)}
+.rs-s b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent);margin-right:6px}
+.rs-e{margin:2px 9px 10px;padding:8px 12px;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;background:var(--bg);font-size:15px;line-height:1.65}
+.rs-l{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--accent)} .rs-l:first-child{margin-top:0}
+#rrDone{width:100%;margin-top:12px;padding:14px 16px;font-size:17px;border-radius:12px}
+.intro{position:fixed;inset:0;z-index:80;overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg)}
+.intro .card{width:min(580px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-shadow:0 10px 40px rgba(10,14,30,.12)}
+.intro .eyebrow{display:block;margin:0 0 4px}
+.intro h2{margin:0 0 12px;font-family:var(--serif);font-weight:800;font-size:clamp(23px,4vw,30px);line-height:1.35}
+.intro p{margin:0 0 12px;font-size:16px} .intro .big{font-size:18px} .intro .small{font-size:14px;color:var(--muted)}
+.intro .link{margin:0}
+.how{margin:0 0 14px;padding:0;list-style:none;counter-reset:h;display:flex;flex-direction:column;gap:8px}
+.how li{counter-increment:h;position:relative;padding:10px 12px 10px 46px;border-radius:12px;background:var(--bg);font-size:15px}
+.how li::before{content:counter(h);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px}
+.how b{display:block}
+.g18{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 8px}
+.g18 button{padding:8px 0;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-family:var(--mono);font-size:13px;color:var(--muted)}
+.g18 .g1{background:var(--ok);border-color:var(--ok);color:var(--accent-ink)} .g18 .g2{background:var(--hot);border-color:var(--hot);color:var(--accent-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px!important;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:3px;border:1px solid var(--line);background:var(--bg);vertical-align:-1px}
+.legend i.g1{background:var(--ok);border-color:var(--ok)} .legend i.g2{background:var(--hot);border-color:var(--hot)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.acts .btn{padding:12px 18px;font-size:16px;border-radius:12px} .acts .link{margin-left:auto}
+.tour{position:fixed;inset:0;z-index:75}
+.tour .ring{position:fixed;border:3px solid var(--hot);border-radius:14px;box-shadow:0 0 0 9999px rgba(8,12,28,.62);pointer-events:none}
+.tour .tcard{position:fixed;background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tour .tcard p{margin:0 0 12px;font-size:16px;line-height:1.55}
+.tour .trow{display:flex;align-items:center;gap:10px} .tour .trow span{margin-right:auto;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tour .btn{padding:9px 16px}
+@media (prefers-reduced-motion: reduce){ .dots i.now{transform:none} }
+
+.stage{background:#efe6d2}
+</style>
+
+
+<header class="top" data-a="top">
+  <div class="brand" data-a="brand">수용과 생산의 윤리적 책임<small>혼자 읽기 · 문학과 영상 3-1 · 사회적 영향력 · 재현 · 인격권 · 저작권</small></div>
+  <div class="topr"><button class="live vok" id="live" type="button" hidden></button><button class="btn vok" id="bView" type="button" aria-pressed="false" hidden>학생 화면 보기</button><button class="btn" id="bHelp" type="button">사용법</button><button class="btn" id="bBoard" type="button" aria-pressed="false">칠판 켜기</button><div class="count" id="count">01 / 18</div></div>
+</header>
+
+<div class="app" data-a="app">
+  <nav aria-label="장면 목록" data-a="nav"><ol id="nav"></ol></nav>
+  <main data-a="main">
+    <div class="band" id="band" aria-label="글 전체 흐름" data-a="band" data-s="band"></div>
+    <div class="qhead" data-s="head"><span class="eyebrow" id="eyebrow" data-a="eyebrow"></span><h1 id="q" data-a="q"></h1></div>
+    <ol class="route" id="route" aria-label="이 장면 읽는 순서"><li>그림·쉬운 문장</li><li>원문 다시 읽기</li><li>확인 질문</li></ol>
+    <div class="stage" id="stage" data-a="stage" data-s="stage">
+      <svg viewBox="0 0 800 480" id="svg" role="img" aria-labelledby="cap">
+        <defs id="defs"></defs><g id="stars"></g><g id="layer"></g>
+      </svg>
+    </div>
+    <div class="tools" id="tools" data-a="tools"></div>
+    <div class="capbar" data-s="cap">
+      <p id="say" data-a="say" hidden></p>
+      <p id="cap" data-a="cap" aria-live="polite"></p>
+      <p id="note" data-a="note"></p>
+      <div class="dots" data-a="dotsl"><span id="dots" class="dots" aria-hidden="true"></span><span class="tagline" id="tag" data-a="tag"></span></div>
+    </div>
+    <div class="controls" id="controls" data-a="ctl" data-s="ctl"></div>
+    <div class="final" id="final" data-a="final" data-s="final" hidden><b>핵심 한 문장</b><p id="finalT" data-a="finalT"></p><p class="nx" id="finalN" data-a="finalN"></p></div>
+    <section class="panel reread" id="reread" hidden><h2>원문 다시 읽기</h2><p class="rr-tip">이제 이 장면을 원래 글로 읽어요. 막히는 문장을 누르면 쉬운 말이 나와요.</p><div id="rrText"></div><button class="btn primary" id="rrDone" type="button">원문 다 읽었어요 → 확인 질문</button></section>
+    <section class="panel quiz" id="quizBox" data-a="quiz" data-s="quiz" hidden><h2>확인 질문</h2><p class="qq" id="qq" data-a="qq"></p><p class="picked" id="picked" hidden></p><div class="opts" id="qopts"></div><p class="fb" id="qfb" data-a="qfb"></p></section>
+  </main>
+  <aside data-a="aside">
+    <section class="panel" data-a="rolep" data-s="rolep"><h2>이 장면의 역할</h2><p class="role" id="role" data-a="role"></p><p class="goal" id="goal" data-a="goal"></p></section>
+    <section class="panel ez" id="ezBox" data-a="ezBox" data-s="ez"><h2 id="ezH" data-a="ezH">쉬운 문장</h2><div id="ez"></div></section>
+    <details class="panel" id="srcBox" data-a="srcBox" data-s="src" open><summary>원문 근거</summary><blockquote id="src" data-a="src"></blockquote><button class="link" id="full" type="button">장면 전체 읽기</button></details>
+    <details class="panel easy" id="easyBox" data-a="easyBox" data-s="easy" open><summary>낱말 풀이</summary><div id="easy" data-a="easy"></div></details>
+  </aside>
+</div>
+
+<footer class="pager" data-a="pager" data-s="pager">
+  <button class="btn" id="prevP" type="button">← 이전 장면</button>
+  <span class="hint" id="hint" data-a="hint"></span>
+  <button class="btn" id="nextP" type="button">다음 장면 →</button>
+</footer>
+
+<canvas id="board" hidden aria-hidden="true"></canvas>
+<div class="boardbar" id="boardBar" role="toolbar" aria-label="칠판 도구" hidden>
+  <button type="button" data-tool="hand">손</button>
+  <button type="button" data-tool="pen">펜</button>
+  <button type="button" data-tool="hl">형광펜</button>
+  <button type="button" data-tool="eraser">지우개</button>
+  <span class="sw">
+    <button type="button" data-col="pen|#e5484d" aria-label="빨강" style="--c:#e5484d"></button>
+    <button type="button" data-col="pen|#2a61d6" aria-label="파랑" style="--c:#2a61d6"></button>
+    <button type="button" data-col="pen|#141a2d" aria-label="검정" style="--c:#141a2d"></button>
+    <button type="button" data-col="pen|#ffffff" aria-label="흰색" style="--c:#ffffff"></button>
+    <button type="button" data-col="hl|#ffe14d" aria-label="노랑" style="--c:#ffe14d"></button>
+    <button type="button" data-col="hl|#7cf08a" aria-label="연두" style="--c:#7cf08a"></button>
+    <button type="button" data-col="hl|#ff8fc7" aria-label="분홍" style="--c:#ff8fc7"></button>
+  </span>
+  <button type="button" id="bUndo">되돌리기</button>
+  <button type="button" id="bClear">모두 지우기</button>
+  <button type="button" id="bBoardOff">칠판 끄기</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="mon" id="mon" role="dialog" aria-label="학생 화면 상태" hidden></div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden><div>
+  <h2 id="gateT">수업 화면은 전체화면으로 봐요</h2>
+  <p id="gateP">아래 버튼을 누르면 수업 화면이 전체화면으로 열려요.</p>
+  <button class="btn primary vok" id="gateBtn" type="button">전체화면으로 보기</button>
+  <small>선생님 화면에 전체화면 여부와 다른 탭으로 나갔는지가 표시돼요.</small>
+</div></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="혼자 읽기 안내" hidden><div class="card" id="introCard"></div></div>
+<div class="tour" id="tour" hidden><div class="ring" id="tourRing"></div><div class="tcard" id="tourCard" role="dialog" aria-label="화면 사용법"><p id="tourMsg" aria-live="polite"></p><div class="trow"><span id="tourN"></span><button class="btn" id="tourSkip" type="button">그만 보기</button><button class="btn primary" id="tourNext" type="button">다음</button></div></div></div>
+
+<script>
+/* ---------- 그리기 도구 (워드투벡과 같은 방식 + 무대 너비 FS·휴대폰 숨김·화면 안쪽 고정) ---------- */
+const C={txt:'#e6ebf7',dim:'#8b94b0',sp:'#f4f6ff',q:'#5aa2ff',hot:'#ff9a3c',grav:'#43d2a6',meta:'#b892ff',pred:'#8d96ad',bad:'#ff6b6b',line:'#3a4363',bg:'rgba(8,12,28,.86)',card:'rgba(20,28,58,.95)',cell:'#0d1430'};
+const PI=Math.PI;
+const f1=n=>Math.round(n*10)/10;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const L=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const sub=(t,a,b)=>cl((t-a)/(b-a));
+const G=(op,inner)=>op<=0||!inner?'':op>=1?inner:`<g opacity="${f1(op*100)/100}">${inner}</g>`;
+const tw=(s,z)=>{let w=0;for(const ch of s)w+=/[ -~]/.test(ch)?z*.56:z*.98;return w;};
+let FS=1,SM=false;
+/* o.m = 작은 이름표(휴대폰·세로 태블릿에서 숨김). 글자는 무대 밖으로 나가지 않게 x를 안쪽으로 당긴다 */
+const tx=(x,y,s,o={})=>{if(o.m&&SM)return '';const z=(o.z||15)*FS,w=tw(String(s),z),a=o.a||'start';
+  x=a==='middle'?cl(x,w/2+6,794-w/2):a==='end'?cl(x,w+6,794):cl(x,6,Math.max(6,794-w));
+  return `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" fill="${o.c||C.txt}" text-anchor="${a}" font-weight="${o.w||500}">${s}</text>`;};
+function pill(x,y,s,o={}){if(o.m&&SM)return '';const z=(o.z||14)*FS,w=tw(s,z)+22,h=z+14;let x0=o.a==='start'?x:o.a==='end'?x-w:x-w/2;x0=cl(x0,6,Math.max(6,794-w));
+  return `<rect x="${f1(x0)}" y="${f1(y-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h/2)}" fill="${o.bg||C.bg}" stroke="${o.c||C.dim}" stroke-width="1.4"/>`+tx(x0+w/2,y+z*.36,s,{a:'middle',z:o.z||14,c:o.fc||o.c||C.txt,w:o.w||600});}
+const ln=(x1,y1,x2,y2,c,o={})=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${o.w||2}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linecap="round"/>`;
+const MK={sp:C.sp,q:C.q,hot:C.hot,grav:C.grav,meta:C.meta,pred:C.pred,bad:C.bad};
+const ar=(x1,y1,x2,y2,k,o={})=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${MK[k]}" stroke-width="${o.w||3}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linecap="round" marker-end="url(#m-${k})"/>`;
+const pa=(d,c,o={})=>`<path d="${d}" fill="${o.fill||'none'}" stroke="${c}" stroke-width="${o.w||3}"${o.dash?` stroke-dasharray="${o.dash}"`:''}${o.op!=null?` opacity="${o.op}"`:''}${o.mk?` marker-end="url(#m-${o.mk})"`:''} stroke-linecap="round" stroke-linejoin="round"/>`;
+const bx=(x,y,w,h,o={})=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" rx="${o.r??10}" fill="${o.f||C.card}" stroke="${o.c||C.line}" stroke-width="${o.w||1.5}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+const dot=(x,y,r,c)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}"/>`;
+const E=a=>a.map(([t,d])=>`<p><b>${t}</b>${d}</p>`).join('');/* ---------- 1-1 공통 장치: 각색 작업실 코르크 보드(기획안 v1.4) — 배경·인형·표지는 img/의 그림, 글자·쪽지·실·띠는 여기서 그린다 ---------- */
+Object.assign(C,{txt:'#2B211A',dim:'#6b6358',card:'#fbfaf4',bg:'rgba(251,250,244,.97)',line:'#cfc6b4'});
+const MUK='#2B211A',CREAM='#fbfaf4',CORAL='#e0505f',LIT='#c99a16',VID='#2E7E80',HAN='#7a6fb0',NEWC='#d45a82';
+const K={m:'#3f6fb0',a:'#b8650f',q:'#7a2a5a',w:VID,e:LIT,p:'#6b6358',y:'#c99a16',bad:'#c0392b'};
+const mix=(a,b,t)=>{const h=s=>[1,3,5].map(j=>parseInt(s.slice(j,j+2),16)),A=h(a),B=h(b);return '#'+A.map((v,j)=>Math.round(L(v,B[j],cl(t))).toString(16).padStart(2,'0')).join('');};
+const sm=(a,b)=>SM?b:a;
+const SZ={d_baekik_kneel:[132,189],d_deokim:[132,222],d_deokim_kneel:[132,178],d_deokim_kneel_tear:[132,178],d_deokim_out:[132,222],d_hongdeokro:[132,238],d_hwawan:[132,238],d_hyebin:[132,238],d_hyebin_tear:[132,238],
+ d_san:[132,236],d_san_kneel:[132,192],d_san_tear:[132,236],d_san_up:[143,236],d_sigang:[132,233],d_yeongjo:[132,236],d_yeongjo_up:[143,236],p_book:[90,64],p_broom:[112,126],p_coin:[60,60],p_scroll:[94,164],p_shoe:[150,150],
+ s_san_kneel:[137,197],s_yeongjo_up:[148,241],w_great_wave:[900,605],w_la_mer:[420,636],w_novel:[400,513],w_poster:[264,378],w_sunshine_poster:[260,380],w_sunshine_novel:[360,528],w_billy_poster:[361,271],w_billy_novel:[360,544]};
+const ext=n=>n.startsWith('w_')||n.startsWith('bg_')?'.jpg':'.png';
+/* 그림 한 장: x,y = 왼쪽 위 · w,h = 크기 · o.r 회전 · o.flip 좌우 뒤집기 · o.sh 종이 그림자 */
+function pic(n,x,y,w,h,o={}){let tr='';const cx=x+w/2,cy=y+h/2;
+  if(o.flip)tr+=`translate(${f1(2*cx)} 0) scale(-1 1) `;if(o.r)tr+=`rotate(${o.r} ${f1(cx)} ${f1(cy)})`;
+  return G(o.op??1,`<image href="img/${n}${ext(n)}" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="${o.fit||'none'}"${tr?` transform="${tr}"`:''}${o.sh===0?'':' filter="url(#psh)"'}/>`);}
+const bgi=(n,op=1)=>G(op,`<image href="img/${n}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="none"/>`);
+/* 종이 인형: cx = 가운데, fy = 발, k = 크기 */
+function fig(n,cx,fy,o={}){const [w,h]=SZ[n],k=o.k||.85;return pic(n,cx-w*k/2,fy-h*k,w*k,h*k,o);}
+const MOUTH=(cx,fy,k=.85,h=236)=>[cx,fy-h*k-6];
+/* 종이 조각들 */
+function paper(x,y,w,h,o={}){const cx=x+w/2,cy=y+h/2;return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${o.rx??3}" fill="${o.c||'#F0E1A8'}"${o.st?` stroke="${o.st}" stroke-width="${o.sw||2}"`:''} filter="url(#psh)"${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}/>`;}
+const HAND="font-family:'Nanum Pen Script',cursive",SERIF="font-family:'Nanum Myeongjo',serif";
+function note(cx,cy,lines,o={}){if(o.m&&SM)return '';const z=(o.z||21)*FS,lh=z*1.08,w=o.w||Math.max(...lines.map(s=>tw(s,z)*.82))+30,h=o.h||lines.length*lh+22;
+  let s=paper(cx-w/2,cy-h/2,w,h,{c:o.c||'#F0E1A8',r:o.r});
+  s+=`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+lines.map((t,j)=>`<text x="${f1(cx)}" y="${f1(cy-(lines.length-1)*lh/2+j*lh+z*.33)}" font-size="${f1(z)}" text-anchor="middle" fill="${o.fc||'#3a3530'}" style="${HAND}">${t}</text>`).join('')+'</g>';
+  if(o.pin)s+=pin(cx,cy-h/2+4,o.pin);return G(o.op??1,s);}
+function tag(cx,cy,s,o={}){if(o.m&&SM)return '';const z=(o.z||13)*FS,w=tw(s,z)+22,h=z+14;
+  return G(o.op??1,`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+paper(cx-w/2,cy-h/2,w,h,{c:o.bg||CREAM,rx:2})+`<text x="${f1(cx)}" y="${f1(cy+z*.36)}" font-size="${f1(z)}" text-anchor="middle" font-weight="${o.w||700}" fill="${o.fc||MUK}">${s}</text></g>`);}
+const SRC={lit:['#FADE85','원작 소설 그대로'],new:['#F1A1BC','드라마에서 새로'],han:['#CFC8EA','〈한중록〉에서'],vid:['#BFE0DD','영상의 방법']};
+const src=(cx,cy,kind,s,o={})=>tag(cx,cy,s||SRC[kind][1],{bg:SRC[kind][0],z:12,m:1,...o});   /* 출처 꼬리표(장치 바) */
+const pin=(x,y,c=CORAL)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="${c}"/><circle cx="${f1(x-1.6)}" cy="${f1(y-1.8)}" r="1.8" fill="#fff" opacity=".7"/>`;
+function yarn(x1,y1,x2,y2,c,o={}){const mx=(x1+x2)/2,my=(y1+y2)/2+(o.sag??20);const d=`M${f1(x1)} ${f1(y1)}Q${f1(mx)} ${f1(my)} ${f1(x2)} ${f1(y2)}`;
+  return G(o.op??1,`<path d="${d}" fill="none" stroke="${mix(c,'#000000',.35)}" stroke-width="4.2" stroke-linecap="round"${o.dash?` stroke-dasharray="${o.dash}"`:''}/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`);}
+function photo(n,cx,cy,w,o={}){const [iw,ih]=SZ[n],h=w*ih/iw,b=7,cap=o.cap?16*FS:0,W2=w+2*b,H2=h+2*b+cap;
+  let s=`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+paper(cx-W2/2,cy-H2/2,W2,H2,{c:CREAM,rx:2})+pic(n,cx-w/2,cy-H2/2+b,w,h,{sh:0});
+  if(o.cap)s+=`<text x="${f1(cx)}" y="${f1(cy+H2/2-6)}" font-size="${f1(12*FS)}" text-anchor="middle" font-weight="700" fill="${MUK}">${o.cap}</text>`;
+  s+=pin(cx,cy-H2/2+6,o.pin||CORAL)+'</g>';return G(o.op??1,s);}
+/* 영상 표시(결 C): 카메라 프레임 모서리 + 빨간 펜 라벨 */
+function corners(x0,y0,x1,y1,label,o={}){const l=20,c=o.c||CORAL;let s='';
+  [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,a,b])=>{s+=`<path d="M${f1(x+a*l)} ${f1(y)}H${f1(x)}V${f1(y+b*l)}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;});
+  s+=`<text x="${f1(x0+2)}" y="${f1(o.below?y1+20*FS:y0-7)}" font-size="${f1(20*FS)}" fill="${c}" style="${HAND}">${label}</text>`;return G(o.op??1,s);}
+function bub(ax,ay,s,who,o={}){if(o.m&&SM)return '';
+  const col={m:K.m,a:K.a,w:K.w,e:K.e,q:K.q,p:C.dim}[who];
+  if(SM){const d=o.dir||(who==='a'||who==='w'?-1:1),x0=cl(d>0?ax-6:ax-58,6,730),y0=Math.max(56,ay-58);return `<g data-say="${who}|${s}">`+bx(x0,y0,64,36,{r:12,f:C.card,c:col,w:2.4})+tx(x0+32,y0+27,'…',{a:'middle',z:13,c:MUK,w:700})+'</g>';}
+  const z=(o.z||15)*FS,w=tw(s,z)+28,h=z+20,dir=o.dir||(who==='a'||who==='w'?-1:1);
+  let x0=dir>0?ax-18:ax+18-w;x0=cl(x0,6,794-w);const y0=Math.max(50,ay-24-h-(o.up||0)),tx0=cl(ax,x0+16,x0+w-16);
+  return `<g filter="url(#psh)"><path d="M${f1(tx0-8)} ${f1(y0+h-1)}L${f1(ax)} ${f1(ay)}L${f1(tx0+8)} ${f1(y0+h-1)}Z" fill="${C.card}" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/>`+
+    bx(x0,y0,w,h,{r:12,f:C.card,c:col,w:1.8,dash:o.dash})+`<rect x="${f1(tx0-7)}" y="${f1(y0+h-3)}" width="14" height="4.5" fill="${C.card}"/></g>`+tx(x0+w/2,y0+h/2+z*.36,s,{a:'middle',z:o.z||15,c:MUK,w:700});}
+const arrowTo=(x1,y1,x2,y2,c,o={})=>{const a=Math.atan2(y2-y1,x2-x1),hx=x2-11*Math.cos(a),hy=y2-11*Math.sin(a);
+  return G(o.op??1,ln(x1,y1,hx,hy,c,{w:o.w||2.6,dash:o.dash})+`<path d="M${f1(x2)} ${f1(y2)}L${f1(hx-6*Math.sin(a))} ${f1(hy+6*Math.cos(a))}L${f1(hx+6*Math.sin(a))} ${f1(hy-6*Math.cos(a))}Z" fill="${c}"/>`);};
+const hit=(x,y,r=12,o={})=>G(o.op??1,`<path d="${[...Array(16)].map((_,j)=>{const a=j*PI/8,rr=j%2?r*.45:r;return (j?'L':'M')+f1(x+rr*Math.cos(a))+' '+f1(y+rr*Math.sin(a));}).join('')}Z" fill="#ffd166" stroke="#ff7a59" stroke-width="1.6"/>`);
+const big=(x,y,s,z,c,o={})=>G(o.op??1,`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z*FS)}" text-anchor="${o.a||'middle'}" font-weight="800" fill="${c}"${o.hand?` style="${HAND}"`:''}${o.r?` transform="rotate(${o.r} ${f1(x)} ${f1(y)})"`:''}>${s}</text>`);
+/* 상호 작용 띠(장치 마): 왼쪽 위. mode = l2v · han · new · both · v2l · genre */
+function band(mode,label,o={}){const z=13*FS,lw=tw(label,z),w=184+lw+16,h=38;
+  const on=c=>c,off='#b9b4a8',l=o.l||'w_novel',r=o.r||'w_poster',lt=o.lt||'문학',rt=o.rt||'영상';
+  const cL=['l2v','both','han'].includes(mode)?(mode==='han'?HAN:LIT):off,cR=['v2l','both','new'].includes(mode)?VID:off;
+  const a1=mode==='l2v'?LIT:mode==='han'?HAN:mode==='both'?MUK:'#d8d3c8',a2=mode==='v2l'?VID:mode==='both'?MUK:'#d8d3c8';
+  const lc={l2v:LIT,han:HAN,v2l:VID,new:NEWC,both:MUK,genre:MUK}[mode];
+  let s=paper(8,6,w,h,{c:CREAM,rx:3})+pic(l,14,10,22,30,{sh:0})+`<text x="40" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="800" fill="${cL}">${lt}</text>`;
+  s+=ln(76,18,104,18,a1,{w:3})+`<path d="M104 13L112 18L104 23Z" fill="${a1}"/>`+ln(84,32,112,32,a2,{w:3})+`<path d="M84 27L76 32L84 37Z" fill="${a2}"/>`;
+  if(mode==='new')s+=`<text x="94" y="${f1(25+12*.36)}" font-size="14" text-anchor="middle" fill="${NEWC}">✦</text>`;
+  s+=`<text x="148" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="800" fill="${cR}" text-anchor="end">${rt}</text>`+pic(r,152,10,22,30,{sh:0});
+  s+=ln(180,12,180,38,'#d8d3c8',{w:1.2})+`<text x="188" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="700" fill="${lc}">${label}</text>`;
+  return SM?G(1,`<g transform="scale(.8)">`+s+'</g>'):s;}
+const WT=s=>s;   /* 자리 표시: 글자 그대로 */
+/* ---------- 종이 인형 + 드라마 사진 함께: 폴라로이드(누르면 크게) ---------- */
+let PH=0;
+/* 장면별 폴라로이드 자리 [cx,cy,w,회전] 하나, 또는 단계마다 하나씩(null = 이 단계에선 접고 '드라마 사진' 단추만) */
+const TR=[680,90,200,2],LF=[190,140,200,-3];
+const LF2=[150,138,196,-2],PL={'창가의 다짐':[LF2,LF2,LF2,[680,120,190,2]],'시경을 함께 읊다':[TR,TR,TR,null,null],'네 아비처럼 되면':[TR,TR,LF,LF],'곁에 있겠습니다':[TR,[150,126,190,-2]]};
+function pola(p,sc,i){const P=PL[sc.nav]||TR,at=j=>Array.isArray(P[0])||P[0]===null?P[Math.min(j,P.length-1)]:P;
+  const A=at(Math.max(0,i-1)),B=at(i),e=i?ease(sub(p(i),0,.3)):1;
+  if(!A&&!B)return phChip(1);if(!B)return G(1-e,pola2(p,sc,i,A))+phChip(e);if(!A)return G(e,pola2(p,sc,i,B))+phChip(1-e);
+  // 멀리 옮길 때는 화면을 가로질러 미끄러지지 않고, 제자리에서 사라졌다가 앞 단계 글씨가 걷힌 뒤 새 자리에 나타난다
+  if(Math.hypot(A[0]-B[0],A[1]-B[1])>150)return G(1-ease(sub(p(i),0,.12)),pola2(p,sc,i,A))+G(ease(sub(p(i),.55,.75)),pola2(p,sc,i,B));
+  return pola2(p,sc,i,A.map((v,j)=>L(v,B[j],e)));}
+function phChip(op){if(op<=0)return '';const z=13*FS,t='🎬 드라마 사진',w=tw(t,z)+22;return G(op,`<g data-ph="1" style="cursor:pointer"><rect x="${f1(794-w)}" y="8" width="${f1(w)}" height="${f1(z+14)}" rx="6" fill="${CREAM}" stroke="${VID}" stroke-width="2"/><text x="${f1(794-w/2)}" y="${f1(15+z*.86)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${VID}">${t}</text></g>`);}
+function pola2(p,sc,i,[cx,cy,w,r]){const h=w*.5,b=7,cap=15*FS,W2=w+2*b,H2=h+2*b+cap+4,x=cx-w/2,y=cy-H2/2+b;
+  const im=sc.sh.map(([j,n,a=0])=>{const op=j===0&&a===0?1:ease(sub(p(j),a,a+.3));return op>0?G(op,`<image href="img/${n}.jpg" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="xMidYMid slice"/>`):'';}).join('');
+  return `<g data-ph="1" style="cursor:pointer" transform="rotate(${r} ${f1(cx)} ${f1(cy)})">`+paper(cx-W2/2,cy-H2/2,W2,H2,{c:CREAM,rx:2})+im
+   +`<rect x="${f1(x+w-58)}" y="${f1(y+h-22)}" width="54" height="18" rx="9" fill="rgba(14,10,8,.7)"/><text x="${f1(x+w-31)}" y="${f1(y+h-9)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">크게 ▸</text>`
+   +`<text x="${f1(cx)}" y="${f1(cy+H2/2-7)}" font-size="${f1(11.5*FS)}" text-anchor="middle" font-weight="700" fill="${MUK}">드라마 실제 장면 · MBC ${sc.ep} ${sc.tm[i]}</text>`+pin(cx,cy-H2/2+5,VID)+'</g>';}
+function phBack(){const z=13*FS,t='✂ 종이 인형으로',w=tw(t,z)+22;return `<g data-ph="0" style="cursor:pointer"><rect x="${f1(794-w)}" y="36" width="${f1(w)}" height="${f1(z+14)}" rx="6" fill="${CREAM}" stroke="${VID}" stroke-width="2"/><text x="${f1(794-w/2)}" y="${f1(43+z*.86)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${VID}">${t}</text></g>`;}
+/* ---------- 드라마 장면 사진(MBC 공식 클립 캡처) 위에 자막·쪽지 ---------- */
+const SH=(n,op=1)=>G(op,`<image href="img/${n}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="xMidYMid slice"/>`);
+/* 단계 j에서 a 시점부터 사진이 서서히 겹쳐 나온다(앞 사진은 아래에 그대로) */
+const shots=(p,L)=>L.map(([j,n,a=0])=>SH(n,j===0&&a===0?1:ease(sub(p(j),a,a+.3)))).join('');
+/* 단계 j의 a~b 사이에 나타나고, 다음 단계가 시작되면 먼저 사라진다 */
+const VIS=(p,j,a=.4,b)=>(j===0&&a===0?1:ease(sub(p(j),a,b??Math.min(1,a+.3))))*(1-ease(sub(p(j+1),0,.22)));
+/* 같은 단계 안에서 c 시점에 사라짐(다음 자막에 자리를 넘김) */
+const UNTIL=(p,j,c)=>1-ease(sub(p(j),c,c+.06));
+function sub2(who,line,op,y=436){if(op<=0)return '';const col={산:K.m,덕임:K.a,영조:K.q,내관:'#6b6358'}[who]||'#6b6358',z=16*FS,cz=12*FS;
+  const cw=who?tw(who,cz)+16:0,w=784,x0=8,h=z+26;   /* 화면 폭 전체: 사진에 박힌 자막을 가림 */
+  return G(op,`<rect x="${f1(x0)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="8" fill="rgba(14,10,8,.84)"/>`
+   +(who?`<rect x="${f1(x0+10)}" y="${f1(y+h/2-cz/2-5)}" width="${f1(cw)}" height="${f1(cz+10)}" rx="4" fill="${col}"/><text x="${f1(x0+10+cw/2)}" y="${f1(y+h/2+cz*.36)}" font-size="${f1(cz)}" font-weight="800" text-anchor="middle" fill="#fff">${who}</text>`:'')
+   +`<text x="${f1(x0+(who?cw+22:13))}" y="${f1(y+h/2+z*.36)}" font-size="${f1(z)}" font-weight="700" fill="#fbfaf4">${line}</text>`);}
+/* 오른쪽 위: 사진 출처(채널 로고 자리를 덮음) */
+function stamp(ep,tm){const z=11*FS,t=`사진 · MBC ${ep} 클립 ${tm}`,w=tw(t,z)+18;
+  return `<rect x="${f1(794-w)}" y="8" width="${f1(w)}" height="${f1(z+12)}" rx="4" fill="rgba(14,10,8,.78)"/><text x="${f1(794-w/2)}" y="${f1(14+z*.86)}" font-size="${f1(z)}" text-anchor="middle" fill="#fbfaf4">${t}</text>`;}
+const dim=(op)=>G(op,`<rect x="0" y="0" width="800" height="480" fill="rgba(10,6,14,.55)"/>`);
+
+
+/* ---------- 문학과 영상 1-2 · 3-1 · 3-2 공통 (1-1 도구 위에 덧붙임): 평면 무대(코르크 ✕) · 영상 작업 그림 재사용 · 핵심 낱말 띠 · 원문 밖 표시 ---------- */
+const BGC=['#f3ecdc','#e3edf0','#f3e6df','#e8e5f3'];
+const flat=c=>`<rect width="800" height="480" fill="${c}"/>`+[...Array(9)].map((_,j)=>`<line x1="0" y1="${48*(j+1)}" x2="800" y2="${48*(j+1)}" stroke="#000" stroke-opacity=".035"/>`).join('');
+/* 나타남 · 사라짐: 단계 j의 a~b에 나타남 / 단계 j가 시작되면 사라짐 */
+const IN=(p,j,a=0,b)=>ease(sub(p(j),a,b??a+.35));
+const OUT=(p,j)=>1-ease(sub(p(j),0,.25));
+const ON=(p,j,k,a=0)=>IN(p,j,a)*(k==null?1:OUT(p,k));
+/* 조각 그림(투명 PNG): cx 가운데 · fy 발 · h 높이 */
+function pc(n,cx,fy,h,o={}){const [w0,h0]=SZ[n],w=h*w0/h0;return pic(n,cx-w/2,fy-h,w,h,o);}
+/* 포스터 · 표지 · 제목 화면: 높이 h인 사진 카드(핀 · 캡션) */
+const pst=(n,cx,cy,h,o={})=>{const [w0,h0]=SZ[n];return photo(n,cx,cy,h*w0/h0,o);};
+/* 장면 그림을 창 안에: z 확대 · fx,fy 초점(0~1). 창 밖으로 그림이 비지 않게 막는다 */
+function win(n,x,y,w,h,o={}){const [iw,ih]=SZ[n]||[960,540],z=o.z||1,s=Math.max(w/iw,h/ih)*z,W=iw*s,H=ih*s;
+  const ix=cl(x+w/2-W*(o.fx??.5),x+w-W,x),iy=cl(y+h/2-H*(o.fy??.5),y+h-H,y),id=`w${Math.round(x)}_${Math.round(y)}_${Math.round(w)}_${Math.round(h)}`;
+  const ext=n.startsWith('w_')||n.startsWith('bg_')?'.jpg':'.png';
+  return G(o.op??1,paper(x-6,y-6,w+12,h+12,{c:o.fc||CREAM,rx:4})+`<clipPath id="${id}"><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="2"/></clipPath>`
+   +`<image href="img/${n}${ext}" x="${f1(ix)}" y="${f1(iy)}" width="${f1(W)}" height="${f1(H)}" preserveAspectRatio="none" clip-path="url(#${id})"/>`
+   +(o.cap?`<text x="${f1(x+w/2)}" y="${f1(y+h+22*FS)}" font-size="${f1(13*FS)}" text-anchor="middle" font-weight="800" fill="${MUK}">${o.cap}</text>`:''));}
+/* 원문 밖 표시: 상상 장면(빨간 점선 테두리) · 예시(청록 딱지) */
+const IMG=(x0,y0,x1,y1,op=1)=>G(op,`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="6" fill="none" stroke="${CORAL}" stroke-width="3.5" stroke-dasharray="11 6"/>`+tag(x0+50,y0,'상상 장면',{bg:CORAL,fc:'#fff',z:12}));
+const EXT=(x,y,op=1,s='예시')=>tag(x,y,s,{bg:VID,fc:'#fff',z:12,op});
+/* 핵심 낱말 띠: 짙은 띠 + 한 자씩 올라오는 글자(노란 강조) */
+function kw(cx,cy,s,v,o={}){if(v<=0)return '';const z=(o.z||24)*FS,tw0=tw(s,z),w=tw0+34,h=z+22;let x=cx-tw0/2,t='';const n=[...s].length;
+  [...s].forEach((ch,j)=>{const a=ease(sub(v,j/n*.5,j/n*.5+.45)),cw=tw(ch,z);if(a>0)t+=`<text x="${f1(x+cw/2)}" y="${f1(cy+z*.36+(1-a)*12)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${o.c||'#ffd166'}" opacity="${f1(a)}">${ch}</text>`;x+=cw;});
+  return G(Math.min(1,v*3)*(o.op??1),`<rect x="${f1(cx-w/2)}" y="${f1(cy-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="8" fill="#1d2433" opacity=".93"/>`+t);}
+/* 장면 머리 띠(왼쪽 위) */
+function head(s,c=MUK){const z=14*FS,w=tw(s,z)+28;return paper(8,8,w,z+16,{c:CREAM,rx:4})+`<rect x="8" y="8" width="6" height="${f1(z+16)}" fill="${c}"/><text x="${f1(11+w/2)}" y="${f1(16+z*.9)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${c}">${s}</text>`;}
+/* 네모 칸: 제목 + 줄들(글자는 칸 가운데) */
+function box(cx,cy,w,lines,o={}){const z=(o.z||15)*FS,lh=z*1.3,h=o.h||lines.length*lh+20+(o.t?z+8:0);let s=paper(cx-w/2,cy-h/2,w,h,{c:o.c||CREAM,rx:6,st:o.st,sw:o.sw});
+  let y=cy-h/2+12+z*.9;if(o.t){s+=`<text x="${f1(cx)}" y="${f1(y)}" font-size="${f1(z*1.05)}" text-anchor="middle" font-weight="800" fill="${o.tc||MUK}">${o.t}</text>`;y+=z+8;}
+  lines.forEach(l=>{s+=`<text x="${f1(cx)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" font-weight="${o.w||600}" fill="${o.fc||MUK}">${l}</text>`;y+=lh;});
+  return G(o.op??1,o.r?`<g transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})">${s}</g>`:s);}
+/* 카메라 */
+function cam(x,y,k=1,o={}){const c=o.c||MUK;return G(o.op??1,`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${o.r||0}) scale(${k})"><rect x="-22" y="-14" width="34" height="28" rx="4" fill="${c}"/><path d="M12 -8L28 -16V16L12 8Z" fill="${c}"/><circle cx="-14" cy="-20" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="2" cy="-20" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="-5" cy="0" r="6" fill="#9fd3d4"/></g>`);}
+/* 막대(0~1 비율 v) */
+const barH=(x,y,w,h,v,c,o={})=>bx(x,y,w,h,{r:4,f:o.bg||'#e9e2d2',c:'#cfc6b4',w:1})+bx(x,y,w*cl(v),h,{r:4,f:c,c,w:1});
+/* 줄글 한 줄(왼쪽 맞춤, 손글씨 아님) */
+const say=(x,y,s,o={})=>tx(x,y,s,{z:o.z||15,c:o.c||MUK,w:o.w||700,a:o.a,m:o.m});
+Object.assign(SZ,{"bg_fancam": [960, 540], "bg_plag": [960, 540], "bg_present": [960, 540], "bg_back": [960, 540], "bg_transfer": [960, 540], "bg_writer": [960, 540], "cat": [380, 420], "dipper": [319, 420], "pump": [320, 420], "splash": [466, 420], "st-ask": [149, 420], "st-laptop": [287, 400], "st-listen": [119, 409], "st-phone": [114, 420], "st-raise": [143, 420], "st-surprised": [167, 420], "st-talk": [209, 420], "st-whisper": [303, 420], "w_dogani": [265, 377], "w_lalaland": [260, 385], "w_singin": [277, 420], "w_xfiles": [412, 243], "w_sleeve": [264, 378], "w_woo": [262, 375], "w_taxi": [220, 326], "w_monalisa": [282, 420]});
+/* ---------- 3-1 수용과 생산의 윤리적 책임 (교과서 p.106~113 · 유인물 저작권 보호 활동지) — 그림은 영상 3-1_윤리적책임의 그림·조각·포스터 ---------- */
+const SENTS=[
+/* 00 스컬리 효과 */
+["(활동 1 · 《세계일보》 2022. 3. 15.) ‘스컬리 효과’라는 말이 있다. 1990년대 세계적으로 인기를 끈 미국 드라마 <엑스파일>의 여성 FBI 수사 요원 데이나 스컬리에서 나온 말이다.",
+ "지나 데이비스 미디어 연구소의 2018년 4월 16일 발표 자료에 따르면, <엑스파일>을 자주 본 여자아이들이 과학, 기술, 공학, 수학 분야를 선택하게 될 확률이 그러지 않은 여자아이들보다 50퍼센트 이상 높아진다.",
+ "미국에서는 어린 시절 이 드라마를 보고 자라 이 분야에서 일하는 여성들이 많다고 연구소는 분석했다.",
+ "더 중요한 것은 왜 스컬리가 여자아이들의 롤 모델이 되었는가이다. 그 드라마 이전에는 여성이 그런 역할로 그려진 적이 없기 때문이다.",
+ "‘그런 역할’이란 남자 주인공의 보조역이 아닌 동등한 역할이다. 남자 요원보다 더 침착하고 냉정하며 분석적이고, 액션 장면에서도 남자 요원의 보호를 받지 않고 자신의 몫을 다 해낸다.",
+ "주인공 하나가 한 세대 여자아이들의 미래를 바꿨다는 것은 대단한 일이다.",
+ "두 가지 교훈에 주목하자. 첫째, 힘이 없거나 소수인 사람들은 주류가 부여하는 과장되고 정형화된 모습으로 등장하기 쉽다. 주류가 만든 왜곡된 이미지는 아이들이 소비하는 과정에서 무의식적으로 내재화되고, 아이들은 자신을 그 틀에 맞추며, 그렇게 자란 아이들이 사회의 편견을 강화한다.",
+ "둘째, 편견을 고치는 데도 콘텐츠가 효과적이다. 세상을 한꺼번에 뜯어고칠 수 없다면 콘텐츠에서부터 편견을 걷어 내는 것이 좋은 출발점이다."],
+/* 01 영향력 */
+["문학 작품과 영상물은 사회에 미치는 영향력이 크다.",
+ "어떤 작품들은 특정한 사안이나 인물에 대한 관심을 불러일으키거나 인식의 변화를 불러오기도 한다.",
+ "이를테면 5·18 민주화 운동을 배경으로 하는 영화 <택시 운전사>는 우리 현대사에 대한 관심을 불러일으켰다.",
+ "장애 학생들에게 가해진 학대를 다룬 소설 <도가니>는 사건에 대한 재수사는 물론이고 관련 법안을 개정하는 마중물이 되기도 했다."],
+/* 02 재현 */
+["그러나 문학 작품과 영상물은 작가나 제작자의 의도와 관점이 반영된 창작물로서, 재구성된 현실이지 실제 현실 그 자체는 아니다.",
+ "이렇게 현실을 재구성하여 보여 주는 것을 ‘재현’이라고 한다.",
+ "문학 작품과 영상물은 개인과 공동체의 삶을 성찰적으로 재현하는 과정이 되기도 하지만, 재현의 과정에서 특정한 성, 지역, 직업, 계층, 연령, 신체적 특징, 민족, 인종 등에 대한 편견이나 고정 관념을 형성하는 경우도 있다.",
+ "드라마 <이상한 변호사 우영우>에서 자폐 스펙트럼 장애를 지니고 있으면서 서번트 증후군 특유의 천재적 기억력으로 사건을 해결해 나가는 변호사의 이야기를 다룬 적이 있다.",
+ "이 드라마는 주인공이 언제나 자신의 장애를 당당히 밝히는 모습 등을 재현하면서 장애에 대한 기존의 편견을 깼다는 호평을 받았다.",
+ "그러나 일각에서는 드라마가 장애인의 특별한 능력에 초점을 맞추면서 오히려 대중에게 장애인에 대한 왜곡된 정보를 제공한다는 지적도 있었다."],
+/* 03 방언 폭력배 */
+["(활동 2 학생 대화) 영화나 드라마에서 폭력배들이 특정 지역의 방언을 쓰는 모습으로 재현되는 경우가 많다.",
+ "이런 장면을 자주 접하다 보면 그 지역 방언을 쓰는 사람에 대해 편견이나 고정 관념을 가질 수 있겠다."],
+/* 04 동전의 양면 */
+["오늘날 문학 작품과 영상물의 수용과 생산은 긴밀히 연결된다.",
+ "대중 매체 시대에는 대부분의 사람들이 매체 생산자가 생산해 내는 것만 수동적으로 받아들이는 수용자에 머물렀지만, 스마트폰 등을 통해 유무선 인터넷을 쉽게 사용할 수 있는 지금은 수용자가 자신의 의견을 개진하여 생산에 영향을 미칠 수 있을 뿐 아니라 언제든 생산자가 될 수도 있다.",
+ "예를 들어 디지털 기기로 구현되는 웹툰의 경우 댓글을 통해 저마다의 해석과 비평을 공유하면서 수용자들이 보다 적극적인 자세로 소통에 참여하는 양상을 보인다.",
+ "나아가 디지털 세상의 수용자들은 자신이 즐기는 여러 콘텐츠의 특정 장면을 변용한 인터넷 밈을 통해 수용과 생산의 과정에 보다 능동적으로 참여하고 있는 상황이다.",
+ "인터넷 밈: 인터넷에서 유행하는 말이나 행동을 모방하여 만든 문구·사진·영상 따위. 또는 그것을 퍼뜨리는 문화 현상. ‘밈’은 모방을 뜻하는 ‘미메시스(mimesis)’와 유전자를 뜻하는 ‘진(gene)’의 합성어임.",
+ "또한 유명인의 팬들이 유명인을 직접 촬영해서 인터넷상에 올리는 다양한 영상 역시 방송국과 같은 전문 매체 생산자가 제공하는 공식 영상에 버금가는 인기를 얻고 있다.",
+ "블로그나 사회 관계망 서비스(SNS)에 자신의 일상을 기록한 글이나 영상 등을 올려 공유하고, 웹소설을 창작해 웹상에서 공유하거나 응모전에 참여하는 사람도 늘고 있다.",
+ "앞으로도 문학 작품과 영상물의 창작자가 되는 길은 더 쉽고 다양해질 것이다."],
+/* 05 윤리적 책임 · 인격권 */
+["앞에서 살펴본 바와 같이 문학 작품과 영상물은 현실을 재현하여 전달하며, 사회적 영향력이 매우 크다.",
+ "또한 디지털 환경 속에서 문학 작품과 영상물은 수용과 생산이 긴밀하게 연계되고 더 쉽게 공유되고 있다.",
+ "따라서 문학 작품과 영상물을 수용하고 생산할 때는 그에 따르는 윤리적 책임을 인식하면서 주체적이고 능동적인 태도로 참여해야 한다.",
+ "문학 작품과 영상물을 수용하고 생산할 때 인식해야 할 윤리적 책임에는 인격권 보호, 저작권 보호 등이 있다.",
+ "인격권은 권리의 주체와 분리할 수 없는 인격적 이익 즉 생명, 신체, 정신의 자유를 보장받을 수 있는 권리로, 초상권, 개인 정보에 관한 권리, 명예권을 포괄한다."],
+/* 06 인격권 세 태도 */
+["첫째, 초상권 및 개인 정보에 관한 권리 등을 침해하는 내용은 없는지 살펴야 한다.",
+ "초상권: 자기의 초상에 대한 독점권. 인격권의 하나로, 자기의 초상이 승낙 없이 전시되거나 게재되었을 경우에는 손해 배상을 청구할 수 있음.",
+ "초상권의 보호 대상은 비단 얼굴만이 아니다. 누군지를 식별할 수 있다면 머리 모양이나 뒷모습 등도 초상권의 보호 대상이 될 수 있다.",
+ "또한 개인 정보의 노출은 개인의 자유와 권리, 존엄성을 침해할 수 있으므로 개인 정보가 보호될 수 있도록 유의해야 한다.",
+ "둘째, 상대의 명예권을 존중하며 이를 훼손하지 않았는지 확인해야 한다. 특히 사실을 다룬 내용인 경우에도 명예 훼손이 될 수 있다는 점에 유의할 필요가 있다.",
+ "셋째, 인격권을 침해한 문학 작품과 영상물을 접했을 때에는 무엇이 문제인지 정확히 인식하고 이를 경계할 수 있는 비판적 태도를 지녀야 한다."],
+/* 07 저작권 · 불법 복제 */
+["저작권은 문학, 예술, 학술에 속하는 창작물에 대하여 저작자나 그 권리를 승계한 사람이 행사하는 배타적이고 독점적인 권리이다.",
+ "문학 작품과 영상물의 수용 과정에서 특히 문제가 되는 것은 불법 복제물 유통이다.",
+ "출판물을 불법 복제한 피디에프(PDF) 파일을 공유하거나 구입하는 것, 웹툰과 웹소설, 영상물 등을 제공하는 불법 사이트를 이용하는 것은 해당 산업을 위축시키는 것은 물론이고, 저작권자의 권리를 심각하게 위협한다.",
+ "이는 결국 가치 있는 콘텐츠의 창작을 가로막고, 미래의 창작자에게도 악영향을 미친다."],
+/* 08 표절 피하기 다섯 가지 */
+["저작권과 관련하여 생산의 과정에서 주의해야 할 것은 표절 행위이다. 표절 행위로 저작권을 침해하지 않으려면 다음과 같은 점에 유의해야 한다.",
+ "첫째, 출처를 명확히 표시하고, 정확하게 인용한다. 원작자 및 자료의 출처를 밝히고 따옴표와 같은 인용 부호를 사용한다.",
+ "둘째, 저작자로부터 이용 허락을 받는 것이 원칙이다. 온라인상이라면 자유 이용 허락 표시를 미리 파악해서 활용한다.",
+ "자유 이용 허락 표시(CCL): 저작권 침해 소지가 없는 사진 등 비영리 저작물에 대한 사전 이용 허락 표시이다. 저작권자가 저작물 사용 조건을 미리 알린 저작물에 한해 사용자는 저작권자에게 일일이 허락을 구하지 않고 저작물을 사용할 수 있다.",
+ "셋째, 인용한 부분이 자신의 글보다 길지 않도록 한다.",
+ "넷째, 모방 또는 패러디의 명확한 뜻을 알고 적절하게 활용한다. 자신의 이익을 위해 원작을 거의 그대로 따와 사용하는 것은 모방이나 패러디로 보기 힘들다.",
+ "마지막으로 자신의 저작권을 지키기 위해서 워터마크 등을 적극적으로 활용한다.",
+ "워터마크: 불법 복제를 막기 위해 개발된 복제 방지 기술. 디지털 콘텐츠에 사용자만이 알 수 있는 아이디 또는 정보 등의 부호를 삽입하거나 영상, 음성 등의 신호에 특정 코드나 유형 등을 삽입하여 표시한다."],
+/* 09 표절 · 패러디 · 오마주 */
+["(유인물) 창작의 시작점에서 모방을 시도하지만 모든 모방이 존중되는 것은 아니다. 모방한 사람이 자기 것처럼 행동하고 부와 명예를 누린다면 문제가 된다.",
+ "모방을 ‘2차적저작물 작성’이라는 법적 개념으로 접근할 수 있다. 소설을 원작으로 한 영화, 외국 문학의 번역서가 2차적저작물이다. 원저작물을 이용하므로 원저작권자의 허락을 받아야 한다.",
+ "2차적저작물로 보호받으려면 원저작물과 실질적 유사성을 유지하면서 새로운 창작성이 더해져야 하고, 실질적 유사성이 없는 독창성이 인정되면 별도의 저작물이 된다.",
+ "표절은 타인의 창작물을 자신이 처음 만든 것처럼 속이는 행위로, 저작권 보호 대상이 아닌 아이디어가 유사한 경우도 포함하는 도덕적 개념이다. 저작권법상 별도로 정의된 용어가 아니며 저작권 침해보다 넓은 개념으로 윤리적 비난이 강하게 담겨 있다. 표절이 곧 저작권 침해를 의미하지는 않는다.",
+ "저작권 침해가 성립하려면 타인의 저작물을 보고 따라 만들었어야 하고, 창작성 있는 표현이 동일하거나 실질적으로 유사해야 한다.",
+ "패러디는 널리 알려진 저작물에 풍자와 해학을 더해 자신의 것으로 표현하는 것이다. 해학을 통한 비평으로 관심을 끌고 메시지를 인상적으로 전달한다. 일부 패러디는 공정 이용에 해당하지만, 저작권법상 매우 엄격한 기준이 적용되어 2차적저작물작성권이나 저작인격권 중 동일성유지권을 침해할 수 있다.",
+ "오마주는 원저작물의 유명한 부분을 차용해 의도적으로 부각하여 존경을 표현하는 것이다. 프랑스어로 존경과 감사를 뜻하며, ‘작품을 오마주했다’는 것은 원작과 원작자의 재능이나 업적에 대한 존경을 표하려고 주요 이미지를 이용했다는 뜻이다.",
+ "표절은 문화 발전을 명백하게 저해하므로 금지되지만, 패러디와 오마주는 때에 따라 문화 발전에 이바지하는 예술의 한 방식이다. 저작권법은 ‘공정 이용’ 영역에서 패러디와 오마주를 인정하기도 하나, 우리나라에서 인정 조건은 매우 까다로워 저작권 침해 위험이 크다."],
+/* 10 만화 속 윤리 문제 · 마무리 */
+["(활동 3 만화) 발표 화면에 시와 배경 음악이 나오자 친구들이 말한다. “이 정도면 안도현 <너에게 묻는다>의 표절 아닌가요?” “그냥 비슷한 정도 아닐까요?”",
+ "“배경 음악 출처는요? 불법 파일을 이용한 것은 아니죠?” “앗! 저건 나? 촬영 허락한 적 없는데, 제 얼굴이 저기 왜 나와요?”",
+ "“이럴 줄 알았으면 생성형 인공 지능한테 맡길걸 그랬나.” “인공 지능이 만든 것도 네 작품이라고 할 수 있는 거야?”",
+ "디지털 공간에서는 많은 사람들이 실시간으로 문학 작품과 영상물을 수용하고 공유할 수 있기 때문에, 문학 작품과 영상물이 집단이나 사회에 어떤 영향을 미칠지를 고려하여 생산해야 한다.",
+ "문학 작품과 영상물을 수용할 때에도 수동적 자세가 아니라 비판적 관점으로 수용해야 하며, 윤리적 책임을 벗어난 작품에 대해서는 근거를 들어 비판하고 공론화하는 주체적 자세도 필요하다.",
+ "(활동 4 · 방송 콘텐츠 연출 분야 점검) 개인적·사회적으로 의미 있고 가치 있는 내용을 다루고 있는가? 왜곡되거나 편향된 정보를 담고 있지는 않은가? 출연자의 개인 정보가 노출되고 있지는 않은가? 자료를 인용한 경우 출처를 밝혔는가? 참고 영상을 찾을 때 불법 복제물을 이용하지는 않았는가?",
+ "지금까지 살펴본 것을 바탕으로 문학 작품과 영상물의 수용과 생산에 주체적이고 능동적인 태도로 참여해 보자."]];
+const PARA=SENTS.map(a=>a.join(' '));
+const EZ=[
+["‘스컬리 효과’: 1990년대 미국 드라마 〈엑스파일〉의 여성 FBI 요원 스컬리에서 나온 말.","2018년 연구: 〈엑스파일〉을 자주 본 여자아이는 과학·기술·공학·수학 분야를 고를 확률이 50퍼센트 이상 높았다.","어릴 때 이 드라마를 보고 자라 그 분야에서 일하는 여성이 많다고 연구소는 분석했다.","왜 롤 모델(본받는 사람)이 됐을까? 그전엔 여성이 그런 역할로 나온 적이 없어서.","‘그런 역할’ = 남자 주인공의 조수가 아니라 똑같은 주인공. 더 침착하고 냉정하고 분석적, 싸울 때도 보호받지 않고 제 몫을 함.","주인공 한 명이 한 세대 여자아이들의 미래를 바꿨다.","교훈 1: 힘없는 사람·소수는 부풀려지고 틀에 박힌 모습으로 나오기 쉽다. 아이들은 그 비뚤어진 모습을 모르는 새 받아들여 자기를 틀에 맞추고, 결국 편견이 더 세진다.","교훈 2: 편견을 고치는 데도 콘텐츠가 효과적이다. 콘텐츠에서부터 편견을 걷어 내는 게 좋은 출발점."],
+["문학 작품과 영상물은 사회를 움직이는 힘이 크다.","어떤 일이나 인물에 관심을 갖게 하거나, 생각을 바꾸기도 한다.","영화 〈택시 운전사〉(5·18 민주화 운동) → 사람들이 현대사에 관심을 가짐.","소설 〈도가니〉(장애 학생 학대) → 사건 재수사 + 법을 바꾸는 계기(마중물)가 됨."],
+["작품은 작가·제작자의 의도와 관점이 들어간 ‘다시 짠 현실’이지, 진짜 현실 그 자체가 아니다.","현실을 다시 짜서 보여 주는 것 = 재현.","재현은 삶을 돌아보게도 하지만, 성·지역·직업·계층·나이·신체·민족·인종에 대한 편견이나 고정 관념을 만들기도 한다.","〈이상한 변호사 우영우〉: 자폐 스펙트럼 장애가 있고, 서번트 증후군의 놀라운 기억력으로 사건을 푸는 변호사 이야기.","좋은 평가: 장애를 늘 당당히 밝히는 모습으로 장애에 대한 편견을 깼다.","비판: 장애인의 특별한 능력에만 초점을 맞춰 오히려 장애인에 대해 잘못된 정보를 준다."],
+["영화·드라마에서 폭력배는 특정 지역 사투리를 쓰는 모습으로 자주 나온다.","이런 장면을 자주 보면 그 사투리를 쓰는 사람에게 편견이 생길 수 있다."],
+["요즘은 보는 것(수용)과 만드는 것(생산)이 붙어 있다.","예전엔 방송국이 만든 걸 그냥 받아 보기만 했지만, 지금은 스마트폰으로 의견을 내서 영향을 주고, 언제든 직접 만드는 사람도 된다.","웹툰 댓글로 해석과 비평을 나누며 적극적으로 소통한다.","좋아하는 장면을 바꿔 만든 인터넷 밈으로 더 적극적으로 참여한다.","밈 = 유행하는 말·행동을 흉내 낸 문구·사진·영상, 또는 그걸 퍼뜨리는 현상. ‘미메시스(모방) + 진(유전자)’.","팬이 직접 찍어 올린 영상(직캠)이 방송국 공식 영상만큼 인기를 얻는다.","블로그·SNS에 일상을 올리고, 웹소설을 써서 올리거나 공모전에 내는 사람도 늘었다.","앞으로 창작자가 되는 길은 더 쉽고 다양해질 것이다."],
+["작품은 현실을 재현해 전하고, 사회에 미치는 힘이 아주 크다.","디지털 환경에서는 보는 것과 만드는 것이 붙어 있고 더 쉽게 퍼진다.","그러니 즐기고 만들 때 윤리적 책임을 알고, 스스로 적극적으로 참여해야 한다.","지켜야 할 책임: 인격권 보호, 저작권 보호 등.","인격권 = 사람과 떼어 놓을 수 없는 생명·몸·정신의 자유를 지킬 권리. 초상권 + 개인 정보 권리 + 명예권."],
+["첫째, 초상권·개인 정보를 침해하지 않았는지 살핀다.","초상권 = 내 모습에 대한 권리. 허락 없이 내 모습이 걸리거나 올라가면 손해 배상을 청구할 수 있다.","얼굴만이 아니다. 누군지 알아볼 수 있다면 머리 모양이나 뒷모습도 보호 대상이 될 수 있다.","개인 정보가 드러나면 자유·권리·존엄성이 다칠 수 있으니 조심한다.","둘째, 명예를 깎아내리지 않았는지 확인한다. 사실인 내용이어도 명예 훼손이 될 수 있다.","셋째, 인격권을 침해한 작품을 보면 무엇이 문제인지 알고 경계하는 비판적 태도를 갖는다."],
+["저작권 = 문학·예술·학술 창작물에 대해 만든 사람(또는 권리를 물려받은 사람)만 가지는 독점적인 권리.","받아 볼 때 특히 문제는 불법 복제물이 퍼지는 것.","책을 불법 복사한 PDF를 나누거나 사는 것, 불법 사이트에서 웹툰·웹소설·영상을 보는 것 → 그 산업이 쪼그라들고 저작권자의 권리가 크게 위협받는다.","결국 좋은 작품이 나오지 못하게 막고, 앞으로의 창작자에게도 나쁜 영향을 준다."],
+["만들 때 조심할 것은 표절. 저작권을 침해하지 않으려면:","① 출처를 분명히 밝히고 정확하게 인용한다(따옴표 등 인용 부호).","② 만든 사람에게 이용 허락을 받는 게 원칙. 온라인이면 자유 이용 허락 표시(CCL)를 미리 확인해 쓴다.","CCL = 저작권자가 ‘이 조건이면 써도 돼’ 하고 미리 알린 표시. 그 조건 안에서는 일일이 허락받지 않아도 된다.","③ 인용한 부분이 내 글보다 길면 안 된다.","④ 모방·패러디의 뜻을 바로 알고 쓴다. 내 이익을 위해 원작을 거의 그대로 가져오면 모방·패러디라고 보기 어렵다.","⑤ 내 저작권을 지키려면 워터마크 등을 적극 쓴다.","워터마크 = 불법 복제를 막는 기술. 콘텐츠 속에 나만 아는 표시나 코드를 숨겨 넣는다."],
+["모방은 창작의 시작이지만, 모든 모방이 존중받지는 않는다. 남의 것을 제 것처럼 굴며 돈과 명예를 누리면 문제.","2차적저작물: 소설 원작 영화, 외국 소설 번역서처럼 원작을 바탕으로 만든 것. 원작자의 허락이 필요하다.","원작과 상당히 닮으면서 새 창작성이 더해져야 보호받고, 닮지 않은 독창적인 것이면 아예 별개의 작품.","표절 = 남의 것을 처음 만든 척 속이는 것. 아이디어가 비슷한 경우도 포함하는 ‘도덕적’ 개념이라 저작권 침해보다 넓다. 표절 = 곧 침해는 아님.","저작권 침해가 되려면: 남의 작품을 보고 따라 만들었고, 창작적 표현이 같거나 아주 비슷해야 한다.","패러디 = 유명한 작품에 풍자와 웃음을 더해 내 것으로 표현. 메시지를 인상 깊게 전하지만, 법 기준이 엄격해서 원작을 함부로 바꾸면(동일성유지권 등) 침해가 될 수 있다.","오마주 = 존경의 뜻으로 원작의 유명한 부분을 일부러 가져와 드러냄(프랑스어 ‘존경과 감사’).","표절은 문화를 해치므로 금지. 패러디·오마주는 때로 문화를 키우는 예술 방식이지만, 우리나라는 인정 조건이 매우 까다로워 침해 위험이 크다."],
+["발표 화면의 시를 보고: “안도현 〈너에게 묻는다〉 표절 아냐?” “그냥 비슷한 거 아닐까?”","“배경 음악 출처는? 불법 파일 아니지?” “앗, 저거 나야? 찍어도 된다고 한 적 없는데!”","“AI한테 시킬 걸 그랬나.” “AI가 만든 것도 네 작품이라고 할 수 있어?”","디지털 공간에서는 많은 사람이 한꺼번에 보고 퍼뜨리니, 작품이 사회에 어떤 영향을 줄지 생각하며 만든다.","볼 때도 그냥 받아들이지 말고 비판적으로 보고, 책임을 벗어난 작품은 근거를 들어 비판하고 함께 이야기(공론화)한다.","(방송 연출 점검) 의미 있고 가치 있는 내용? 왜곡·편향된 정보는 없나? 출연자 개인 정보 노출은 없나? 인용 자료의 출처? 참고 영상에 불법 복제물을 쓰지 않았나?","이것을 바탕으로 주인답게, 적극적으로 즐기고 만들자."]];
+const CUT={"2-0":"그러나 문학 작품과 영상물은 / 작가나 제작자의 의도와 관점이 반영된 창작물로서, / 재구성된 현실이지 / 실제 현실 그 자체는 아니다.","6-2":"초상권의 보호 대상은 / 비단 얼굴만이 아니다. / 누군지를 식별할 수 있다면 / 머리 모양이나 뒷모습 등도 / 초상권의 보호 대상이 될 수 있다."};
+
+const RED='#c0392b',BLU='#3f6fb0',GRN='#2E7E80';
+const SC=[
+/* 00 스컬리 효과 */
+{nav:'스컬리 효과',role:'활동 1 · 생각 열기',goal:'드라마 주인공 하나가 현실의 선택을 바꾼 ‘스컬리 효과’에서 콘텐츠의 힘과 두 가지 교훈을 찾는다.',
+ easy:E([["롤 모델","본받고 싶은 사람"],["보조역","주인공을 돕는 역할"],["정형화","틀에 박힌 모습이 됨"],["내재화","남의 생각을 내 것으로 받아들임"],["주류","사회에서 힘이 센 쪽"]]),
+ q:'드라마 주인공 하나가 아이들의 진로를 바꿀 수 있을까?',
+ steps:[{cap:'‘스컬리 효과’라는 말이 있다. 1990년대 세계적으로 인기를 끈 미국 드라마 〈엑스파일〉의 여성 FBI 수사 요원 데이나 스컬리에서 나온 말이다.',s:[1]},
+  {cap:'2018년 연구에 따르면 〈엑스파일〉을 자주 본 여자아이들은 과학·기술·공학·수학 분야를 선택할 확률이 그러지 않은 아이들보다 50퍼센트 이상 높아졌다.',btn:'50퍼센트 이상',d:2.8,s:[2,3]},
+  {cap:'왜 롤 모델이 되었을까? 남자 주인공의 보조역이 아닌 동등한 역할 — 더 침착하고 냉정하며 분석적이고, 액션에서도 보호받지 않고 제 몫을 다 한다. 그 전엔 여성이 그렇게 그려진 적이 없었다.',btn:'왜 스컬리였나',d:3,s:[4,5,6],
+   ch:{q:'스컬리가 롤 모델이 된 까닭은?',key:'why',o:[{t:'보조역이 아닌 동등한 역할로 처음 그려져서',v:1,fb:'맞아. 이어서 보자.'},{t:'가장 예쁜 배우가 연기해서',v:0,ok:false,fb:'기사는 ‘그런 역할’ — 보조역이 아닌 동등한 역할을 이유로 들어(④⑤).'}]}},
+  {cap:'교훈 둘. ① 소수는 주류가 만든 과장되고 정형화된 모습으로 나오기 쉽고, 그 이미지를 받아들인 아이들이 편견을 강화한다. ② 편견을 고치는 데도 콘텐츠가 효과적이다 — 콘텐츠에서부터 편견을 걷어 내자.',btn:'두 가지 교훈',d:3.2,s:[7,8]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3),oc=OUT(p,3);let s=flat(BGC[0])+head('스컬리 효과',RED);
+  s+=G(a*oc,win('w_xfiles',60,70,300,177,{cap:'미국 드라마 〈엑스파일〉(1990년대)'})+G(IN(p,0,.3),box(220,330,300,['여성 FBI 수사 요원'],{t:'데이나 스컬리',tc:RED,z:17})));
+  if(b>0&&oc>0){const v=ease(sub(p(1),.1,.9));s+=G(b*oc,box(580,95,330,['과학 · 기술 · 공학 · 수학 분야 선택 확률'],{z:14,c:CREAM})
+    +tx(430,170,'안 본 아이',{z:14,c:MUK,w:700})+barH(520,154,200,24,.5,'#9a9184')+tx(430,220,'자주 본 아이',{z:14,c:MUK,w:700})+barH(520,204,200,24,L(.5,.76,v),RED)
+    +G(IN(p,1,.7),tag(625,262,'50퍼센트 이상 ↑',{bg:'#FADE85',z:18})));}
+  if(c>0&&oc>0)s+=G(c*oc,['보조역 ✕ → 동등한 역할','더 침착 · 냉정 · 분석적','액션에서도 보호받지 않음'].map((t,j)=>G(IN(p,2,j*.2),tag(580,320+j*42,t,{bg:['#F1A1BC','#BFE0DD','#FADE85'][j],z:15}))).join(''));
+  if(d>0)s+=G(d,box(220,190,330,['소수 · 약자 → 과장되고 정형화된 모습','아이들이 무의식적으로 내재화','→ 사회의 편견 강화'],{t:'교훈 ①',tc:RED,z:15,st:RED,sw:2})
+    +G(IN(p,3,.35),box(580,190,330,['편견을 고치는 데도 콘텐츠가 효과적','보조역을 벗어난 주체적 주인공'],{t:'교훈 ②',tc:GRN,z:15,st:GRN,sw:2}))
+    +G(IN(p,3,.65),kw(400,380,'콘텐츠에서부터 편견을 걷어 내자',1,{z:22})));
+  return s;},
+ quiz:{q:'기사에서 〈엑스파일〉을 자주 본 여자아이들에 대해 말한 것은?',o:[{t:'과학 · 기술 · 공학 · 수학 분야 선택 확률이 50퍼센트 이상 높아진다',ok:1,fb:'맞아(②). ‘50퍼센트 이상’까지 정확히!'},{t:'모두 FBI 수사 요원이 되었다',fb:'과장이야. 과학 · 기술 · 공학 · 수학 분야 선택 확률이 높아졌다는 거야(②).'}]},
+ final:'스컬리 효과: 〈엑스파일〉의 〈엑스파일〉을 자주 본 여자아이들은 STEM 선택 확률이 50퍼센트 이상 높아졌다. 보조역이 아닌 동등한 역할로 처음 그려졌기 때문. 교훈: 콘텐츠는 편견을 강화하기도, 고치기도 한다.',next:'실제 사회를 바꾼 작품들도 있을까?'},
+
+/* 01 영향력 */
+{nav:'사회적 영향력',role:'본문 ① 사회적 영향력',goal:'문학 작품과 영상물이 관심과 인식을 바꾼 예(〈택시 운전사〉 · 〈도가니〉)와 ‘마중물’의 뜻을 안다.',
+ easy:E([["사안","법이나 규칙에 따라 다룰 일"],["재수사","한 번 수사한 사건을 다시 수사함"],["개정","고쳐 바르게 함"],["마중물","펌프에서 물을 끌어 올리려고 먼저 붓는 물. 어떤 일을 이끌어 내는 계기"]]),
+ q:'소설 한 권이 법을 바꿀 수 있을까?',
+ steps:[{cap:'문학 작품과 영상물은 사회에 미치는 영향력이 크다. 어떤 작품은 특정한 사안이나 인물에 대한 관심을 불러일으키거나 인식의 변화를 불러온다.',s:[1,2]},
+  {cap:'5·18 민주화 운동을 배경으로 한 영화 〈택시 운전사〉는 우리 현대사에 대한 관심을 불러일으켰다.',btn:'〈택시 운전사〉',d:2.6,s:[3]},
+  {cap:'장애 학생들에게 가해진 학대를 다룬 소설 〈도가니〉는 사건 재수사는 물론 관련 법안을 개정하는 마중물이 되었다. 마중물 — 펌프에 먼저 부어 땅속 물을 끌어 올리는 한 바가지의 물.',btn:'〈도가니〉와 마중물',d:3.4,s:[4],
+   ch:{q:'〈도가니〉가 ‘마중물’이 되었다는 말의 뜻은?',key:'pump',o:[{t:'재수사와 법 개정을 이끌어 낸 계기가 되었다',v:1,fb:'맞아. 한 바가지가 땅속 물을 끌어 올리듯!'},{t:'사건을 덮어 버렸다',v:0,ok:false,fb:'반대야. 마중물은 일을 이끌어 내는 계기야.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[0])+head('문학과 영상의 사회적 영향력',RED);
+  s+=G(a*OUT(p,1),kw(400,200,'문학 작품과 영상물 = 사회에 미치는 영향력이 크다',1,{z:22})+G(IN(p,0,.4),tag(250,290,'관심을 불러일으킴',{bg:'#FADE85',z:18}))+G(IN(p,0,.55),tag(550,290,'인식의 변화',{bg:'#F1A1BC',z:18})));
+  if(b>0)s+=G(b,pst('w_taxi',150,200,220,{r:-3,cap:'영화 〈택시 운전사〉'})+G(IN(p,1,.4),tag(150,355,'5·18 민주화 운동 → 현대사에 관심',{bg:'#FADE85',z:14})));
+  if(c>0){const pour=ease(sub(p(2),.2,.55)),gush=ease(sub(p(2),.55,.9));
+   s+=G(c,pst('w_dogani',360,200,220,{r:3,cap:'소설 〈도가니〉'})+G(IN(p,2,.1),tag(360,355,'장애 학생 학대 → 재수사 · 법 개정',{bg:'#F1A1BC',z:14})));
+   s+=G(c,pc('pump',610,400,230)+`<g transform="rotate(${f1(L(0,-40,pour))} 560 150)">${pc('dipper',560,190,110)}</g>`+G(gush,`<g transform="translate(700 330) scale(${f1(L(.3,1,gush))}) translate(-700 -330)">${pc('splash',700,400,150)}</g>`)
+    +tag(560,100,'마중물 한 바가지',{bg:'#BFE0DD',z:14})+G(gush,kw(600,445,'→ 땅속 물이 콸콸 = 변화를 이끈 계기',1,{z:17})));}
+  return s;},
+ quiz:{q:'〈택시 운전사〉와 〈도가니〉의 예가 보여 주는 것은?',o:[{t:'문학 작품과 영상물은 사회에 미치는 영향력이 크다',ok:1,fb:'맞아(①). 관심을 불러일으키고 법까지 바꿨어.'},{t:'작품은 현실과 아무 관계가 없다',fb:'두 작품은 현실의 관심과 제도까지 바꿨어(③④).'}]},
+ final:'문학 작품과 영상물은 사회적 영향력이 크다: 〈택시 운전사〉 → 현대사에 대한 관심, 〈도가니〉 → 재수사와 법 개정의 마중물(일을 이끌어 낸 계기).',next:'그렇다면 작품이 보여 주는 것은 현실 그대로일까?'},
+
+/* 02 재현 */
+{nav:'재현과 편견',role:'본문 ② 재현',goal:'재현의 뜻을 알고, 재현이 편견 · 고정 관념을 만들 수 있음을 〈이상한 변호사 우영우〉의 호평과 지적으로 확인한다.',
+ easy:E([["재구성","한 번 짜인 것을 다시 짜서 만듦"],["재현","현실을 재구성하여 보여 주는 것"],["성찰적","자신을 돌아보는"],["고정 관념","굳어서 잘 바뀌지 않는 생각"],["일각","한쪽 구석, 일부"]]),
+ q:'드라마 속 세상은 진짜 세상일까?',
+ steps:[{cap:'문학 작품과 영상물은 작가 · 제작자의 의도와 관점이 반영된 창작물로, 재구성된 현실이지 실제 현실 그 자체가 아니다. 현실을 재구성하여 보여 주는 것을 ‘재현’이라고 한다.',s:[1,2]},
+  {cap:'재현은 삶을 성찰하게도 하지만, 성 · 지역 · 직업 · 계층 · 연령 · 신체적 특징 · 민족 · 인종 등에 대한 편견이나 고정 관념을 만들기도 한다.',btn:'여덟 가지 편견',d:3,s:[3]},
+  {cap:'〈이상한 변호사 우영우〉는 자폐 스펙트럼 장애와 서번트 증후군의 천재적 기억력을 지닌 변호사를 그렸다. 장애를 당당히 밝히는 모습으로 편견을 깼다는 호평을 받았지만, 특별한 능력에 초점을 맞춰 왜곡된 정보를 준다는 지적도 있었다.',btn:'호평과 지적',d:3.4,s:[4,5,6],
+   ch:{q:'〈우영우〉에 대한 ‘지적’은?',key:'woo',o:[{t:'장애인의 특별한 능력에 초점을 맞춰 왜곡된 정보를 준다',v:1,fb:'맞아. 같은 작품도 평가가 엇갈려.'},{t:'장애를 당당히 밝히는 모습을 그렸다',v:0,ok:false,fb:'그건 호평받은 점이야(⑤).'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),ob=OUT(p,2);let s=flat(BGC[0])+head('재현 · 再現',RED);
+  if(ob>0){const crop=ease(sub(p(0),.2,.8));s+=G(ob*OUT(p,1),win('bg_transfer',60,70,330,186,{})+tag(225,280,'실제 현실',{bg:CREAM,z:16})
+    +G(crop,`<rect x="${f1(L(60,150,crop))}" y="${f1(L(70,110,crop))}" width="${f1(L(330,150,crop))}" height="${f1(L(186,100,crop))}" fill="none" stroke="${CORAL}" stroke-width="4"/>`)
+    +G(IN(p,0,.5),arrowTo(400,160,470,160,MUK,{w:3})+win('bg_transfer',490,70,250,140,{z:2.2,fx:.45,fy:.45})+cam(760,90,.8,{c:CORAL})+tag(615,240,'작가 · 제작자의 의도와 관점',{bg:'#F1A1BC',z:14})+tag(615,275,'재구성된 현실',{bg:'#FADE85',z:16}))
+    +G(IN(p,0,.7),kw(400,360,'재현 = 현실을 재구성하여 보여 주는 것',1,{z:21})));
+   if(b>0){const L8=['성','지역','직업','계층','연령','신체적 특징','민족','인종'];s+=G(b*ob,tag(400,90,'재현 → 편견 · 고정 관념을 만들기도',{bg:'#3a3550',fc:'#fff',z:19})
+     +L8.map((t,j)=>G(IN(p,1,.1+j*.08),tag(130+(j%4)*180,200+Math.floor(j/4)*90,t,{bg:CREAM,z:20,r:j%2?3:-3}))).join('')+G(IN(p,1,.8),note(400,410,['개인과 공동체의 삶을 성찰하게도 하지만'],{z:20})));}}
+  if(c>0){const tilt=L(0,-8,IN(p,2,.6,1));s+=G(c,pst('w_woo',150,220,260,{r:-2,cap:'드라마 〈이상한 변호사 우영우〉'})
+    +G(IN(p,2,.15),box(470,110,300,['자폐 스펙트럼 장애 + 서번트 증후군의','천재적 기억력으로 사건을 해결하는 변호사'],{z:14,c:CREAM}))
+    +`<g transform="rotate(${f1(tilt)} 560 300)">`+ln(380,300,740,300,MUK,{w:4})+G(IN(p,2,.35),box(450,255,180,['편견을 깼다','장애를 당당히 밝힘'],{t:'호평',tc:GRN,z:13,c:'#BFE0DD'}))+G(IN(p,2,.55),box(670,255,190,['특별한 능력에 초점','→ 왜곡된 정보'],{t:'지적',tc:RED,z:13,c:'#F1A1BC'}))+'</g>'
+    +`<path d="M560 300L540 340H580Z" fill="${MUK}"/>`+G(IN(p,2,.8),kw(560,410,'같은 재현, 엇갈린 평가',1,{z:19})));}
+  return s;},
+ quiz:{q:'‘재현’에 대한 설명으로 알맞은 것은?',o:[{t:'의도와 관점이 반영되어 재구성된 현실을 보여 주는 것',ok:1,fb:'맞아(①②). 실제 현실 그 자체는 아니야.'},{t:'실제 현실을 있는 그대로 복사해 보여 주는 것',fb:'작품은 재구성된 현실이지 실제 현실 그 자체가 아니야(①).'}]},
+ final:'재현 = 현실을 재구성하여 보여 주는 것(의도 · 관점 반영, 실제 현실 그 자체 ✕). 삶을 성찰하게도 하지만 성 · 지역 · 직업 · 계층 · 연령 · 신체적 특징 · 민족 · 인종에 대한 편견을 만들기도. 〈우영우〉: 편견을 깼다는 호평 ↔ 왜곡된 정보라는 지적.',next:'폭력배는 왜 늘 같은 사투리를 쓸까?'},
+
+/* 03 방언 폭력배 */
+{nav:'사투리와 편견',role:'활동 2 · 재현 양상',goal:'특정 지역 방언을 쓰는 폭력배 재현이 어떤 편견을 낳을 수 있는지 상상 장면으로 확인한다.',
+ easy:E([["방언","한 지역에서만 쓰는 말(사투리)"],["재현 양상","작품이 현실을 보여 주는 모습"],["고정 관념","굳어서 잘 바뀌지 않는 생각"]]),
+ q:'사투리 쓰는 전학생, 반 친구들은 왜 수군거릴까?',
+ steps:[{cap:'(활동 2) 영화나 드라마에서 폭력배들이 특정 지역의 방언을 쓰는 모습으로 재현되는 경우가 많다.',s:[1]},
+  {cap:'이런 장면을 자주 접하면 그 지역 방언을 쓰는 사람에게 편견이나 고정 관념을 가질 수 있다. 상상해 보자 — 그 지역에서 온 전학생이 첫인사를 하는 순간.',btn:'상상 장면: 전학 첫날',d:3,s:[2],
+   ch:{q:'이 장면에서 생길 수 있는 문제는?',key:'dia',o:[{t:'방언만 듣고 사람을 판단하는 편견',v:1,fb:'맞아. 재현이 쌓이면 이렇게 된다.'},{t:'아무 문제 없다',v:0,ok:false,fb:'자주 본 재현이 사람에 대한 고정 관념이 될 수 있어(②).'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1);let s=flat(BGC[0])+head('활동 2 · 재현 양상',RED);
+  s+=G(a*OUT(p,1),box(400,150,520,['폭력배 = 특정 지역의 방언'],{t:'영화 · 드라마에서 자주 보는 재현',tc:RED,z:20,st:RED,sw:2})
+    +[0,1,2].map(j=>G(IN(p,0,.2+j*.15),`<rect x="${210+j*140}" y="250" width="110" height="70" rx="6" fill="#2B211A"/>`+tx(265+j*140,292,'“…했나?”',{a:'middle',z:16,c:'#ffd166',w:700}))).join('')+G(IN(p,0,.7),note(400,400,['자주 보다 보면…?'],{z:24})));
+  if(b>0)s+=G(b,win('bg_transfer',60,60,480,270,{z:L(1,1.2,b),fx:.75,fy:.5})+IMG(54,54,546,336,1)
+    +G(IN(p,1,.3),pc('st-whisper',640,330,190))+G(IN(p,1,.45),bub(650,140,'저 사투리… 무서운 애 아냐?','p',{z:14,dir:-1}))
+    +G(IN(p,1,.7),kw(400,410,'방언만 듣고 판단 → 편견 · 고정 관념',1,{z:20})));
+  return s;},
+ quiz:{q:'활동 2의 학생 대화가 지적한 문제는?',o:[{t:'폭력배를 특정 지역 방언으로 재현하면 그 지역 사람에 대한 편견이 생길 수 있다',ok:1,fb:'맞아(①②).'},{t:'방언은 영화에 쓰면 안 된다',fb:'방언 자체가 아니라, 폭력배 = 특정 방언이라는 반복된 재현이 문제야.'}]},
+ final:'폭력배가 특정 지역 방언을 쓰는 재현이 반복되면, 그 방언을 쓰는 사람에 대한 편견이나 고정 관념이 생길 수 있다. → 재현의 책임.',next:'요즘 우리는 보기만 할까, 만들기도 할까?'},
+
+/* 04 동전의 양면 */
+{nav:'동전의 양면',role:'본문 ③ 수용과 생산의 연결',goal:'대중 매체 시대와 오늘날의 차이를 알고, 수용자가 생산자가 되는 예(댓글 · 밈 · 직캠 · SNS · 웹소설)를 찾는다.',
+ easy:E([["수용","작품을 받아들임(보고 읽고 즐김)"],["생산","작품을 만들어 냄"],["개진","생각이나 의견을 말함"],["변용","모습을 바꿈"],["버금가다","으뜸의 바로 아래에 가다"]]),
+ q:'보는 사람과 만드는 사람, 아직도 따로일까?',
+ steps:[{cap:'오늘날 수용과 생산은 긴밀히 연결된다. 대중 매체 시대엔 생산자가 만든 것만 수동적으로 받아들였지만, 지금은 수용자가 의견을 개진해 생산에 영향을 주고, 언제든 생산자가 될 수 있다.',s:[1,2]},
+  {cap:'웹툰 댓글로 해석과 비평을 나누고, 콘텐츠의 장면을 변용한 인터넷 밈으로 더 능동적으로 참여한다. ‘밈’은 미메시스(모방) + 진(유전자)의 합성어다.',btn:'댓글과 밈',d:3,s:[3,4,5]},
+  {cap:'팬이 직접 찍어 올린 영상은 공식 영상에 버금가는 인기를 얻는다. 블로그 · SNS에 일상을 올리고 웹소설을 쓰거나 응모전에 나가는 사람도 는다. 창작자가 되는 길은 더 쉽고 다양해질 것이다.',btn:'팬 영상 · SNS · 웹소설',d:3,s:[6,7,8],
+   ch:{q:'수용자가 생산자가 되는 예가 아닌 것은?',key:'prod',o:[{t:'방송만 보고 아무 반응도 하지 않기',v:1,fb:'맞아. 그건 대중 매체 시대의 수동적 수용.'},{t:'좋아하는 장면으로 밈 만들기',v:0,ok:false,fb:'밈 만들기는 수용자가 생산에 참여하는 예야(④).'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[1])+head('동전의 양면 — 수용과 생산',BLU);
+  const flip=Math.cos(ease(sub(p(0),.2,.8))*PI*3);s+=G(a*OUT(p,1),`<g transform="translate(400 210) scale(${f1(Math.abs(flip)||.02)} 1)"><circle r="110" fill="${flip>0?'#FADE85':'#BFE0DD'}" stroke="${MUK}" stroke-width="4"/>`+`<text y="12" font-size="${f1(32*FS)}" text-anchor="middle" font-weight="800" fill="${MUK}">${flip>0?'수용':'생산'}</text></g>`
+    +G(IN(p,0,.5),box(150,380,240,['생산자가 만든 것만','수동적으로 받아들임'],{t:'대중 매체 시대',z:14,c:'#e9e2d2'})+arrowTo(290,380,500,380,MUK,{w:3})+box(650,380,260,['의견 개진 → 생산에 영향','언제든 생산자가 될 수 있음'],{t:'지금 (스마트폰 · 인터넷)',tc:BLU,z:14,c:CREAM,st:BLU,sw:2})));
+  if(b>0&&OUT(p,2)>0){const g=b*OUT(p,2);s+=G(g,box(220,180,320,['댓글로 해석과 비평 공유'],{t:'웹툰',z:16,c:CREAM})
+    +['“이 장면 복선이었네”','“작가님 천재…”','“나는 반대로 봤어”'].map((t,j)=>G(IN(p,1,.15+j*.12),tag(220+(j-1)*60,265+j*34,t,{bg:'#fff',z:13}))).join('')
+    +G(IN(p,1,.45),box(590,180,300,['콘텐츠의 특정 장면을 변용','→ 능동적 참여'],{t:'인터넷 밈',tc:BLU,z:15,c:'#ADCBE7'}))
+    +G(IN(p,1,.6),tag(530,290,'미메시스(모방)',{bg:'#FADE85',z:15})+tag(680,290,'+ 진(유전자)',{bg:'#F1A1BC',z:15}))
+    +G(IN(p,1,.75),pc('cat',590,440,120)+EXT(680,400)));}
+  if(c>0)s+=G(c,win('bg_fancam',40,60,420,236,{z:L(1,1.15,c)})+tag(250,325,'팬이 찍은 영상 → 공식 영상에 버금가는 인기',{bg:'#FADE85',z:14})
+    +['블로그 · SNS에 일상 기록','웹소설 창작 · 공유 · 응모전'].map((t,j)=>G(IN(p,2,.3+j*.15),tag(630,130+j*70,t,{bg:['#BFE0DD','#F1A1BC'][j],z:16}))).join('')
+    +G(IN(p,2,.6),kw(400,420,'창작자가 되는 길은 더 쉽고 다양해진다',1,{z:20})));
+  return s;},
+ quiz:{q:'‘밈’이라는 말은 무엇의 합성어일까?',o:[{t:'미메시스(모방) + 진(유전자)',ok:1,fb:'맞아(⑤ 날개 풀이).'},{t:'미디어 + 이모티콘',fb:'교과서 풀이: 모방을 뜻하는 미메시스 + 유전자를 뜻하는 진.'}]},
+ final:'수용과 생산은 동전의 양면: 대중 매체 시대의 수동적 수용자 → 지금은 의견 개진, 언제든 생산자. 예: 웹툰 댓글, 인터넷 밈(미메시스 + 진), 팬 영상, 블로그 · SNS, 웹소설 · 응모전.',next:'누구나 만드는 시대, 무엇을 지켜야 할까?'},
+
+/* 05 윤리적 책임 · 인격권 */
+{nav:'윤리적 책임 · 인격권',role:'본문 ④ 윤리적 책임과 인격권',goal:'윤리적 책임이 필요한 까닭과 두 가지(인격권 · 저작권)를 알고, 인격권에 포함되는 세 권리를 정리한다.',
+ easy:E([["윤리적 책임","사람으로서 마땅히 지켜야 할 책임"],["인격권","생명·신체·정신의 자유를 보장받을 권리"],["포괄","하나로 묶어 넣음"],["명예권","남에게서 받는 좋은 평가를 지킬 권리"]]),
+ q:'만드는 사람이 되면 무엇을 책임져야 할까?',
+ steps:[{cap:'작품은 현실을 재현해 사회적 영향력이 매우 크고, 디지털 환경에서 수용과 생산이 긴밀히 이어져 더 쉽게 공유된다. 그래서 윤리적 책임을 인식하며 주체적 · 능동적으로 참여해야 한다.',s:[1,2,3]},
+  {cap:'수용하고 생산할 때 인식해야 할 윤리적 책임에는 인격권 보호와 저작권 보호 등이 있다.',btn:'두 방패',d:2.6,s:[4]},
+  {cap:'인격권은 권리의 주체와 분리할 수 없는 인격적 이익, 즉 생명 · 신체 · 정신의 자유를 보장받을 권리다. 초상권, 개인 정보에 관한 권리, 명예권을 포괄한다.',btn:'인격권 안에는',d:3,s:[5],
+   ch:{q:'인격권에 포함되지 않는 것은?',key:'pr',o:[{t:'저작권',v:1,fb:'맞아. 저작권은 따로인 두 번째 방패야.'},{t:'초상권',v:0,ok:false,fb:'초상권은 인격권에 포함돼(⑤).'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[2])+head('윤리적 책임',RED);
+  const shield=(x,y,t,col,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -70L60 -50V0C60 40 30 65 0 80C-30 65 -60 40 -60 0V-50Z" fill="${col}" stroke="${MUK}" stroke-width="3" filter="url(#psh)"/><text y="8" font-size="${f1(20*FS)}" text-anchor="middle" font-weight="800" fill="#fff">${t}</text></g>`;
+  s+=G(a*OUT(p,1),box(230,150,300,['현실을 재현 · 사회적 영향력이 매우 큼'],{z:15,c:CREAM})+G(IN(p,0,.25),box(570,150,320,['수용과 생산이 긴밀히 연계 · 더 쉽게 공유'],{z:15,c:CREAM}))
+    +G(IN(p,0,.5),arrowTo(230,190,370,270,MUK)+arrowTo(570,190,430,270,MUK)+kw(400,300,'윤리적 책임을 인식하며 주체적 · 능동적으로',1,{z:20})));
+  if(b>0)s+=G(b*OUT(p,2),shield(270,240,'인격권',RED,L(.6,1.2,b))+shield(530,240,'저작권',BLU,L(.6,1.2,IN(p,1,.3)))+G(IN(p,1,.6),note(400,420,['보호하자! 인격권과 저작권!'],{z:22})));
+  if(c>0)s+=G(c,shield(140,230,'인격권',RED,1.2)+box(470,110,500,['권리의 주체와 분리할 수 없는 인격적 이익','생명 · 신체 · 정신의 자유를 보장받을 권리'],{z:15,c:CREAM,st:RED,sw:2})
+    +['초상권','개인 정보에 관한 권리','명예권'].map((t,j)=>G(IN(p,2,.3+j*.15),arrowTo(250,230,330+j*0,230+(j-1)*70,RED,{w:2})+tag(470,230+(j-1)*70,t,{bg:['#F1A1BC','#FADE85','#BFE0DD'][j],z:19}))).join('')+G(IN(p,2,.8),tag(470,410,'= 인격권이 포괄하는 세 권리',{bg:CREAM,z:15})));
+  return s;},
+ quiz:{q:'윤리적 책임이 필요한 까닭으로 알맞은 것은?',o:[{t:'작품의 사회적 영향력이 크고, 디지털 환경에서 더 쉽게 공유되기 때문',ok:1,fb:'맞아(①②③).'},{t:'작품을 만들 때 돈이 많이 들기 때문',fb:'이유는 영향력과 공유의 쉬움이야(①②).'}]},
+ final:'영향력이 크고 쉽게 공유되므로 윤리적 책임을 인식하며 참여해야 한다. 책임: 인격권 보호 · 저작권 보호. 인격권 = 생명 · 신체 · 정신의 자유를 보장받을 권리, 초상권 · 개인 정보에 관한 권리 · 명예권을 포괄.',next:'얼굴만 가리면 괜찮을까?'},
+
+/* 06 인격권 세 태도 */
+{nav:'인격권을 지키는 태도',role:'본문 ⑤ 인격권 — 세 가지 태도',goal:'초상권 · 개인 정보 · 명예권을 지키는 태도와 비판적 수용 태도를 상상 장면으로 익힌다.',
+ easy:E([["식별","알아봄"],["게재","글·그림을 신문·인터넷 등에 실음"],["존엄성","높고 귀한 가치"],["훼손","망가뜨림"],["경계","잘못되지 않게 조심함"]]),
+ q:'뒷모습만 찍었는데, 괜찮은 걸까?',
+ steps:[{cap:'첫째, 초상권 · 개인 정보에 관한 권리를 침해하지 않는지 살핀다. 초상권의 보호 대상은 얼굴만이 아니다. 누군지 식별할 수 있다면 머리 모양이나 뒷모습도 보호 대상이 될 수 있다.',s:[1,2,3]},
+  {cap:'개인 정보의 노출은 개인의 자유와 권리, 존엄성을 침해할 수 있으므로 유의한다. 둘째, 명예권을 존중한다. 사실을 다룬 내용이어도 명예 훼손이 될 수 있다.',btn:'개인 정보 · 명예권',d:3,s:[4,5],
+   ch:{q:'사실인 내용을 올리면 명예 훼손이 아닐까?',key:'fact',o:[{t:'사실이어도 명예 훼손이 될 수 있다',v:1,fb:'맞아. 원문이 특히 유의하라고 한 부분!'},{t:'사실이면 무조건 괜찮다',v:0,ok:false,fb:'원문: 사실을 다룬 내용인 경우에도 명예 훼손이 될 수 있다(⑤).'}]}},
+  {cap:'셋째, 인격권을 침해한 작품을 접하면 무엇이 문제인지 정확히 인식하고 경계하는 비판적 태도를 지닌다 — 공유 버튼 앞에서 멈추기.',btn:'공유 전에 멈춤',d:2.6,s:[6]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[2])+head('인격권 — 세 가지 태도',RED);
+  if(OUT(p,1)>0)s+=G(a*OUT(p,1),win('bg_back',40,60,440,248,{z:L(1,1.25,ease(sub(p(0),.2,1))),fx:.4,fy:.5})+IMG(34,54,486,314,1)
+    +box(640,130,250,['얼굴만이 아니다!'],{t:'① 초상권',tc:RED,z:16,c:CREAM,st:RED,sw:2})+G(IN(p,0,.4),tag(640,220,'머리 모양',{bg:'#FADE85',z:17})+tag(640,265,'뒷모습',{bg:'#FADE85',z:17}))
+    +G(IN(p,0,.6),kw(260,410,'누군지 식별할 수 있다면 → 보호 대상이 될 수 있다',1,{z:17})));
+  if(b>0&&OUT(p,2)>0){const g=b*OUT(p,2);s+=G(g,box(220,140,320,['자유 · 권리 · 존엄성을 침해할 수 있음'],{t:'개인 정보 노출 유의',tc:RED,z:15,c:CREAM})
+    +G(IN(p,1,.15),pc('st-phone',140,420,190)+IMG(60,215,330,440,1)+tag(240,300,'명찰 · 학교 · 집 주소가 그대로…',{bg:'#fff',z:12}))
+    +G(IN(p,1,.4),box(580,140,320,['상대의 명예권을 존중','훼손하지 않았는지 확인'],{t:'② 명예권',tc:RED,z:15,c:CREAM,st:RED,sw:2}))+G(IN(p,1,.6),kw(580,280,'사실이어도 명예 훼손이 될 수 있다',1,{z:18}))+G(IN(p,1,.7),pc('st-surprised',600,440,140)));}
+  if(c>0){const push=ease(sub(p(2),.3,.7));s+=G(c,box(400,110,520,['무엇이 문제인지 정확히 인식 · 경계'],{t:'③ 비판적 태도',tc:RED,z:16,c:CREAM,st:RED,sw:2})
+    +bx(300,190,200,250,{r:24,f:'#2B211A',c:'#2B211A'})+bx(314,210,172,190,{r:8,f:'#fbfaf4',c:'#fbfaf4'})+tx(400,250,'몰래 찍은 영상',{a:'middle',z:14,c:MUK,w:700})
+    +bx(340,340,120,40,{r:20,f:L(0,1,push)>.5?'#cfc6b4':'#3f6fb0',c:'none'})+tx(400,366,'공유',{a:'middle',z:16,c:'#fff',w:800})
+    +G(push,`<path d="M470 330L560 300" stroke="${RED}" stroke-width="4"/>`+tag(620,300,'멈춤 ✋',{bg:'#F1A1BC',z:20})));}
+  return s;},
+ quiz:{q:'초상권의 보호 대상에 대한 설명으로 알맞은 것은?',o:[{t:'식별할 수 있다면 머리 모양이나 뒷모습도 보호 대상이 될 수 있다',ok:1,fb:'맞아(③). ‘될 수 있다’까지 정확히.'},{t:'얼굴이 나오지 않으면 보호 대상이 아니다',fb:'원문: 초상권의 보호 대상은 비단 얼굴만이 아니다(③).'}]},
+ final:'인격권을 지키는 태도: ① 초상권 · 개인 정보 침해 없는지(식별 가능하면 머리 모양 · 뒷모습도) ② 명예권 존중(사실이어도 명예 훼손이 될 수 있음) ③ 침해한 작품을 경계하는 비판적 태도.',next:'문제집 PDF 공유, 뭐가 문제일까?'},
+
+/* 07 저작권 · 불법 복제 */
+{nav:'저작권 · 불법 복제',role:'본문 ⑥ 저작권 — 수용 과정',goal:'저작권의 뜻과, 불법 복제물 유통이 산업 · 저작권자 · 미래 창작자에게 미치는 영향을 이어서 설명한다.',
+ easy:E([["승계","물려받아 이음"],["배타적","남을 끼워 주지 않는"],["유통","널리 퍼져 돌아다님"],["위축","기운을 펴지 못하고 쪼그라듦"]]),
+ q:'공짜로 본 웹툰, 누가 손해를 볼까?',
+ steps:[{cap:'저작권은 문학 · 예술 · 학술 창작물에 대해 저작자나 그 권리를 승계한 사람이 행사하는 배타적이고 독점적인 권리다. 수용 과정에서 특히 문제가 되는 것은 불법 복제물 유통이다.',s:[1,2]},
+  {cap:'출판물을 불법 복제한 PDF를 공유 · 구입하거나 불법 사이트에서 웹툰 · 웹소설 · 영상을 보면, 산업이 위축되고 저작권자의 권리가 심각하게 위협받는다.',btn:'불법 복제의 결과',d:3,s:[3],
+   ch:{q:'불법 복제물 유통이 결국 막는 것은?',key:'chain',o:[{t:'가치 있는 콘텐츠의 창작',v:1,fb:'맞아. 미래의 창작자에게도 악영향.'},{t:'인터넷 속도',v:0,ok:false,fb:'원문 ④: 가치 있는 콘텐츠의 창작을 가로막는다.'}]}},
+  {cap:'이는 결국 가치 있는 콘텐츠의 창작을 가로막고, 미래의 창작자에게도 악영향을 미친다.',btn:'결국',d:2.6,s:[4]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[3])+head('저작권 — 불법 복제',BLU);
+  s+=G(a*OUT(p,1),box(400,140,560,['문학 · 예술 · 학술 창작물에 대해','저작자나 그 권리를 승계한 사람이 행사하는','배타적이고 독점적인 권리'],{t:'저작권',tc:BLU,z:16,c:CREAM,st:BLU,sw:2})+G(IN(p,0,.5),kw(400,330,'수용 과정의 문제 = 불법 복제물 유통',1,{z:21})));
+  if(b>0){const N=[['PDF 공유 · 구입',130,'#e9e2d2'],['불법 사이트 이용',130,'#e9e2d2'],['산업 위축',400,'#F1A1BC'],['저작권자 권리 위협',400,'#F1A1BC'],['가치 있는 창작을 가로막음',660,'#FADE85'],['미래의 창작자에게 악영향',660,'#FADE85']];
+   N.forEach(([t,x,col],j)=>{const step=x===660?2:1,v=step===2?IN(p,2,(j-4)*.2):IN(p,1,j*.12);s+=G(v,tag(x,170+(j%2)*90,t,{bg:col,z:16}));});
+   s+=G(IN(p,1,.5),arrowTo(225,215,300,215,MUK,{w:3}))+G(IN(p,2,.1),arrowTo(505,215,560,215,MUK,{w:3}));
+   s+=G(IN(p,1,.1),IMG(60,320,330,450,1)+pc('st-phone',110,445,110)+tag(240,360,'“문제집 PDF 올림~”',{bg:'#fff',z:13})+tag(240,400,'단톡방',{bg:'#BFE0DD',z:12}));}
+  return s;},
+ quiz:{q:'수용 과정에서 저작권과 관련해 특히 문제가 되는 것은?',o:[{t:'불법 복제물 유통',ok:1,fb:'맞아(②). PDF 공유 · 구입, 불법 사이트 이용.'},{t:'작품에 댓글 달기',fb:'댓글은 적극적 소통이야. 문제는 불법 복제물 유통(②).'}]},
+ final:'저작권 = 창작물에 대한 배타적 · 독점적 권리. 불법 복제물(PDF 공유 · 구입, 불법 사이트) → 산업 위축 · 저작권자 권리 위협 → 가치 있는 창작을 가로막고 미래 창작자에게 악영향.',next:'만들 때는 무엇을 지켜야 할까?'},
+
+/* 08 표절 피하기 */
+{nav:'표절 피하기 다섯 가지',role:'본문 ⑦ 저작권 — 생산 과정',goal:'표절로 저작권을 침해하지 않기 위한 다섯 가지(출처 · 허락과 CCL · 인용 길이 · 모방과 패러디 · 워터마크)를 정리한다.',
+ easy:E([["표절","남의 작품 일부를 몰래 따다 쓰는 행위"],["인용 부호","따옴표처럼 남의 말을 표시하는 부호"],["CCL","자유 이용 허락 표시"],["워터마크","불법 복제를 막으려고 콘텐츠에 숨겨 넣는 표시"]]),
+ q:'남의 글을 쓰고 싶을 때, 어떻게 해야 할까?',
+ steps:[{cap:'생산 과정에서 주의할 것은 표절이다. 첫째, 출처를 명확히 표시하고 정확하게 인용한다(원작자와 출처, 따옴표 같은 인용 부호). 둘째, 저작자에게 이용 허락을 받는 것이 원칙이다.',s:[1,2,3]},
+  {cap:'온라인에서는 자유 이용 허락 표시(CCL)를 미리 파악해 활용한다. 저작권자가 조건을 미리 알린 저작물은 일일이 허락을 구하지 않고 쓸 수 있다.',btn:'CCL',d:3,s:[3,4]},
+  {cap:'셋째, 인용한 부분이 자신의 글보다 길지 않게. 넷째, 모방 · 패러디의 뜻을 알고 적절히 — 이익을 위해 원작을 거의 그대로 따오면 모방이나 패러디로 보기 힘들다. 마지막으로 내 저작권은 워터마크 등으로 지킨다.',btn:'셋째 · 넷째 · 마지막',d:3.2,s:[5,6,7,8],
+   ch:{q:'인용에 대한 원칙으로 알맞은 것은?',key:'len',o:[{t:'인용한 부분이 자신의 글보다 길지 않도록',v:1,fb:'맞아(⑤).'},{t:'출처만 밝히면 얼마든지 길게',v:0,ok:false,fb:'셋째 원칙: 인용한 부분이 자신의 글보다 길지 않도록.'}]}}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[3])+head('표절을 피하는 다섯 가지',BLU);
+  s+=G(a,win('bg_writer',30,60,300,169,{})+tag(180,250,'창작하는 사람',{bg:CREAM,z:13}));
+  const R=[['① 출처를 밝히고 정확히 인용 (따옴표)',0],['② 저작자에게 이용 허락 (온라인: CCL)',0],['③ 인용 부분 < 내 글',2],['④ 모방 · 패러디의 뜻을 알고 적절히',2],['⑤ 내 저작권은 워터마크로',2]];
+  R.forEach(([t,st],j)=>{const v=IN(p,st,st?(j-2)*.18:j*.3);s+=G(v,tag(570,90+j*58,t,{bg:j===1&&b>0?'#FADE85':CREAM,z:16}));});
+  if(b>0){const C=[['CC','저작물 표시'],['BY','저작자 표시'],['NC','비영리'],['ND','변경 금지'],['SA','동일 조건 변경 허락']];
+   s+=G(b*OUT(p,2),C.map(([k0,t],j)=>G(IN(p,1,.1+j*.1),`<circle cx="${70+j*62}" cy="330" r="24" fill="#fff" stroke="${MUK}" stroke-width="3"/>`+tx(70+j*62,336,k0,{a:'middle',z:14,c:MUK,w:800})+tx(70+j*62,375,t,{a:'middle',z:10,c:MUK,w:600}))).join('')
+    +G(IN(p,1,.6),note(190,430,['조건을 지키면 일일이 허락 ✕'],{z:19})));}
+  if(c>0){const bar=ease(sub(p(2),.1,.4));s+=G(c,tx(60,320,'내 글',{z:14,c:MUK,w:800})+barH(110,305,230,22,1,'#3f6fb0')+tx(60,360,'인용',{z:14,c:MUK,w:800})+barH(110,345,230,22,L(1.2,.35,bar),L(0,1,bar)>.5?'#2E7E80':'#c0392b')
+    +G(IN(p,2,.6),`<text x="230" y="430" font-size="${f1(40*FS)}" text-anchor="middle" font-weight="800" fill="${MUK}" opacity=".14" transform="rotate(-12 230 420)">ⓒ 내 작품 · 워터마크</text>`+tag(230,450,'워터마크 = 복제 방지 표시',{bg:'#BFE0DD',z:13})));}
+  return s;},
+ quiz:{q:'자신의 이익을 위해 원작을 거의 그대로 따와 쓴 것은?',o:[{t:'모방이나 패러디로 보기 힘들다',ok:1,fb:'맞아(⑥).'},{t:'패러디이므로 괜찮다',fb:'원문: 거의 그대로 따와 사용하는 것은 모방이나 패러디로 보기 힘들다(⑥).'}]},
+ final:'표절을 피하는 다섯 가지: ① 출처 · 정확한 인용(인용 부호) ② 이용 허락(온라인은 CCL) ③ 인용 < 내 글 ④ 모방 · 패러디를 바로 알고 적절히(거의 그대로 따오기 ✕) ⑤ 내 저작권은 워터마크로.',next:'표절 · 패러디 · 오마주, 무엇이 다를까?'},
+
+/* 09 표절 · 패러디 · 오마주 */
+{nav:'표절 · 패러디 · 오마주',role:'유인물 · 저작권 보호 활동지',goal:'2차적저작물 · 표절 · 저작권 침해 · 패러디 · 오마주 · 공정 이용을 구분한다.',
+ easy:E([["2차적저작물","원작을 바탕으로 새로 만든 작품(원작 영화, 번역서 등)"],["실질적 유사성","겉모습이 아니라 핵심 표현이 닮음"],["풍자·해학","비꼬아 웃김 · 익살스러움"],["동일성유지권","작품을 함부로 바꾸지 못하게 하는 저작자의 권리"],["공정 이용","일정한 조건에서 허락 없이 쓸 수 있게 인정하는 것"]]),
+ q:'따라 하기, 어디까지 괜찮을까?',
+ steps:[{cap:'모든 모방이 존중받지는 않는다. 남의 것을 자기 것처럼 굴며 부와 명예를 누리면 문제다. 소설 원작 영화 · 번역서 같은 2차적저작물은 원저작권자의 허락이 필요하다.',s:[1,2,3]},
+  {cap:'표절은 남의 창작물을 자신이 처음 만든 것처럼 속이는 행위로, 아이디어가 비슷한 경우까지 포함하는 도덕적 개념이다. 저작권 침해보다 넓어서, 표절이 곧 저작권 침해를 뜻하지는 않는다.',btn:'표절 ≠ 침해',d:3,s:[4,5],
+   ch:{q:'표절과 저작권 침해의 관계는?',key:'plag',o:[{t:'표절이 더 넓은 도덕적 개념 — 표절이 곧 침해는 아님',v:1,fb:'맞아.'},{t:'둘은 완전히 같은 말',v:0,ok:false,fb:'표절은 저작권법상 정의된 용어가 아니고 침해보다 넓어(④).'}]}},
+  {cap:'패러디는 알려진 작품에 풍자와 해학을 더한 표현, 오마주는 존경을 표하려고 원작의 유명한 부분을 차용하는 것이다. 둘은 예술의 한 방식이지만, 우리나라에서 공정 이용으로 인정받는 조건은 매우 까다로워 침해 위험이 크다.',btn:'패러디 · 오마주',d:3.4,s:[6,7,8]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[3])+head('표절 · 패러디 · 오마주',BLU);
+  if(OUT(p,1)>0)s+=G(a*OUT(p,1),win('bg_plag',40,60,400,225,{z:L(1,1.15,a)})+EXT(90,62,1,'예시 그림')+tag(240,310,'남의 그림으로 상을 받은 사람?',{bg:'#F1A1BC',z:14})
+    +G(IN(p,0,.4),box(610,110,290,['원작 소설 → 영화 · 드라마','외국 문학 → 번역서'],{t:'2차적저작물',tc:BLU,z:14,c:CREAM}))+G(IN(p,0,.55),pst('w_dogani',540,270,110,{r:-3})+pst('w_sleeve',680,270,110,{r:3}))+G(IN(p,0,.75),kw(600,420,'원저작권자의 허락이 필요',1,{z:18})));
+  if(b>0&&OUT(p,2)>0){const g=b*OUT(p,2);s+=G(g,`<circle cx="330" cy="250" r="170" fill="#F1A1BC" opacity=".55"/><circle cx="420" cy="270" r="100" fill="#ADCBE7" opacity=".8"/>`
+    +big(240,160,'표절',26,RED)+tx(240,190,'도덕적 개념 · 아이디어 유사도 포함',{a:'middle',z:13,c:MUK,w:700})+big(420,270,'저작권 침해',20,BLU)+tx(420,295,'보고 따라 만들었고',{a:'middle',z:12,c:MUK,w:600})+tx(420,312,'창작적 표현이 같거나 실질적으로 유사',{a:'middle',z:11,c:MUK,w:600})
+    +G(IN(p,1,.5),box(650,200,230,['표절이 곧','저작권 침해는 아니다'],{z:15,c:'#FADE85'})));}
+  if(c>0)s+=G(c,pst('w_monalisa',130,220,230,{r:-3,cap:'패러디: 풍자 · 해학'})+EXT(130,80)
+    +G(IN(p,2,.25),pst('w_singin',380,220,230,{r:2,cap:'〈사랑은 비를 타고〉'})+arrowTo(450,220,510,220,MUK,{w:3})+pst('w_lalaland',580,220,230,{r:-2,cap:'〈라라랜드〉 — 오마주'})+EXT(480,80))
+    +G(IN(p,2,.6),kw(400,400,'예술의 한 방식이지만 → 공정 이용 인정 조건이 매우 까다로움',1,{z:17})));
+  return s;},
+ quiz:{q:'오마주에 대한 설명으로 알맞은 것은?',o:[{t:'원작과 원작자에 대한 존경을 표하려고 유명한 부분을 차용함',ok:1,fb:'맞아(⑦). 프랑스어로 존경과 감사.'},{t:'원작을 비꼬아 웃음을 주는 표현',fb:'풍자 · 해학은 패러디야(⑥).'}]},
+ final:'2차적저작물(원작 영화 · 번역서)은 원저작권자 허락. 표절 = 처음 만든 척 속이기, 도덕적 · 침해보다 넓은 개념(표절 ≠ 곧 침해). 패러디 = 풍자 · 해학, 오마주 = 존경의 차용. 공정 이용 인정은 매우 까다로움.',next:'친구의 발표 영상, 무엇이 문제일까?'},
+
+/* 10 만화 속 윤리 문제 · 마무리 */
+{nav:'발표 영상의 문제 · 마무리',role:'활동 3 · 활동 4 · 마무리',goal:'발표 장면에서 인격권 · 저작권 문제를 찾고, 생산자 · 수용자가 지녀야 할 태도로 단원을 정리한다.',
+ easy:E([["생성형 인공 지능","글·그림 등을 새로 만들어 내는 인공 지능"],["공론화","여러 사람이 함께 따져 볼 문제로 만듦"],["비하","낮추어 업신여김"],["주체적","스스로의 뜻에 따라 하는"]]),
+ q:'친구의 발표 영상에서 무엇이 문제일까?',
+ steps:[{cap:'(활동 3) 발표 화면을 본 친구들: “이 정도면 안도현 〈너에게 묻는다〉 표절 아닌가요?” “배경 음악 출처는요? 불법 파일은 아니죠?” “촬영 허락한 적 없는데 제 얼굴이 왜 나와요?” “인공 지능이 만든 것도 네 작품이야?”',s:[1,2,3]},
+  {cap:'생산할 때: 많은 사람이 실시간으로 수용 · 공유하므로 작품이 집단이나 사회에 미칠 영향을 고려한다. 수용할 때: 비판적 관점으로 보고, 윤리적 책임을 벗어난 작품은 근거를 들어 비판하고 공론화한다.',btn:'생산자 · 수용자의 태도',d:3.2,s:[4,5],
+   ch:{q:'윤리적 책임을 벗어난 작품을 보았을 때 알맞은 태도는?',key:'crit',o:[{t:'근거를 들어 비판하고 공론화한다',v:1,fb:'맞아. 주체적 자세!'},{t:'모른 척 계속 공유한다',v:0,ok:false,fb:'수동적 자세 ✕. 비판적 관점으로 근거를 들어 비판해(⑤).'}]}},
+  {cap:'(활동 4) 방송 콘텐츠 연출 분야 점검: 의미 · 가치 있는 내용인가, 왜곡 · 편향된 정보는 없는가, 출연자 개인 정보 노출은 없는가, 인용 출처를 밝혔는가, 불법 복제물을 쓰지 않았는가. 이것을 바탕으로 수용과 생산에 주체적이고 능동적으로 참여하자.',btn:'점검하고 참여하기',d:3,s:[6,7]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[3])+head('활동 3 · 발표 영상의 윤리 문제',BLU);
+  if(OUT(p,1)>0){const g=a*OUT(p,1);s+=G(g,win('bg_present',40,60,460,259,{z:L(1,1.1,a)}))+G(g,IMG(34,54,506,325,1));
+   const I=[['표절?','저작권',RED],['음악 출처 · 불법 파일?','저작권',RED],['허락 없는 얼굴','인격권 · 초상권',BLU],['인공 지능 작품?','함께 따져 볼 문제',GRN]];
+   I.forEach(([t,k0,col],j)=>{const v=IN(p,0,.15+j*.17);s+=G(g*v,box(650,100+j*80,250,[k0],{t,z:13,tc:col,c:CREAM,st:col,sw:2}));});
+   s+=G(g*IN(p,0,.85),kw(270,400,'인격권 · 저작권을 함께 점검',1,{z:19}));}
+  if(b>0&&OUT(p,2)>0){const g=b*OUT(p,2);s+=G(g,box(220,180,320,['많은 사람이 실시간으로 수용 · 공유','→ 집단 · 사회에 미칠 영향 고려'],{t:'생산할 때',tc:BLU,z:15,c:CREAM,st:BLU,sw:2})
+    +G(IN(p,1,.35),box(580,180,320,['수동적 ✕ 비판적 관점','근거를 들어 비판 · 공론화'],{t:'수용할 때',tc:RED,z:15,c:CREAM,st:RED,sw:2}))+G(IN(p,1,.6),pc('st-raise',400,450,170)));}
+  if(c>0){const L5=['개인적 · 사회적으로 의미 있고 가치 있는 내용인가?','왜곡되거나 편향된 정보를 담고 있지는 않은가?','출연자의 개인 정보가 노출되고 있지는 않은가?','자료를 인용한 경우 출처를 밝혔는가?','참고 영상에 불법 복제물을 이용하지는 않았는가?'];
+   s+=G(c,L5.map((t,j)=>{const v=IN(p,2,j*.12);return G(v,bx(150,80+j*52,500,40,{r:6,f:CREAM,c:'#cfc6b4'})+`<rect x="162" y="${88+j*52}" width="24" height="24" rx="4" fill="#fff" stroke="${MUK}" stroke-width="2"/>`+G(IN(p,2,j*.12+.15),`<path d="M166 ${100+j*52}L173 ${108+j*52}L184 ${92+j*52}" stroke="${GRN}" stroke-width="4" fill="none"/>`)+tx(198,107+j*52,t,{z:14,c:MUK,w:700}));}).join('')
+    +G(IN(p,2,.7),kw(400,400,'주체적이고 능동적인 태도로 참여하자',1,{z:22})));}
+  return s;},
+ quiz:{q:'단원 전체의 결론으로 알맞은 것은?',o:[{t:'윤리적 책임을 인식하며 수용과 생산에 주체적 · 능동적으로 참여해야 한다',ok:1,fb:'맞아(⑦).'},{t:'문제가 생길 수 있으니 작품을 만들지 않는 것이 좋다',fb:'만들지 말자는 게 아니라 책임 있게, 적극적으로 참여하자는 거야(⑦).'}]},
+ final:'발표 영상의 문제: 표절 · 음악 출처(저작권), 허락 없는 얼굴(초상권), 인공 지능 작품(함께 따져 볼 문제). 생산할 때는 사회적 영향을 고려하고, 수용할 때는 비판적으로 보고 근거를 들어 공론화 — 주체적 · 능동적으로 참여하자.',next:'끝! 큰 틀 정리로 복습해 보자.'}];
+
+/* ---------- 상태와 화면 갱신 (워드투벡 엔진 그대로 + 2-2 수정: 쉬운 문장 카드 · 문장 번호 s · 무대 너비 FS · 새 예시 모드) ---------- */
+const N=SC.length;
+/* 진행 띠: 사건(1~3) → 전반전(4~8) → 후반전(9~15) → 마지막 반격(16~18) */
+const BAND=['영향력과 재현','수용과 생산','윤리적 책임: 인격권','윤리적 책임: 저작권'],BG=k=>k<4?0:k<5?1:k<7?2:3;
+const $=id=>document.getElementById(id);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k=0,i=0,t=1,st={},auto=false,raf=0,timer=0,full=false,Q={},mode='main',doneAtEnd=true;
+const done=new Set(),cutOpen=new Set();
+const S=()=>mode==='ex'?SC[k].ex:SC[k];
+const pFn=j=>i>j?1:i<j?0:t;
+const last=()=>S().steps.length-1;
+/* 엔진의 문장 나누기 = 스토리보드 ①②… 번호 (18장면 모두 일치 확인) */
+const SENT=SENTS;   /* 스토리보드의 문장 나눔을 그대로 씀(6-1은 엔진 규칙과 결과가 같음) */
+const CIRC='①②③④⑤⑥⑦⑧⑨⑩';
+const TAG='영상 3-1 그림 · 인용 작품은 실제 포스터 · 상상 장면은 빨간 점선',TAGX='원문에 없는 예';
+
+function initDefs(){let d='';
+  for(const n in MK)d+=`<marker id="m-${n}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${MK[n]}"/></marker>`;
+  $('defs').innerHTML=d;
+  let s='';for(let x=20;x<800;x+=40)for(let y=20;y<330;y+=40)s+=`<circle cx="${x}" cy="${y}" r="1" fill="#cfd8ff" opacity=".12"/>`;
+  $('stars').innerHTML=s;}
+
+/* 가장 작은 무대 글자(14)가 화면에서 13px 이상 되게. 1.5배를 넘으면(세로 태블릿·휴대폰) 작은 이름표를 숨긴다 */
+function calcFS(){const w=$('svg').getBoundingClientRect().width||800;FS=Math.min(2.3,Math.max(1,13/(14*w/800)));SM=FS>1.5;}
+const WHO={m:'인물',a:'인물',q:'인물',w:'설명',e:'예',p:'인물'};
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);}
+/* 좁은 화면: 무대에 남은 마지막 말풍선의 문장을 무대 아래 HTML 줄로 옮긴다 */
+function render(){$('layer').innerHTML=S().draw(pFn,st,i);const g=SM&&[...$('layer').querySelectorAll('[data-say]')].pop(),sy=$('say');
+  if(g){const [w,s]=g.dataset.say.split('|');sy.className='say-'+w;sy.innerHTML=`<b>${WHO[w]}</b><span>${esc(s)}</span>`;sy.hidden=false;}else sy.hidden=true;
+  board.draw();}
+
+function srcHTML(){if(mode==='ex')return `새 예시는 시험에 나오지 않아요. 원문은 ${k+1}장면이에요.`;
+  const ss=SENT[k],cur=new Set(S().steps[i].s||[]);
+  if(full)return ss.map((x,j)=>cur.has(j+1)?`<mark>${esc(x)}</mark>`:esc(x)).join(' ');
+  return ss.filter((_,j)=>cur.has(j+1)).map(esc).join(' ');}
+function ezHTML(){
+  if(mode==='ex')return '<table class="map">'+S().map.map(([a,b],j)=>`<tr data-a="mp${j}"><td>${a}</td><td>↔</td><td>${b}</td></tr>`).join('')+'</table>';
+  return (S().steps[i].s||[]).map((n,j)=>{const key=k+'-'+(n-1),c=CUT[key],open=cutOpen.has(key);
+    return `<div class="es"><p data-a="ez${j}"><b>${CIRC[n-1]}</b>${esc(EZ[k][n-1])}</p>`+(c?`<button class="link cut" type="button" data-cut="${key}" aria-expanded="${open}">${open?'끊어 읽기 닫기':'끊어 읽기'}</button>`+(open?`<span class="cutt" data-a="ezc${j}">${esc(c)}</span>`:''):'')+'</div>';}).join('');}
+
+function ui(){const s=S(),stp=s.steps[i],L1=last(),playing=t<1,ex=mode==='ex';
+  $('count').textContent=String(k+1).padStart(2,'0')+' / '+N;
+  $('band').innerHTML=BAND.map((b,j)=>`<span class="${j===BG(k)?'on':j<BG(k)?'past':''}">${b}</span>`).join('<i>→</i>');
+  $('eyebrow').textContent=ex?`${k+1}장면 · 새 예시 · 원문에 없는 예`:`${k+1}장면 · ${SC[k].role}`;$('q').textContent=s.q;
+  $('cap').textContent=stp.cap;
+  const n=$('note');n.textContent=st.note||'';n.className=st.noteBad?'bad':st.note?'good':'';
+  $('dots').innerHTML=s.steps.map((_,j)=>`<i class="${j===i?'now':j<i?'on':''}"></i>`).join('');
+  const c=$('controls');let h='';
+  if(stp.ch&&!playing&&i<L1){h+=`<p class="ask" data-a="ask">${stp.ch.q}</p>`+stp.ch.o.map((o,j)=>`<button class="btn choice" type="button" data-ch="${j}" data-a="ch${j}">${o.t}</button>`).join('');}
+  else if(i<L1){const nb=s.steps[i+1].btn||(i===0?'해 보기':'다음 단계');h+=`<button class="btn primary" type="button" id="bNext"><span>${playing?'바로 보기':nb} ▶</span><small>${i+1} / ${L1}단계</small></button>`;}
+  else if(!playing&&!ex&&SC[k].ex)h+=`<button class="btn ex" type="button" id="bEx">새 예시로 보기 ▸ <small>원문에 없는 예로 한 번 더</small></button>`;
+  c.innerHTML=h;c.hidden=!h;
+  $('tools').innerHTML=(ex?`<button class="btn" type="button" id="bBack">◂ 지문으로 돌아가기</button>`:'')+`<button class="btn" type="button" id="bAuto"${auto?' aria-pressed="true"':''}>${auto?'자동 재생 멈춤':'자동으로 보기'}</button><button class="btn" type="button" id="bPrev"${i===0?' disabled':''}>이전 단계</button><button class="btn" type="button" id="bReset">다시 보기</button>`;
+  c.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{auto=false;pick(stp.ch.o[+b.dataset.ch]);});
+  if($('bNext'))$('bNext').onclick=()=>{if(t<1){t=1;cancelAnimationFrame(raf);fin(false);}else step();};
+  if($('bEx'))$('bEx').onclick=enterEx;if($('bBack'))$('bBack').onclick=exitEx;
+  $('bAuto').onclick=toggleAuto;$('bPrev').onclick=prev;$('bReset').onclick=reset;
+  const showFinal=(i===L1&&t>=1)||Q.ok;
+  $('final').hidden=!showFinal;$('quizBox').hidden=!showFinal;$('nextP').classList.toggle('primary',showFinal&&k<N-1&&!ex);$('finalT').textContent=s.final;$('finalN').textContent='다음 · '+s.next;
+  $('src').innerHTML=srcHTML();$('full').hidden=ex;$('full').textContent=full?'이 단계의 문장만 보기':'장면 전체 읽기';
+  $('ezH').textContent=ex?'지문과 이어 보기':'쉬운 문장';$('ez').innerHTML=ezHTML();
+  $('ez').querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{const key=b.dataset.cut;cutOpen.has(key)?cutOpen.delete(key):cutOpen.add(key);ui();});
+  $('hint').textContent=k<N-1?`다음 장면: ${SC[k+1].q}`:'마지막 장면이에요.';
+  $('prevP').disabled=k===0;$('nextP').disabled=k===N-1;
+  board.draw();sync.changed();}
+
+function quiz(){const z=S().quiz,box=$('qopts'),pk=$('picked');$('qq').textContent=z.q;
+  const fb=$('qfb');fb.textContent=Q.msg||'';fb.className='fb '+(Q.msg?(Q.ok?'good':'bad'):'');
+  pk.hidden=true;
+  box.innerHTML=z.o.map((o,j)=>`<button type="button" data-o="${j}" data-a="qo${j}" class="${Q.sel===j?(o.ok?'right':'wrong'):''}">${o.t}</button>`).join('');
+  box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const j=+b.dataset.o,o=z.o[j];Q.sel=j;Q.ok=!!o.ok;Q.msg=o.fb;if(o.ok&&mode==='main'){done.add(k);nav();}quiz();ui();});}
+
+function nav(){$('nav').innerHTML=SC.map((s,j)=>`<li><button type="button" data-k="${j}"${j===k?' aria-current="true"':''} class="${done.has(j)?'done':''}"><span class="n">${String(j+1).padStart(2,'0')}</span><span>${s.nav}</span></button></li>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.k));
+  const cur=$('nav').querySelector('[aria-current]'),bar=$('nav').parentElement;
+  if(cur&&innerWidth<=1120){const a=cur.getBoundingClientRect(),b=bar.getBoundingClientRect();bar.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2);}}
+
+function stopAll(){cancelAnimationFrame(raf);clearTimeout(timer);}
+function setMode(m){mode=m;$('stage').classList.toggle('ex',m==='ex');$('tag').textContent=m==='ex'?TAGX:TAG;}
+function load(n){stopAll();k=n;i=0;t=1;st={};auto=false;full=false;Q={msg:'',ok:false,sel:null};setMode('main');board.clear(true);
+  const s=SC[k];$('role').textContent=s.role;$('goal').textContent=s.goal;
+  $('easyBox').hidden=!s.easy;$('easy').innerHTML=s.easy||'';
+  nav();render();ui();quiz();
+  try{localStorage.setItem('ethic31-k',String(k));}catch(e){}
+  try{history.replaceState(null,'','#p'+(k+1));}catch(e){}}
+/* 새 예시 모드: 같은 엔진으로 SC[k].ex의 단계·그림·확인 질문을 잠시 대신 그린다 */
+function enterEx(){stopAll();setMode('ex');i=0;t=1;st={};auto=false;Q={msg:'',ok:false,sel:null};render();ui();quiz();}
+function exitEx(){stopAll();setMode('main');i=last();t=1;st={};auto=false;Q={msg:'',ok:false,sel:null};render();ui();quiz();}
+function step(){if(i>=last())return;i++;t=0;st.note='';st.noteBad=false;run();}
+function run(){stopAll();const d=(S().steps[i].d||2.8)*1500;
+  if(rm){t=1;render();fin();return;}
+  let t0=null;const f=now=>{if(t0===null)t0=now;t=cl((now-t0)/d);render();if(t<1)raf=requestAnimationFrame(f);else fin();};
+  raf=requestAnimationFrame(f);ui();}
+function fin(){render();if(doneAtEnd&&i===last()&&mode==='main'){done.add(k);nav();}ui();
+  if(auto){if(i<last()){timer=setTimeout(()=>{const ch=S().steps[i].ch;if(ch)pick(ch.o.find(o=>o.ok!==false));else step();},1200);}else{auto=false;ui();}}}
+function pick(o){const ch=S().steps[i].ch;
+  if(o.ok===false){st.wrong=o.v;st.note=o.fb;st.noteBad=true;render();ui();return;}
+  st[ch.key]=o.v;st.wrong=null;const fb=o.fb||'';step();st.note=fb;st.noteBad=false;ui();}
+function prev(){if(i===0)return;stopAll();auto=false;i--;t=1;st.note='';st.noteBad=false;st.wrong=null;render();ui();}
+function reset(){stopAll();auto=false;i=0;t=1;st={};render();ui();}
+function toggleAuto(){if(auto){auto=false;stopAll();if(t<1){t=1;render();}ui();return;}
+  auto=true;if(i===last()){i=0;t=1;st={};render();}
+  const ch=S().steps[i].ch;if(ch)pick(ch.o.find(o=>o.ok!==false));else step();}
+
+$('full').onclick=()=>{full=!full;ui();};
+['srcBox','easyBox'].forEach(id=>$(id).addEventListener('toggle',()=>{board.draw();sync.changed();}));
+$('prevP').onclick=()=>k>0&&load(k-1);$('nextP').onclick=()=>k<N-1&&load(k+1);
+if(innerWidth<=760){$('srcBox').open=false;}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const f=FS;calcFS();if(f!==FS)render();},150);});
+/* ---------- 칠판 선을 '무엇 위에 그렸는지'로 저장 ----------
+   무대 위 = 무대 너비 비율(n) · 글자 위 = 가장 가까운 글자 한 자 기준(c, 글자 크기 단위) · 그 밖 = 그 칸 왼쪽 위 기준(b).
+   그래서 학생 화면 크기·줄바꿈이 달라도 같은 그림·같은 글자 위에 다시 그려진다.
+   글자·칸 기준 선은 그 칸 글이 그릴 때와 같을 때만 보인다(단계가 바뀌어 글이 바뀌면 숨었다가 돌아오면 다시 보임). */
+const A=(()=>{
+  const BIG=new Set(['top','app','main','aside','body']);
+  const hash=s=>{let h=0;for(let j=0;j<s.length;j++)h=(h*31+s.charCodeAt(j))|0;return (h>>>0).toString(36);};
+  const el=id=>id==='body'?document.body:document.querySelector(`[data-a="${id}"]`);
+  const texts=e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),a=[];let n;while((n=w.nextNode()))a.push(n);return a;};
+  function box(e,ci){for(const n of texts(e)){if(ci<n.length){const r=document.createRange();r.setStart(n,ci);r.setEnd(n,ci+1);const b=r.getClientRects()[0];
+      return b&&b.height?{x:b.left+scrollX,y:b.top+scrollY,u:(parseFloat(getComputedStyle(n.parentElement).fontSize)||16)/100}:null;}ci-=n.length;}return null;}
+  function caret(x,y){if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);return c&&[c.offsetNode,c.offset];}
+    if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r&&[r.startContainer,r.startOffset];}return null;}
+  const map=(pts,f)=>pts.flatMap(([x,y])=>f(x,y).map(Math.round));
+  function pin(pts){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+    const cx=(x0+x1)/2-scrollX,cy=(y0+y1)/2-scrollY,g=$('stage').getBoundingClientRect();
+    if(cx>=g.left&&cx<=g.right&&cy>=g.top&&cy<=g.bottom){const L=g.left+scrollX,T=g.top+scrollY,W=g.width/1e4;return {m:'n',a:'stage',p:map(pts,(x,y)=>[(x-L)/W,(y-T)/W])};}
+    const c=caret(cx,cy),h=c&&c[0]&&c[0].nodeType===3&&c[0].parentElement.closest('[data-a]');
+    if(h&&!BIG.has(h.dataset.a)){const tx=h.textContent;let ci=0;for(const n of texts(h)){if(n===c[0]){ci+=Math.min(c[1],n.length-1);break;}ci+=n.length;}
+      if(/\s/.test(tx[ci]||' '))for(let d=1;d<6;d++){if(tx[ci+d]&&!/\s/.test(tx[ci+d])){ci+=d;break;}if(ci-d>=0&&!/\s/.test(tx[ci-d])){ci-=d;break;}}
+      const b=box(h,ci);if(b)return {m:'c',a:h.dataset.a,h:hash(tx),i:ci,p:map(pts,(x,y)=>[(x-b.x)/b.u,(y-b.y)/b.u])};}
+    const e=document.elementsFromPoint(cx,cy).map(x=>x.closest('[data-a]')).find(Boolean)||document.body,id=e===document.body?'body':e.dataset.a,r=e.getBoundingClientRect(),L=r.left+scrollX,T=r.top+scrollY;
+    return {m:'b',a:id,h:BIG.has(id)?'':hash(e.textContent),p:map(pts,(x,y)=>[(x-L)*2,(y-T)*2])};}
+  function place(s){const e=el(s.a);if(!e||(s.h&&hash(e.textContent)!==s.h))return null;let f;
+    if(s.m==='c'){const b=box(e,s.i);if(!b)return null;f=(x,y)=>[b.x+x*b.u,b.y+y*b.u];}
+    else{const r=e.getBoundingClientRect();if(!r.width)return null;const L=r.left+scrollX,T=r.top+scrollY,W=s.m==='n'?r.width/1e4:.5;f=(x,y)=>[L+x*W,T+y*W];}
+    const out=[];for(let j=0;j+1<s.p.length;j+=2)out.push(f(s.p[j],s.p[j+1]));return out;}
+  return {pin,place};})();
+
+/* ---------- 칠판: 페이지 위에 덧그리기 ----------
+   지문 데이터는 바꾸지 않는다. 혼자 볼 때 선은 메모리에만 있고, 수업 연결 중에는 학생 화면으로 보내려고 수업 기록(live/ink)에만 쓴다.
+   장면을 옮기면 지워진다. */
+const board=(()=>{const cv=$('board'),ctx=cv.getContext('2d'),bar=$('boardBar'),W={pen:3,hl:22};
+  let on=false,view=false,tool='pen',col={pen:'#e5484d',hl:'#ffe14d'},strokes=[],hist=[],cur=null,dpr=1,raf=0;
+  const api={hook:null},tell=d=>api.hook&&api.hook(d);
+  function size(){dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);draw();}
+  function line(s,P){ctx.globalAlpha=s.t==='hl'?.38:1;ctx.strokeStyle=s.c;ctx.lineWidth=W[s.t];ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+    P.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));if(P.length===1)ctx.lineTo(P[0][0]+.1,P[0][1]);ctx.stroke();}
+  function draw(){if(!on)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr,0,0,dpr,-scrollX*dpr,-scrollY*dpr);
+    for(const s of strokes){const P=A.place(s);if(P)line(s,P);}if(cur&&cur.raw)line(cur,cur.raw);ctx.globalAlpha=1;}
+  const pt=e=>[e.clientX+scrollX,e.clientY+scrollY];
+  /* 지우개는 닿은 선을 통째로 지운다 */
+  function erase(p){const hit=strokes.filter(s=>{const P=A.place(s);return P&&P.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<14+W[s.t]/2);});
+    if(hit.length){strokes=strokes.filter(s=>!hit.includes(s));hist.push({back:hit});draw();tell({del:hit.map(s=>s.id)});}}
+  /* 손을 떼면 점을 줄이고(1.5px 간격) 무엇 위에 그렸는지 기준으로 바꿔 저장한다. 판·도구 막대는 잠시 비켜서 아래를 본다 */
+  function finish(c){const P=[];for(const q of c.raw){const l=P[P.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>=1.5)P.push(q);}
+    const pe=cv.style.pointerEvents;cv.style.pointerEvents='none';bar.style.pointerEvents='none';
+    try{return {id:Math.random().toString(36).slice(2,9),t:c.t,c:c.c,...A.pin(P)};}finally{cv.style.pointerEvents=pe;bar.style.pointerEvents='';}}
+  cv.addEventListener('pointerdown',e=>{if(tool==='hand'||view)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const p=pt(e);
+    if(tool==='eraser'){cur={eraser:1};erase(p);return;}cur={t:tool,c:col[tool],raw:[p]};draw();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;const p=pt(e);if(cur.eraser){erase(p);return;}cur.raw.push(p);draw();});
+  const end=()=>{const c=cur;cur=null;if(c&&!c.eraser){const s=finish(c);strokes.push(s);hist.push({add:s});draw();tell({add:[s]});}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  function undo(){const h=hist.pop();if(!h)return;if(h.add){strokes=strokes.filter(s=>s!==h.add);tell({del:[h.add.id]});}else{strokes=strokes.concat(h.back);tell({add:h.back});}draw();}
+  function clear(reset){if(reset){strokes=[];hist=[];cur=null;draw();tell({clr:1});return;}if(strokes.length){hist.push({back:strokes});strokes=[];draw();tell({clr:1});}}
+  function setTool(t){tool=t;cv.style.pointerEvents=view||t==='hand'?'none':'auto';paint();}
+  function paint(){const b=$('bBoard');b.textContent=on?'칠판 끄기':'칠판 켜기';b.setAttribute('aria-pressed',on);
+    bar.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tool===tool));
+    bar.querySelectorAll('[data-col]').forEach(x=>{const [t,c]=x.dataset.col.split('|');x.hidden=t!==tool;x.setAttribute('aria-pressed',col[t]===c);});}
+  function setOn(v){on=v;document.body.classList.toggle('board-on',on);cv.hidden=!on;bar.hidden=!on||view;if(on){size();setTool(tool);}paint();}
+  function toggle(){setOn(!on);tell({on:1});}
+  $('bBoard').onclick=toggle;$('bBoardOff').onclick=toggle;$('bUndo').onclick=undo;$('bClear').onclick=()=>clear(false);
+  bar.querySelectorAll('[data-tool]').forEach(x=>x.onclick=()=>setTool(x.dataset.tool));
+  bar.querySelectorAll('[data-col]').forEach(x=>x.onclick=()=>{const [t,c]=x.dataset.col.split('|');col[t]=c;paint();});
+  api.draw=()=>{if(on&&strokes.length){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}};
+  addEventListener('scroll',api.draw,{passive:true});
+  addEventListener('resize',()=>{if(on)size();});
+  new ResizeObserver(api.draw).observe(document.querySelector('.app'));
+  if(document.fonts)document.fonts.ready.then(api.draw);
+  paint();
+  Object.assign(api,{clear,
+    set(list){strokes=list.slice();hist=[];cur=null;draw();},  // 학생 화면: 선생님 선으로 바꾸기
+    setOn(v){v=!!v;if(v!==on)setOn(v);},
+    view(v){view=v;cur=null;setOn(on);}});                     // 학생 화면: 그리기·도구 막대 없음
+  Object.defineProperties(api,{strokes:{get:()=>strokes},on:{get:()=>on}});
+  return api;})();
+
+/* ---------- 혼자 읽기(자습) ----------
+   수업 없이 지우가 5장면을 끝까지 읽는 판. 장면마다 ① 그림·쉬운 문장 → ② 원문 다시 읽기 → ③ 확인 질문.
+   ✓는 확인 질문을 맞혀야 붙는다. 읽은 곳·맞힌 장면은 이 기기(브라우저)에만 저장한다. 칠판·수업 연결은 없다. */
+doneAtEnd=false;
+const SAVE='ethic31-solo';
+const solved=new Set(),rr=new Set();let first={},lastSaved='',celebrated=false;
+const sync={changed:soloUI,init(){}};   // 엔진의 ui()가 끝날 때마다 혼자 읽기 화면을 맞춘다
+
+function readSave(){try{const v=JSON.parse(localStorage.getItem(SAVE)||'null');if(v&&Number.isInteger(v.k)&&v.k>=0&&v.k<N)return v;}catch(e){}return null;}
+function writeSave(){const j=JSON.stringify({k,solved:[...solved],first,rr:[...rr]});if(j===lastSaved)return;lastSaved=j;try{localStorage.setItem(SAVE,j);}catch(e){}}
+const okK=x=>Number.isInteger(x)&&x>=0&&x<N;
+
+function soloUI(){const ex=mode==='ex',atEnd=i===last()&&t>=1;
+  if(!ex&&Q.sel!=null&&!(k in first))first[k]=!!Q.ok;                 // 처음 고른 답이 맞았는지
+  if(!ex&&Q.ok&&!solved.has(k)){solved.add(k);done.add(k);nav();}
+  const R=$('reread'),showR=!ex&&atEnd;
+  R.hidden=!showR;if(showR&&R.dataset.k!==String(k))fillReread();
+  $('rrDone').hidden=rr.has(k);
+  if(!ex)$('quizBox').hidden=!(showR&&rr.has(k));
+  $('nextP').classList.toggle('primary',!ex&&solved.has(k)&&k<N-1);
+  const step=solved.has(k)?3:!atEnd?0:rr.has(k)?2:1;
+  $('route').hidden=ex;$('route').querySelectorAll('li').forEach((li,j)=>li.className=j<step?'past':j===step?'now':'');
+  const live=$('live');live.hidden=false;live.className='live own'+(solved.size===N?' ok':'');live.textContent=`완료 ${solved.size} / ${N}`;
+  writeSave();
+  if(solved.size===N&&!celebrated){celebrated=true;setTimeout(()=>card('end'),900);}}
+
+/* ② 원문 다시 읽기: 장면 전체를 원래 글로. 문장을 누르면 그 문장의 쉬운 말(+끊어 읽기)이 열린다 */
+function fillReread(){$('reread').dataset.k=k;
+  $('rrText').innerHTML=SENT[k].map((s,j)=>{const c=CUT[k+'-'+j];
+    return `<div class="rs"><button type="button" class="rs-s" aria-expanded="false"><b>${CIRC[j]}</b>${esc(s)}</button>`
+      +`<div class="rs-e" hidden><span class="rs-l">쉬운 말</span>${esc(EZ[k][j])}`+(c?`<span class="rs-l">끊어 읽기</span>${esc(c)}`:'')+'</div></div>';}).join('');
+  $('rrText').querySelectorAll('.rs-s').forEach(b=>b.onclick=()=>{const e=b.nextElementSibling,o=e.hidden;e.hidden=!o;b.setAttribute('aria-expanded',o);});}
+$('rrDone').onclick=()=>{rr.add(k);ui();$('quizBox').scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});};
+
+/* 첫 화면 · 내 진행 · 끝 화면 (한 카드를 내용만 바꿔 쓴다) */
+function grid(){return '<div class="g18">'+SC.map((s,j)=>{const c=solved.has(j)?(first[j]===false?'g2':'g1'):'';
+    return `<button type="button" class="${c}" data-go="${j}" title="${esc(s.nav)}">${String(j+1).padStart(2,'0')}${solved.has(j)?' ✓':''}</button>`;}).join('')+'</div>'
+  +'<p class="legend"><i class="g1"></i>처음에 바로 맞힘 <i class="g2"></i>다시 풀어서 맞힘 <i></i>아직</p>';}
+/* 이어 읽기: 마지막에 보던 장면을 이미 맞혔으면 그다음 안 끝낸 장면부터 */
+const resumeK=v=>{if(!solved.has(v))return v;for(let j=1;j<N;j++){const x=(v+j)%N;if(!solved.has(x))return x;}return v;};
+function card(kind){const I=$('intro'),c=$('introCard'),n=solved.size,sv=readSave(),rk=sv?resumeK(sv.k):0;let h='';
+  if(kind==='end'){const miss=[...solved].filter(j=>first[j]===false).sort((a,b)=>a-b),hit=n-miss.length;
+    h=`<p class="eyebrow">혼자 읽기 · 마침</p><h2>끝까지 읽었어요!</h2>`
+      +`<p class="big">확인 질문을 처음에 바로 맞힌 장면 <b>${hit} / ${N}</b></p>`
+      +(miss.length?`<p>다시 보면 좋은 장면: ${miss.map(j=>`<button type="button" class="link" data-go="${j}">${j+1}장면</button>`).join(' · ')}</p>`:'<p>모든 장면을 처음에 바로 맞혔어요.</p>')
+      +grid()+'<p class="small">이 화면을 캡처해서 선생님께 보내 주세요.</p><div class="acts"><button type="button" class="btn primary" data-act="close">닫기</button></div>';}
+  else{const back=sv&&(n>0||sv.k>0);
+    h=`<p class="eyebrow">혼자 읽기 · 문학과 영상 3-1</p><h2>수용과 생산의 윤리적 책임</h2>`
+      +(back?`<p>${n?`${N}장면 중 <b>${n}장면</b>을 끝냈어요.`:'읽던 곳이 저장돼 있어요.'} 이어서 읽어요.</p>`+grid()
+        :`<p>교과서 원문과 그림 장면으로 혼자서 끝까지 읽어요. 한 장면은 이렇게 읽어요.</p>`)
+      +'<ol class="how"><li><b>그림 보며 쉬운 문장 읽기</b>버튼을 눌러 장면을 넘기면, 그 장면의 문장이 쉬운 말로 나와요.</li>'
+      +'<li><b>원문 다시 읽기</b>같은 장면을 원래 글로 읽어요. 막히는 문장은 누르면 쉬운 말이 나와요.</li>'
+      +'<li><b>확인 질문</b>맞히면 그 장면에 ✓가 붙어요.</li></ol>'
+      +'<p class="small">한 장면에 3~5분, 전체 1시간쯤 걸려요. 나눠 읽어도 돼요. 읽은 곳은 이 기기에 저장돼요.</p><div class="acts">'
+      +(back?`<button type="button" class="btn primary" data-act="resume">이어서 읽기 · ${rk+1}장면</button><button type="button" class="btn" data-act="restart">1장면부터</button><button type="button" class="link" data-act="tour">화면 사용법 보기</button>`
+        :'<button type="button" class="btn primary" data-act="tour1">사용법 보고 시작</button><button type="button" class="btn" data-act="start">바로 시작</button>')+'</div>';}
+  c.innerHTML=h;I.hidden=false;const p=c.querySelector('.primary');if(p)p.focus();
+  c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{I.hidden=true;load(+b.dataset.go);scrollTo(0,0);});
+  c.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;I.hidden=true;
+    if(a==='resume')load(rk);else if(a==='restart'||a==='start'||a==='tour1')load(0);
+    scrollTo(0,0);if(a==='tour'||a==='tour1')tour(0);});}
+$('live').onclick=()=>card(solved.size===N?'end':'intro');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('intro').hidden=true;tour(-1);}});
+
+/* 30초 화면 사용법: 화면의 한 곳씩 밝히고 설명한다 */
+const TOUR=[['#stage','그림이 이 장면 내용을 보여 줘요. 그림 아래 자막도 같이 읽어요.'],
+  ['#controls','이 버튼으로 다음 장면으로 넘어가요. 질문이 나오면 답을 골라야 넘어가요. 놓쳤으면 ‘이전 단계’로 돌아가요.'],
+  ['#ezBox','지금 장면의 문장을 쉬운 말로 바꾼 거예요. 이걸 먼저 읽어요. 어려운 문장은 ‘끊어 읽기’도 눌러 봐요.'],
+  ['#srcBox','같은 내용의 원래 글이에요. 쉬운 문장을 읽고 나서 원문에서 같은 말을 찾아봐요.'],
+  ['#easyBox','모르는 낱말은 여기서 찾아요.'],
+  ['nav','장면 목록이에요. 확인 질문을 맞힌 장면에 ✓가 붙어요. 위쪽 ‘완료’를 누르면 내 진행이 보여요.']];
+let ti=-1;
+function tour(n){ti=n;const T=$('tour');if(n<0||n>=TOUR.length){T.hidden=true;ti=-1;return;}
+  const el=document.querySelector(TOUR[n][0]);if(el.tagName==='DETAILS')el.open=true;
+  $('tourMsg').textContent=TOUR[n][1];$('tourN').textContent=`${n+1} / ${TOUR.length}`;$('tourNext').textContent=n===TOUR.length-1?'시작하기':'다음';
+  T.hidden=false;el.scrollIntoView({block:'center'});place();$('tourNext').focus();}
+function place(){if(ti<0)return;const el=document.querySelector(TOUR[ti][0]),r=el.getBoundingClientRect(),g=$('tourRing'),c=$('tourCard'),p=6;
+  Object.assign(g.style,{left:r.left-p+'px',top:Math.max(-p,r.top-p)+'px',width:r.width+2*p+'px',height:Math.min(r.height+2*p,innerHeight+p-Math.max(-p,r.top-p))+'px'});
+  const w=Math.min(360,innerWidth-32);c.style.width=w+'px';const h=c.offsetHeight;
+  const y=r.bottom+14+h<=innerHeight-12?r.bottom+14:r.top-14-h>=12?r.top-14-h:innerHeight-h-12;
+  c.style.left=Math.min(Math.max(16,r.left),innerWidth-w-16)+'px';c.style.top=y+'px';}
+$('tourNext').onclick=()=>{if(ti===TOUR.length-1){tour(-1);scrollTo(0,0);}else tour(ti+1);};
+$('tourSkip').onclick=()=>{tour(-1);scrollTo(0,0);};
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+$('bHelp').onclick=()=>tour(0);
+
+/* 시작: 저장된 진행을 살리고 첫 화면을 띄운다 */
+initDefs();calcFS();
+{const sv=readSave();
+  if(sv){(Array.isArray(sv.solved)?sv.solved:[]).forEach(x=>okK(x)&&solved.add(x));(Array.isArray(sv.rr)?sv.rr:[]).forEach(x=>okK(x)&&rr.add(x));
+    if(sv.first&&typeof sv.first==='object')for(const [a,b] of Object.entries(sv.first))if(okK(+a)&&typeof b==='boolean')first[+a]=b;}
+  celebrated=solved.size===N;solved.forEach(x=>done.add(x));
+  load(sv?resumeK(sv.k):0);$('live').title='내 진행 보기';card('intro');}
+</script>
