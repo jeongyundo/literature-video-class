@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문학과 영상의 형상화 방법 큰 틀 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+/* 한 장짜리 정리: 위에 글 전체 지도(질문 → 네 덩어리 → 답), 아래로 덩어리마다 요약·문단·개념어·헷갈리는 것. 줄서기 수업 페이지와 같은 색·글꼴 */
+:root{
+  --bg:#eceff6; --surface:#ffffff; --ink:#141a2d; --muted:#596181; --line:#d6dbe8; --chip:#e2e7f3;
+  --accent:#2a61d6; --hot:#c95f17; --ok:#12805a; --bad:#bf3a31; --f1:#4f5a7a;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Nanum Myeongjo","AppleMyungjo",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48; --chip:#1c2540;
+  --accent:#6ea4ff; --hot:#ff9a3c; --ok:#3fcf92; --bad:#ff6f61; --f1:#a9b3d3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48; --chip:#1c2540;
+  --accent:#6ea4ff; --hot:#ff9a3c; --ok:#3fcf92; --bad:#ff6f61; --f1:#a9b3d3; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;
+  padding:28px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--hot)}
+h1{margin:4px 0 6px;font-family:var(--serif);font-weight:800;font-size:clamp(26px,4.6vw,36px);line-height:1.3;text-wrap:balance}
+h2{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(22px,3.6vw,27px);line-height:1.35;text-wrap:balance}
+h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.lead{margin:0;color:var(--muted)}
+.top-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.top-act button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.top-act button:hover{border-color:var(--muted)}
+
+/* 글 전체 지도 */
+.whole{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.qa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}
+.qa b{justify-self:start;font-size:13px;font-weight:700;letter-spacing:.04em;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.whole h3{margin:0}
+.qa .q{background:var(--chip);color:var(--ink)}
+.qa .a{background:var(--hot);color:var(--surface)}
+.qa p{margin:0;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.flow li{position:relative}
+.flow a{display:flex;flex-direction:column;gap:4px;height:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:var(--bg)}
+.flow a:hover{border-color:var(--c)}
+.flow .n{font-family:var(--mono);font-size:12px;color:var(--c)}
+.flow .t{font-weight:700;font-size:15px;line-height:1.4}
+.flow .d{font-size:13px;color:var(--muted);line-height:1.5}
+.flow li+li::before{content:"→";position:absolute;left:-10px;top:50%;transform:translate(-50%,-50%);color:var(--muted);font-size:14px}
+.f1{--c:var(--f1)} .f2{--c:var(--accent)} .f3,.f4{--c:var(--hot)}
+
+/* 덩어리 */
+.frame{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.fhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.fno{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--surface);background:var(--c);border-radius:8px;padding:2px 9px}
+.frange{font-size:14px;font-weight:600;color:var(--c)}
+.band{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.does{margin:0;font-size:15px;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sum ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.sum li{position:relative;padding-left:16px;font-size:16.5px;font-weight:500}
+.sum li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.paras{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.paras details{border-bottom:1px solid var(--line)}
+.paras summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:10px;align-items:baseline;padding:10px 2px}
+.paras summary::-webkit-details-marker{display:none}
+.paras summary::after{content:"＋";color:var(--muted);font-size:14px;text-align:right}
+.paras details[open] summary::after{content:"－"}
+.pn{font-family:var(--mono);font-size:13px;color:var(--c);font-variant-numeric:tabular-nums}
+.pl{display:flex;flex-direction:column;gap:1px}
+.pl small{font-size:12px;font-weight:600;color:var(--muted)}
+.pl span{font-size:15.5px;font-weight:600;line-height:1.5}
+.paras ul{margin:0 0 12px 44px;padding:10px 14px;list-style:none;border-radius:10px;background:var(--bg);font-size:15px;display:flex;flex-direction:column;gap:3px}
+.paras ul li::before{content:"· ";color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+dl{margin:0;display:flex;flex-direction:column;gap:9px}
+dt{font-weight:700;font-size:15px}
+dd{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.trap ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.trap li{display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.55}
+.trap .x{color:var(--muted)}
+.trap .o{color:var(--ok);font-weight:600}
+.trap .x::before{content:"✕";color:var(--bad);font-weight:700;margin-right:6px}
+.trap .o::before{content:"○";font-weight:700;margin-right:6px}
+
+/* 끝 정리 */
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.steps b{font-size:13px;font-weight:700;color:var(--surface);background:var(--hot);border-radius:8px;padding:2px 9px;white-space:nowrap}
+.steps .side b{background:var(--accent)}
+.steps p{margin:0;font-size:15.5px}
+.steps em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:4px}
+.order{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px;font-size:15.5px}
+.order li::marker{font-family:var(--mono);color:var(--hot)}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:720px){
+  .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .qa{grid-template-columns:minmax(0,1fr);gap:6px}
+  .qa p+b{margin-top:8px}
+  .steps li{grid-template-columns:minmax(0,1fr)}
+  .steps b{justify-self:start}
+  .flow li+li::before{display:none}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .paras ul{margin-left:0}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+/* 문제 ↔ 해결 짝 · 수치 표 · 덩어리 셋 */
+.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pairs .cm{border-left-color:var(--ok)}
+.nums{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.nums th,.nums td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.nums th{font-size:13px;color:var(--muted);font-weight:700}
+.nums td:first-child{font-family:var(--mono);font-weight:500;white-space:nowrap;color:var(--hot)}
+.nums td:last-child{white-space:nowrap;color:var(--muted);font-size:13px}
+.kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;line-height:1.55}
+.kv dt{font-weight:700;color:var(--muted);font-size:13.5px;padding-top:1px}
+.kv dd{margin:0}
+@media (max-width:720px){.flow{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr);gap:2px}.kv dd{margin-bottom:8px}.nums{font-size:14px}.nums th,.nums td{padding:7px 5px}.nums td:first-child{white-space:normal;min-width:4.5em}}
+.pairs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pairs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;font-size:15px;line-height:1.5}
+.pairs .cm{padding:8px 12px;border-radius:10px;background:var(--chip);border-left:4px solid var(--accent)}
+.pairs .cf{padding:8px 12px;border-radius:10px;background:var(--chip);border-left:4px solid var(--hot);font-weight:600}
+.pairs i{font-style:normal;color:var(--muted)}
+.pairs em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:4px}
+.pairs .hd span{background:none;border:0;padding:0 12px;font-size:13px;font-weight:700;color:var(--muted)}
+@media (max-width:720px){.pairs li{grid-template-columns:minmax(0,1fr)}.pairs i{display:none}.pairs .hd{display:none}}
+.flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:720px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">문학과 영상 1-2 · 갈래별 형상화 · 시각적 · 청각적 요소 · 15장면</div>
+  <h1>문학과 영상의 형상화 방법 · 큰 틀 정리</h1>
+  <p class="lead">단원을 네 덩어리로 나눠서 정리했어요. 장면 줄을 누르면 요약이 열려요.</p>
+  <div class="top-act"><button type="button" id="openAll">장면 요약 모두 펼치기</button></div>
+</header>
+<section class="whole" aria-label="단원 전체 지도">
+  <h3>단원 전체를 한 번에</h3>
+  <div class="qa"><b class="q">질문</b><p>문학과 영상은 각각 무엇으로 세상을 그릴까(형상화할까)? <small style="font-family:var(--sans);font-weight:500;font-size:13px;color:var(--muted)">(교과서 p.30~43)</small></p>
+  <b class="a">답</b><p>문학은 문자와 구술로, 갈래(서정 · 서사 · 극 · 교술)마다 다른 요소로 형상화한다. 영상은 빛 · 색상 · 구도 · 동작 · 미장센 · 몽타주 같은 시각적 요소와 대사 · 음향 효과 · 배경 음악 같은 청각적 요소를 결합해 형상화한다.</p></div>
+  <ol class="flow"><li class="f1"><a href="#f1"><span class="n">1 · 00장면</span><span class="t">형상화란</span><span class="d">보이지 않는 것을 보이게</span></a></li><li class="f2"><a href="#f2"><span class="n">2 · 01~04장면</span><span class="t">문학: 갈래별 형상화</span><span class="d">서정 · 서사 · 극 · 교술</span></a></li><li class="f3"><a href="#f3"><span class="n">3 · 05~11장면</span><span class="t">영상: 시각적 요소</span><span class="d">빛 · 색 · 숏 · 앵글 · 동작 · 미장센 · 몽타주</span></a></li><li class="f4"><a href="#f4"><span class="n">4 · 12~14장면</span><span class="t">영상: 청각적 요소 · 비교</span><span class="d">대사 · 음향 · 음악 / 문학 ↔ 영상</span></a></li></ol>
+</section>
+<section class="frame f1" id="f1"><div class="fhead"><span class="fno">1</span><span class="frange">00장면</span><span class="band">장면 탐험: 형상화란</span></div><h2>형상화란: 보이지 않는 것을 보이게</h2><p class="does">하는 일: 형상화의 뜻과 문학 · 영상의 차이</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>형상화 = 형체가 분명하지 않은 것을 구체적 · 명확한 형상으로 (특히 예술적 재창조)</li><li>웹툰: 말풍선 모양 · 음성 상징어 · 글꼴로 기분과 소리를</li><li>문학 = 문자 · 구술(언어적 형상화) / 영상 = 시각 + 청각 요소의 결합</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">00</span><span class="pl"><small>생각 불러오기 · 들어가며</small><span>형상화란</span></span></summary><ul><li>형상화 = 보이지 않는 것을 구체적·명확한 형상으로. 문학은 문자·구술로(언어적 형상화, 갈래별), 영상은 시각적 요소 + 청각적 요소의 결합으로 형상화한다.</li></ul></details></div></div></section>
+<section class="frame f2" id="f2"><div class="fhead"><span class="fno">2</span><span class="frange">01~04장면</span><span class="band">장면 탐험: 문학: 갈래별 형상화</span></div><h2>문학: 갈래별 형상화: 서정 · 서사 · 극 · 교술</h2><p class="does">하는 일: 갈래별 구성 요소가 유기적으로 어우러져 주제를 형상화</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>서정: 운율 · 함축 · 비유 · 상징 · 감각적 심상 (떨어져도 튀는 공처럼 · 나는 오늘)</li><li>서사: 배경 속 인물 · 사건 · 갈등, 서술자의 서술 방식 · 문체 (봄·봄: ‘나’의 시점 · 해학)</li><li>극: 서술자 없이 대사 · 행동, 현재화, 해설 · 지시문 (빨래)</li><li>교술: 경험 · 생각을 있는 그대로, 자유로운 형식 · 개성 (궁핍한 날의 벗)</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">01</span><span class="pl"><small>문학의 형상화 ① 서정 갈래</small><span>서정 · 튀는 공</span></span></summary><ul><li>서정 갈래: 주관적 정서를 운율 있는 함축적 언어로, 비유·상징·감각적 심상으로 형상화. 〈떨어져도 튀는 공처럼〉은 반복(운율)과 공의 비유(시각적 심상)로 ‘실패에도 탄력 있게 이겨 내자’는 주제를 드러낸다.</li></ul></details><details><summary><span class="pn">02</span><span class="pl"><small>문학의 형상화 ② 서사 갈래</small><span>서사 · 봄·봄</span></span></summary><ul><li>서사 갈래: 꾸며 낸 이야기, 배경 속 인물의 사건과 갈등, 서술자의 서술 방식·문체로 주제를 형상화. 〈봄·봄〉은 1930년대 농촌의 혼인 갈등을 ‘나’의 시점과 해학적 문체로 그려 현실을 비판하고 삶의 건강성을 보여 준다.</li></ul></details><details><summary><span class="pn">03</span><span class="pl"><small>문학의 형상화 ③ 극 갈래</small><span>극 · 빨래</span></span></summary><ul><li>극 갈래: 허구로 삶의 진실을 전하는 점은 서사와 같지만, 서술자 없이 대사·행동으로 전개되고 현재화하며, 해설과 지시문을 쓴다. 〈빨래〉는 대사·노래·행동으로 희망을 잃지 않는 이웃들을 형상화한다.</li></ul></details><details><summary><span class="pn">04</span><span class="pl"><small>문학의 형상화 ④ 교술 갈래</small><span>교술 · 궁핍한 날의 벗</span></span></summary><ul><li>교술 갈래: 경험한 사실·생각·깨달음을 있는 그대로, 자유로운 형식으로 표현해 개성을 드러내고 교훈·감동·깨달음을 준다. 〈궁핍한 날의 벗〉은 우정에 대한 생각을 꾸밈없는 문체로 진솔하게 형상화한다.</li></ul></details></div></div></section>
+<section class="frame f3" id="f3"><div class="fhead"><span class="fno">3</span><span class="frange">05~11장면</span><span class="band">장면 탐험: 영상: 시각적 요소</span></div><h2>영상: 시각적 요소: 빛 · 색 · 숏 · 앵글 · 동작 · 미장센 · 몽타주</h2><p class="does">하는 일: 보이는 요소로 분위기 · 심리 · 의미를 형상화</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>빛: 하이 키(코미디 · 뮤지컬) ↔ 로 키(범죄 · 스릴러), 남한산성의 반쪽 얼굴</li><li>색: 차가운 색(냉정 · 평온 · 정숙) ↔ 따뜻한 색(욕망 · 공격성 · 흥분)</li><li>숏 다섯 가지 · 앵글(눈높이 · 로 · 하이) · 동선 · 카메라 이동(팬 · 틸트 · 달리 · 드론 · 핸드헬드 · 크레인)</li><li>미장센(화면 안 배치) · 몽타주(숏 결합 — 모던 타임스)</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">05</span><span class="pl"><small>영상 · 시각적 요소 ① 빛</small><span>빛</span></span></summary><ul><li>빛 = 분위기. 빛(진실·안전·즐거움) ↔ 어둠(악·공포·미지의 것). 하이 키(코미디·뮤지컬) ↔ 로 키(범죄·스릴러). 관습을 뒤집는 표현도 있다: 〈남한산성〉 인조의 반은 밝고 반은 어두운 얼굴.</li></ul></details><details><summary><span class="pn">06</span><span class="pl"><small>영상 · 시각적 요소 ② 색상</small><span>색상</span></span></summary><ul><li>색상 = 강한 정서적 호소력 · 분위기. 차가운 색(냉정·평온·정숙) ↔ 따뜻한 색(욕망·공격성·흥분 상태). 〈보건 교사 안은영〉: 밝은 원색 젤리로 사랑의 감정.</li></ul></details><details><summary><span class="pn">07</span><span class="pl"><small>영상 · 시각적 요소 ③ 구도(숏)</small><span>숏 · 신 · 시퀀스</span></span></summary><ul><li>숏(끊지 않고 찍은 한 장면) → 신 → 시퀀스. 숏의 크기: 익스트림 롱(장소 정보) · 롱(상황 맥락) · 미디엄(동작 강조) · 클로즈업(심리 · 상징성) · 익스트림 클로즈업(더욱 강조). 교과서 사진은 영화 〈시민 덕희〉.</li></ul></details><details><summary><span class="pn">08</span><span class="pl"><small>영상 · 시각적 요소 ④ 구도(앵글)</small><span>앵글</span></span></summary><ul><li>앵글 = 카메라 각도. 눈높이(평범·객관적, 해석 최소) · 로 앵글(올려다봄 → 크고 강하게: 도봉순) · 하이 앵글(내려다봄 → 작고 약하게: 혼쭐난 악당).</li></ul></details><details><summary><span class="pn">09</span><span class="pl"><small>영상 · 시각적 요소 ⑤ 동작(동선)</small><span>동선</span></span></summary><ul><li>동선만으로도 느낌이 생긴다: 카메라를 향해 오는 인물(적대 → 위협, 우호 → 호감) · 곡선(우아) · 직선(강렬) · 상승(기쁨·자유) · 하강(슬픔·좌절).</li></ul></details><details><summary><span class="pn">10</span><span class="pl"><small>영상 · 시각적 요소 ⑥ 동작(카메라 이동)</small><span>카메라 이동</span></span></summary><ul><li>카메라 이동: 팬(좌우 · 광활함) · 틸트(위아래 · 자세히) · 달리 인/아웃(공간감 · 운동감) · 드론(어렵던 장면까지) · 핸드헬드(긴장감 · 역동감) · 크레인(앵글 변화 · 극적 운동감).</li></ul></details><details><summary><span class="pn">11</span><span class="pl"><small>영상 · 시각적 요소 ⑦ 미장센과 몽타주</small><span>미장센 · 몽타주</span></span></summary><ul><li>미장센 = 프레임 안 모든 시각적 요소의 배치(쾌감 · 상황 · 관계 · 전개 · 주제). 몽타주 = 숏을 떼어 붙이는 편집 → 관객이 연관 지어 해석. 〈모던 타임스〉: 시계 + 양 떼 + 지하철역 사람들 = 출근 시간, 출근하는 사람들.</li></ul></details></div></div></section>
+<section class="frame f4" id="f4"><div class="fhead"><span class="fno">4</span><span class="frange">12~14장면</span><span class="band">장면 탐험: 영상: 청각적 요소 · 비교</span></div><h2>영상: 청각적 요소 · 비교: 대사 · 음향 · 음악 / 문학 ↔ 영상</h2><p class="does">하는 일: 들리는 요소와 두 매체의 비교, 실제 촬영 사례</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>대사: 억양 · 강조 · 음성적 특질 / 음향 효과: 관습(밤길 발자국 = 공포) · 심리 · 상징 / 배경 음악: 정서 극대화</li><li>비교: 전달(간접 ↔ 이미지) · 매체(문자 ↔ 카메라) · 수용(상상력 ↔ 직관적)</li><li>〈시민 덕희〉: 핸드헬드 · 달리 · 아이 레벨 ↔ 더치 앵글 · 빛과 붉은색</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">12</span><span class="pl"><small>영상 · 청각적 요소</small><span>대사 · 음향 · 음악</span></span></summary><ul><li>청각적 요소: 대사(억양 · 강조, 계층 · 지역 · 직업의 음성적 특질) · 음향 효과(관습적 — 밤길 발자국 = 공포, 심리 · 상징) · 배경 음악(정서 극대화: 공포 현악 · 추격 빠른 템포 · 전투 오케스트라, 주제 음악 반복).</li></ul></details><details><summary><span class="pn">13</span><span class="pl"><small>비교하기 · 활동 2~4</small><span>문학 ↔ 영상 · 활동</span></span></summary><ul><li>문학(말과 글로 간접 · 문자/음성 언어 · 상상력) ↔ 영상(시각·청각 이미지 · 카메라 · 직관적). 〈낮잠〉은 소리의 결합 · 배치로, 〈시네포엠〉은 시의 이미지를 영상으로, 로맨틱 코미디는 색 · 동작 · 몽타주 · 음악의 관습으로 형상화한다.</li></ul></details><details><summary><span class="pn">14</span><span class="pl"><small>유인물 · 참고 자료(인터뷰)</small><span>〈시민 덕희〉 촬영 감독</span></span></summary><ul><li>〈시민 덕희〉: 핸드헬드(리듬 유지) · 달리 숏(초점 이동, 세트 활용) · 아이 레벨(한국 덕희) ↔ 더치 앵글 · 과감한 클로즈업 · 특수 렌즈(칭다오 재민) · 빛(시간대) · 색(푸른 형광등, 붉은 춘화루와 얼굴) · 코미디는 현장 호흡.</li></ul></details></div></div></section>
+
+<div class="two">
+  <div class="box"><h3>꼭 알 개념어</h3><dl><dt>형상화</dt><dd>형체 없는 것을 구체적 · 명확한 형상으로 나타냄 (00)</dd><dt>유기적</dt><dd>떼어 낼 수 없이 서로 밀접한 (01)</dd><dt>현재화</dt><dd>눈앞에서 일어나는 것처럼 표현 — 극 갈래 (03)</dd><dt>하이 키 / 로 키</dt><dd>밝고 그림자 없는 조명 / 어둡고 그림자 많은 조명 (05)</dd><dt>숏 · 신 · 시퀀스</dt><dd>끊지 않고 찍은 한 장면 → 같은 시공간 단위 → 큰 이야기 단위 (07)</dd><dt>로 앵글 / 하이 앵글</dt><dd>올려다봄(크고 강하게) / 내려다봄(작고 약하게) (08)</dd><dt>팬 · 틸트 · 달리</dt><dd>좌우 · 위아래 · 다가감/멀어짐 (10)</dd><dt>미장센</dt><dd>프레임 안 시각적 요소의 배치 (11)</dd><dt>몽타주</dt><dd>숏을 떼어 붙여 새 뜻을 만드는 편집 (11)</dd><dt>더치 앵글</dt><dd>수평에 맞지 않게 기울인 앵글 (14)</dd></dl></div>
+  <div class="box trap"><h3>헷갈리기 쉬운 것</h3><ol><li><span class="x">극 갈래에도 서술자가 있다</span><span class="o">극은 서술자 없이 대사와 행동으로 전개</span></li><li><span class="x">로 키 조명 = 코미디 · 뮤지컬</span><span class="o">로 키는 범죄 · 스릴러, 코미디 · 뮤지컬은 하이 키</span></li><li><span class="x">따뜻한 색은 평온 · 정숙을 암시한다</span><span class="o">평온 · 정숙은 차가운 색, 따뜻한 색은 욕망 · 공격성 · 흥분</span></li><li><span class="x">미디엄 숏은 얼굴을 크게 찍어 심리를 보여 준다</span><span class="o">그건 클로즈업. 미디엄은 허리~머리, 동작 강조</span></li><li><span class="x">눈높이 앵글은 연출가의 해석이 가장 크다</span><span class="o">가장 평범 · 객관적, 해석은 최소화</span></li><li><span class="x">팬은 위아래로 훑는 방식이다</span><span class="o">팬은 좌우, 위아래는 틸트</span></li><li><span class="x">〈시민 덕희〉의 재민은 아이 레벨로 찍었다</span><span class="o">아이 레벨은 덕희, 재민은 더치 앵글 · 과감한 클로즈업</span></li></ol></div>
+</div>
+<p class="foot">교과서 원문 · 유인물과 대조해 만든 요약이에요. 시험 답은 원문 표현으로 확인하세요. 인용 작품 이미지는 장면 탐험 화면에 있어요.</p>
+</div>
+<script>
+const btn=document.getElementById('openAll'),all=[...document.querySelectorAll('.paras details')];
+btn.addEventListener('click',()=>{const open=!all.every(d=>d.open);all.forEach(d=>d.open=open);btn.textContent=open?'장면 요약 모두 접기':'장면 요약 모두 펼치기';});
+</script>
+</body>
+</html>
