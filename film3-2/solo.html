@@ -47,7 +47,7 @@ main{min-width:0;display:flex;flex-direction:column;gap:12px}
 .qhead{display:flex;flex-direction:column;gap:2px}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--hot)}
 h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(21px,2.4vw,28px);line-height:1.35;text-wrap:balance}
-.stage{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,var(--stage-2),var(--stage));aspect-ratio:800/480;max-width:100%}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,var(--stage-2),var(--stage));aspect-ratio:800/480;max-width:100%;width:min(100%,max(480px,calc((100svh - 450px)*5/3)));align-self:center}
 .stage svg{display:block;width:100%;height:100%}
 .stage.ex{background:radial-gradient(120% 90% at 30% 20%,var(--ex-2),var(--ex))}
 .stage svg text{font-family:var(--sans)}
@@ -224,7 +224,7 @@ body.view.board-on{padding-bottom:28px}
 .tour .btn{padding:9px 16px}
 @media (prefers-reduced-motion: reduce){ .dots i.now{transform:none} }
 
-.stage{background:#efe6d2;width:min(100%,max(480px,calc((100svh - 450px)*5/3)));align-self:center}
+.stage{background:#efe6d2}
 </style>
 
 
