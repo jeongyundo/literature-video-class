@@ -174,7 +174,7 @@ body.board-on{padding-bottom:120px}
 .gate p{margin:0 0 20px;color:var(--muted);font-size:16px}
 .gate .btn{padding:15px 28px;font-size:18px;border-radius:12px}
 .gate small{display:block;margin-top:16px;color:var(--muted);font-size:13px}
-body.view #bBoard,body.view #tools,body.view #bNext,body.view #bEx,body.view #prevP,body.view #nextP{display:none!important}
+body.view #bNextP,body.view #bBoard,body.view #tools,body.view #bNext,body.view #bEx,body.view #prevP,body.view #nextP{display:none!important}
 body.view #board{pointer-events:none!important;cursor:default}
 body.view main .btn,body.view nav button,body.view .opts button,body.view summary,body.view .link{cursor:default}
 body.view.board-on{padding-bottom:28px}
@@ -184,6 +184,10 @@ body.view.board-on{padding-bottom:28px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .say-w{color:#57d9e6}:root:not([data-theme="light"]) .say-u{color:#ffb86b}}
 :root[data-theme="dark"] .say-w{color:#57d9e6}:root[data-theme="dark"] .say-u{color:#ffb86b}
 @media (prefers-reduced-motion: reduce){ .dots i.now{transform:none} }
+
+/* 왼쪽 목록 숨김: 이동은 문단 끝 '다음' 버튼과 아래 이전·다음 버튼으로 */
+.app>nav{display:none}
+@media (min-width:1121px){.app{grid-template-columns:minmax(0,1fr) 320px}}
 </style>
 
 
@@ -801,12 +805,12 @@ function ui(){const s=S(),stp=s.steps[i],L1=last(),playing=t<1,ex=mode==='ex';
   const c=$('controls');let h='';
   if(stp.ch&&!playing&&i<L1){h+=`<p class="ask" data-a="ask">${stp.ch.q}</p>`+stp.ch.o.map((o,j)=>`<button class="btn choice" type="button" data-ch="${j}" data-a="ch${j}">${o.t}</button>`).join('');}
   else if(i<L1){const nb=s.steps[i+1].btn||(i===0?'해 보기':'다음 단계');h+=`<button class="btn primary" type="button" id="bNext"><span>${playing?'바로 보기':nb} ▶</span><small>${i+1} / ${L1}단계</small></button>`;}
-  else if(!playing&&!ex&&SC[k].ex)h+=`<button class="btn ex" type="button" id="bEx">새 예시로 보기 ▸ <small>원문에 없는 예로 한 번 더</small></button>`;
+  else if(!playing){if(!ex&&k<N-1)h+=`<button class="btn primary" type="button" id="bNextP"><span>다음 문단: ${SC[k+1].nav} ▶</span><small>${k+2} / ${N}문단</small></button>`;if(!ex&&SC[k].ex)h+=`<button class="btn ex" type="button" id="bEx">새 예시로 보기 ▸ <small>원문에 없는 예로 한 번 더</small></button>`;}
   c.innerHTML=h;c.hidden=!h;
   $('tools').innerHTML=(ex?`<button class="btn" type="button" id="bBack">◂ 지문으로 돌아가기</button>`:'')+`<button class="btn" type="button" id="bAuto"${auto?' aria-pressed="true"':''}>${auto?'자동 재생 멈춤':'자동으로 보기'}</button><button class="btn" type="button" id="bPrev"${i===0?' disabled':''}>이전 단계</button><button class="btn" type="button" id="bReset">다시 보기</button>`;
   c.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{auto=false;pick(stp.ch.o[+b.dataset.ch]);});
   if($('bNext'))$('bNext').onclick=()=>{if(t<1){t=1;cancelAnimationFrame(raf);fin(false);}else step();};
-  if($('bEx'))$('bEx').onclick=enterEx;if($('bBack'))$('bBack').onclick=exitEx;
+  if($('bEx'))$('bEx').onclick=enterEx;if($('bNextP'))$('bNextP').onclick=()=>load(k+1);if($('bBack'))$('bBack').onclick=exitEx;
   $('bAuto').onclick=toggleAuto;$('bPrev').onclick=prev;$('bReset').onclick=reset;
   const showFinal=(i===L1&&t>=1)||Q.ok;
   $('final').hidden=!showFinal;$('quizBox').hidden=!showFinal;$('nextP').classList.toggle('primary',showFinal&&k<N-1&&!ex);$('finalT').textContent=s.final;$('finalN').textContent='다음 · '+s.next;
