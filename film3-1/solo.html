@@ -471,18 +471,20 @@ function cam(x,y,k=1,o={}){const c=o.c||MUK;return G(o.op??1,`<g transform="tran
 const barH=(x,y,w,h,v,c,o={})=>bx(x,y,w,h,{r:4,f:o.bg||'#e9e2d2',c:'#cfc6b4',w:1})+bx(x,y,w*cl(v),h,{r:4,f:c,c,w:1});
 /* 줄글 한 줄(왼쪽 맞춤, 손글씨 아님) */
 const say=(x,y,s,o={})=>tx(x,y,s,{z:o.z||15,c:o.c||MUK,w:o.w||700,a:o.a,m:o.m});
+/* 시험범위 아님 도장(오른쪽 위): 2026-12-10 선생님 말씀으로 시험에 안 나오는 작품 · 활동 */
+const NOX=(op=1)=>op>0?G(op,`<g transform="rotate(-6 690 42)"><rect x="596" y="18" width="188" height="48" rx="6" fill="#fff" stroke="#c0392b" stroke-width="3.5"/><text x="690" y="50" font-size="${f1(21*FS)}" text-anchor="middle" font-weight="800" fill="#c0392b">❌ 시험범위 아님</text></g>`):'';
 Object.assign(SZ,{"bg_fancam": [960, 540], "bg_plag": [960, 540], "bg_present": [960, 540], "bg_back": [960, 540], "bg_transfer": [960, 540], "bg_writer": [960, 540], "cat": [380, 420], "dipper": [319, 420], "pump": [320, 420], "splash": [466, 420], "st-ask": [149, 420], "st-laptop": [287, 400], "st-listen": [119, 409], "st-phone": [114, 420], "st-raise": [143, 420], "st-surprised": [167, 420], "st-talk": [209, 420], "st-whisper": [303, 420], "w_dogani": [265, 377], "w_lalaland": [260, 385], "w_singin": [277, 420], "w_xfiles": [412, 243], "w_sleeve": [264, 378], "w_woo": [262, 375], "w_taxi": [220, 326], "w_monalisa": [282, 420]});
 /* ---------- 3-1 수용과 생산의 윤리적 책임 (교과서 p.106~113 · 유인물 저작권 보호 활동지) — 그림은 영상 3-1_윤리적책임의 그림·조각·포스터 ---------- */
 const SENTS=[
 /* 00 스컬리 효과 */
-["(활동 1 · 《세계일보》 2022. 3. 15.) ‘스컬리 효과’라는 말이 있다. 1990년대 세계적으로 인기를 끈 미국 드라마 <엑스파일>의 여성 FBI 수사 요원 데이나 스컬리에서 나온 말이다.",
- "지나 데이비스 미디어 연구소의 2018년 4월 16일 발표 자료에 따르면, <엑스파일>을 자주 본 여자아이들이 과학, 기술, 공학, 수학 분야를 선택하게 될 확률이 그러지 않은 여자아이들보다 50퍼센트 이상 높아진다.",
- "미국에서는 어린 시절 이 드라마를 보고 자라 이 분야에서 일하는 여성들이 많다고 연구소는 분석했다.",
- "더 중요한 것은 왜 스컬리가 여자아이들의 롤 모델이 되었는가이다. 그 드라마 이전에는 여성이 그런 역할로 그려진 적이 없기 때문이다.",
- "‘그런 역할’이란 남자 주인공의 보조역이 아닌 동등한 역할이다. 남자 요원보다 더 침착하고 냉정하며 분석적이고, 액션 장면에서도 남자 요원의 보호를 받지 않고 자신의 몫을 다 해낸다.",
- "주인공 하나가 한 세대 여자아이들의 미래를 바꿨다는 것은 대단한 일이다.",
- "두 가지 교훈에 주목하자. 첫째, 힘이 없거나 소수인 사람들은 주류가 부여하는 과장되고 정형화된 모습으로 등장하기 쉽다. 주류가 만든 왜곡된 이미지는 아이들이 소비하는 과정에서 무의식적으로 내재화되고, 아이들은 자신을 그 틀에 맞추며, 그렇게 자란 아이들이 사회의 편견을 강화한다.",
- "둘째, 편견을 고치는 데도 콘텐츠가 효과적이다. 세상을 한꺼번에 뜯어고칠 수 없다면 콘텐츠에서부터 편견을 걷어 내는 것이 좋은 출발점이다."],
+["(시험범위 아님) (활동 1 · 《세계일보》 2022. 3. 15.) ‘스컬리 효과’라는 말이 있다. 1990년대 세계적으로 인기를 끈 미국 드라마 <엑스파일>의 여성 FBI 수사 요원 데이나 스컬리에서 나온 말이다.",
+ "(시험범위 아님) 지나 데이비스 미디어 연구소의 2018년 4월 16일 발표 자료에 따르면, <엑스파일>을 자주 본 여자아이들이 과학, 기술, 공학, 수학 분야를 선택하게 될 확률이 그러지 않은 여자아이들보다 50퍼센트 이상 높아진다.",
+ "(시험범위 아님) 미국에서는 어린 시절 이 드라마를 보고 자라 이 분야에서 일하는 여성들이 많다고 연구소는 분석했다.",
+ "(시험범위 아님) 더 중요한 것은 왜 스컬리가 여자아이들의 롤 모델이 되었는가이다. 그 드라마 이전에는 여성이 그런 역할로 그려진 적이 없기 때문이다.",
+ "(시험범위 아님) ‘그런 역할’이란 남자 주인공의 보조역이 아닌 동등한 역할이다. 남자 요원보다 더 침착하고 냉정하며 분석적이고, 액션 장면에서도 남자 요원의 보호를 받지 않고 자신의 몫을 다 해낸다.",
+ "(시험범위 아님) 주인공 하나가 한 세대 여자아이들의 미래를 바꿨다는 것은 대단한 일이다.",
+ "(시험범위 아님) 두 가지 교훈에 주목하자. 첫째, 힘이 없거나 소수인 사람들은 주류가 부여하는 과장되고 정형화된 모습으로 등장하기 쉽다. 주류가 만든 왜곡된 이미지는 아이들이 소비하는 과정에서 무의식적으로 내재화되고, 아이들은 자신을 그 틀에 맞추며, 그렇게 자란 아이들이 사회의 편견을 강화한다.",
+ "(시험범위 아님) 둘째, 편견을 고치는 데도 콘텐츠가 효과적이다. 세상을 한꺼번에 뜯어고칠 수 없다면 콘텐츠에서부터 편견을 걷어 내는 것이 좋은 출발점이다."],
 /* 01 영향력 */
 ["문학 작품과 영상물은 사회에 미치는 영향력이 크다.",
  "어떤 작품들은 특정한 사안이나 인물에 대한 관심을 불러일으키거나 인식의 변화를 불러오기도 한다.",
@@ -569,15 +571,14 @@ const CUT={"2-0":"그러나 문학 작품과 영상물은 / 작가나 제작자�
 const RED='#c0392b',BLU='#3f6fb0',GRN='#2E7E80';
 const SC=[
 /* 00 스컬리 효과 */
-{nav:'스컬리 효과',role:'활동 1 · 생각 열기',goal:'드라마 주인공 하나가 현실의 선택을 바꾼 ‘스컬리 효과’에서 콘텐츠의 힘과 두 가지 교훈을 찾는다.',
+{nav:'❌ 스컬리 효과',role:'❌ 시험범위 아님 · 활동 1 · 생각 열기',goal:'드라마 주인공 하나가 현실의 선택을 바꾼 ‘스컬리 효과’에서 콘텐츠의 힘과 두 가지 교훈을 찾는다.',
  easy:E([["롤 모델","본받고 싶은 사람"],["보조역","주인공을 돕는 역할"],["정형화","틀에 박힌 모습이 됨"],["내재화","남의 생각을 내 것으로 받아들임"],["주류","사회에서 힘이 센 쪽"]]),
  q:'드라마 주인공 하나가 아이들의 진로를 바꿀 수 있을까?',
  steps:[{cap:'‘스컬리 효과’라는 말이 있다. 1990년대 세계적으로 인기를 끈 미국 드라마 〈엑스파일〉의 여성 FBI 수사 요원 데이나 스컬리에서 나온 말이다.',s:[1]},
   {cap:'2018년 연구에 따르면 〈엑스파일〉을 자주 본 여자아이들은 과학·기술·공학·수학 분야를 선택할 확률이 그러지 않은 아이들보다 50퍼센트 이상 높아졌다.',btn:'50퍼센트 이상',d:2.8,s:[2,3]},
-  {cap:'왜 롤 모델이 되었을까? 남자 주인공의 보조역이 아닌 동등한 역할 — 더 침착하고 냉정하며 분석적이고, 액션에서도 보호받지 않고 제 몫을 다 한다. 그 전엔 여성이 그렇게 그려진 적이 없었다.',btn:'왜 스컬리였나',d:3,s:[4,5,6],
-   ch:{q:'스컬리가 롤 모델이 된 까닭은?',key:'why',o:[{t:'보조역이 아닌 동등한 역할로 처음 그려져서',v:1,fb:'맞아. 이어서 보자.'},{t:'가장 예쁜 배우가 연기해서',v:0,ok:false,fb:'기사는 ‘그런 역할’ — 보조역이 아닌 동등한 역할을 이유로 들어(④⑤).'}]}},
+  {cap:'왜 롤 모델이 되었을까? 남자 주인공의 보조역이 아닌 동등한 역할 — 더 침착하고 냉정하며 분석적이고, 액션에서도 보호받지 않고 제 몫을 다 한다. 그 전엔 여성이 그렇게 그려진 적이 없었다.',btn:'왜 스컬리였나',d:3,s:[4,5,6]},
   {cap:'교훈 둘. ① 소수는 주류가 만든 과장되고 정형화된 모습으로 나오기 쉽고, 그 이미지를 받아들인 아이들이 편견을 강화한다. ② 편견을 고치는 데도 콘텐츠가 효과적이다 — 콘텐츠에서부터 편견을 걷어 내자.',btn:'두 가지 교훈',d:3.2,s:[7,8]}],
- draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3),oc=OUT(p,3);let s=flat(BGC[0])+head('스컬리 효과',RED);
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2),d=IN(p,3),oc=OUT(p,3);let s=flat(BGC[0])+head('스컬리 효과',RED)+NOX();
   s+=G(a*oc,win('w_xfiles',60,70,300,177,{cap:'미국 드라마 〈엑스파일〉(1990년대)'})+G(IN(p,0,.3),box(220,330,300,['여성 FBI 수사 요원'],{t:'데이나 스컬리',tc:RED,z:17})));
   if(b>0&&oc>0){const v=ease(sub(p(1),.1,.9));s+=G(b*oc,box(580,95,330,['과학 · 기술 · 공학 · 수학 분야 선택 확률'],{z:14,c:CREAM})
     +tx(430,170,'안 본 아이',{z:14,c:MUK,w:700})+barH(520,154,200,24,.5,'#9a9184')+tx(430,220,'자주 본 아이',{z:14,c:MUK,w:700})+barH(520,204,200,24,L(.5,.76,v),RED)
@@ -587,7 +588,6 @@ const SC=[
     +G(IN(p,3,.35),box(580,190,330,['편견을 고치는 데도 콘텐츠가 효과적','보조역을 벗어난 주체적 주인공'],{t:'교훈 ②',tc:GRN,z:15,st:GRN,sw:2}))
     +G(IN(p,3,.65),kw(400,380,'콘텐츠에서부터 편견을 걷어 내자',1,{z:22})));
   return s;},
- quiz:{q:'기사에서 〈엑스파일〉을 자주 본 여자아이들에 대해 말한 것은?',o:[{t:'과학 · 기술 · 공학 · 수학 분야 선택 확률이 50퍼센트 이상 높아진다',ok:1,fb:'맞아(②). ‘50퍼센트 이상’까지 정확히!'},{t:'모두 FBI 수사 요원이 되었다',fb:'과장이야. 과학 · 기술 · 공학 · 수학 분야 선택 확률이 높아졌다는 거야(②).'}]},
  final:'스컬리 효과: 〈엑스파일〉의 〈엑스파일〉을 자주 본 여자아이들은 STEM 선택 확률이 50퍼센트 이상 높아졌다. 보조역이 아닌 동등한 역할로 처음 그려졌기 때문. 교훈: 콘텐츠는 편견을 강화하기도, 고치기도 한다.',next:'실제 사회를 바꾼 작품들도 있을까?'},
 
 /* 01 영향력 */
@@ -854,7 +854,7 @@ function ui(){const s=S(),stp=s.steps[i],L1=last(),playing=t<1,ex=mode==='ex';
   if($('bEx'))$('bEx').onclick=enterEx;if($('bNextP'))$('bNextP').onclick=()=>load(k+1);if($('bBack'))$('bBack').onclick=exitEx;
   $('bAuto').onclick=toggleAuto;$('bPrev').onclick=prev;$('bReset').onclick=reset;
   const showFinal=(i===L1&&t>=1)||Q.ok;
-  $('final').hidden=!showFinal;$('quizBox').hidden=!showFinal;$('nextP').classList.toggle('primary',showFinal&&k<N-1&&!ex);$('finalT').textContent=s.final;$('finalN').textContent='다음 · '+s.next;
+  $('final').hidden=!showFinal;$('quizBox').hidden=!showFinal||!s.quiz;$('nextP').classList.toggle('primary',showFinal&&k<N-1&&!ex);$('finalT').textContent=s.final;$('finalN').textContent='다음 · '+s.next;
   $('src').innerHTML=srcHTML();$('full').hidden=ex;$('full').textContent=full?'이 단계의 문장만 보기':'장면 전체 읽기';
   $('ezH').textContent=ex?'지문과 이어 보기':'쉬운 문장';$('ez').innerHTML=ezHTML();
   $('ez').querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{const key=b.dataset.cut;cutOpen.has(key)?cutOpen.delete(key):cutOpen.add(key);ui();});
@@ -862,7 +862,7 @@ function ui(){const s=S(),stp=s.steps[i],L1=last(),playing=t<1,ex=mode==='ex';
   $('prevP').disabled=k===0;$('nextP').disabled=k===N-1;
   board.draw();sync.changed();}
 
-function quiz(){const z=S().quiz,box=$('qopts'),pk=$('picked');$('qq').textContent=z.q;
+function quiz(){const z=S().quiz;if(!z)return;const box=$('qopts'),pk=$('picked');$('qq').textContent=z.q;
   const fb=$('qfb');fb.textContent=Q.msg||'';fb.className='fb '+(Q.msg?(Q.ok?'good':'bad'):'');
   pk.hidden=true;
   box.innerHTML=z.o.map((o,j)=>`<button type="button" data-o="${j}" data-a="qo${j}" class="${Q.sel===j?(o.ok?'right':'wrong'):''}">${o.t}</button>`).join('');
@@ -1000,7 +1000,7 @@ function soloUI(){const ex=mode==='ex',atEnd=i===last()&&t>=1;
   const R=$('reread'),showR=!ex&&atEnd;
   R.hidden=!showR;if(showR&&R.dataset.k!==String(k))fillReread();
   $('rrDone').hidden=rr.has(k);
-  if(!ex)$('quizBox').hidden=!(showR&&rr.has(k));
+  if(!ex)$('quizBox').hidden=!(showR&&rr.has(k))||!S().quiz;
   $('nextP').classList.toggle('primary',!ex&&solved.has(k)&&k<N-1);
   const step=solved.has(k)?3:!atEnd?0:rr.has(k)?2:1;
   $('route').hidden=ex;$('route').querySelectorAll('li').forEach((li,j)=>li.className=j<step?'past':j===step?'now':'');
