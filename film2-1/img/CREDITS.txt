@@ -1,0 +1,30 @@
+그림: 영상 작업(ChatGPT 그림, 수업용)에서 가져옴
+w_s* · k-*: 『문학과 영상』 교과서 52~62쪽에 실린 영화 〈콩나물〉 장면 사진(교육용 인용, 저작권은 각 권리자)
+# 2-1 받은 재료 출처 (2026-12-08)
+
+## 포스터 (교육용 인용, 저작권은 각 권리자 · 수업용 비공개만)
+P_오즈의마법사_포스터.jpg | 〈오즈의 마법사〉(1939) | 퍼블릭 도메인 | https://en.wikipedia.org/wiki/File:Wizard_of_oz_movie_poster.jpg
+P_우리들_포스터.jpg | 〈우리들〉(2016, 윤가은) | 영어 위키백과 공정 이용 파일 | https://en.wikipedia.org/wiki/File:The_World_of_Us_-_우리들.jpg
+P_우리집_포스터.jpg | 〈우리집〉(2019, 윤가은) | 영어 위키백과 공정 이용 파일 | https://en.wikipedia.org/wiki/File:The_House_of_Us.jpg
+P_콩나물_포스터.jpg | 〈콩나물〉(2013, 윤가은) | 한국어 위키백과 공정 이용 파일 | https://ko.wikipedia.org/wiki/파일:콩나물_포스터.jpg
+
+## 책 표지 (교육용 인용, 저작권은 각 출판사 · 알라딘 상품 이미지)
+B_why마술과학_표지.jpg | 《Why? 마술과학》(파피루스 글, 이준희 그림, 예림당) | https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=189798977
+B_구의증명_표지.jpg | 《구의 증명》(최진영, 은행나무, 2023) | https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=315614621
+B_단한사람_표지.jpg | 《단 한 사람》(최진영, 한겨레출판, 2023) | https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=328270183
+
+## 실제 사진 (위키미디어 공용) — 파일 | 원본 | 만든 이 | 이용 허락 | 주소
+W_콩나물.jpg | Kongnamul (soybean sprout) 2.jpg | Hyeon-Jeong Suk | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3AKongnamul_%28soybean_sprout%29_2.jpg
+W_해바라기.jpg | Sunflowers helianthus annuus.jpg | Bruce Fritz, U.S. Department of Agriculture | Public domain | https://commons.wikimedia.org/wiki/File%3ASunflowers_helianthus_annuus.jpg
+W_홍시.jpg | Hongsi (Ripening persimmon of korea) 20201104 001.jpg | Mobius6 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHongsi_%28Ripening_persimmon_of_korea%29_20201104_001.jpg
+W_소금쟁이.jpg | Water strider (Gerridae sp.) Makiling.jpg | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AWater_strider_%28Gerridae_sp.%29_Makiling.jpg
+W_요트.jpg | Sebastien Josse (10).jpg | Eric HOUDAS | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3ASebastien_Josse_%2810%29.jpg
+W_등교거부시위.jpg | Give the earth a rest sign, School strikes for climate - Fridays For Future in Milan, Italy - 24 May, 2019-05-24.jpg | Mænsard vokser | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AGive_the_earth_a_rest_sign%2C_School_strikes_for_climate_-_Fridays_For_Future_in_Milan%2C_Italy_-_24_May%2C_2019-05-24.jpg
+W_바리공주_무신도.jpg | Spirit of a Noble Woman (Probably Princess Pari) and Attendant LACMA M.2000.15.11.jpg | anonymous | Public domain | https://commons.wikimedia.org/wiki/File%3ASpirit_of_a_Noble_Woman_%28Probably_Princess_Pari%29_and_Attendant_LACMA_M.2000.15.11.jpg
+※ W_요트: Gitana 16(나중에 Malizia II가 된 배). 화면에는 '태양광 요트'로만 씀.
+※ W_바리공주_무신도: LACMA 소장 〈Spirit of a Noble Woman (Probably Princess Pari) and Attendant〉(조선 19세기).
+
+## 공공기관 자료 캡처 (95번 사기 문구 장면)
+F_금감원_소비자경보2023-7_제목.png · F_금감원_소비자경보2023-7_고수익보장.png | 금융감독원 보도참고(2023. 3. 9.) 「'가상자산 투자'를 권하는 불법 유사수신 등에 유의하세요!」 소비자경보 2023-7호, 1쪽 제목 · 유의사항 ③ 부분만 자름(담당자 이름 · 전화번호 줄은 뺌) | 받은 사본: https://www.samsungfire.com/download/consumer/ca_d26.pdf (원문 금융감독원 fss.or.kr 보도자료)
+
+## 영상 — ../../유튜브_클립/구간표.md

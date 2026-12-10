@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>콩나물 — 문학과 영상의 해석과 비평 큰 틀 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+/* 한 장짜리 정리: 위에 글 전체 지도(질문 → 네 덩어리 → 답), 아래로 덩어리마다 요약·문단·개념어·헷갈리는 것. 줄서기 수업 페이지와 같은 색·글꼴 */
+:root{
+  --bg:#eceff6; --surface:#ffffff; --ink:#141a2d; --muted:#596181; --line:#d6dbe8; --chip:#e2e7f3;
+  --accent:#2a61d6; --hot:#c95f17; --ok:#12805a; --bad:#bf3a31; --f1:#4f5a7a;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Nanum Myeongjo","AppleMyungjo",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48; --chip:#1c2540;
+  --accent:#6ea4ff; --hot:#ff9a3c; --ok:#3fcf92; --bad:#ff6f61; --f1:#a9b3d3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48; --chip:#1c2540;
+  --accent:#6ea4ff; --hot:#ff9a3c; --ok:#3fcf92; --bad:#ff6f61; --f1:#a9b3d3; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;
+  padding:28px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--hot)}
+h1{margin:4px 0 6px;font-family:var(--serif);font-weight:800;font-size:clamp(26px,4.6vw,36px);line-height:1.3;text-wrap:balance}
+h2{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(22px,3.6vw,27px);line-height:1.35;text-wrap:balance}
+h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.lead{margin:0;color:var(--muted)}
+.top-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.top-act button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.top-act button:hover{border-color:var(--muted)}
+
+/* 글 전체 지도 */
+.whole{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.qa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}
+.qa b{justify-self:start;font-size:13px;font-weight:700;letter-spacing:.04em;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.whole h3{margin:0}
+.qa .q{background:var(--chip);color:var(--ink)}
+.qa .a{background:var(--hot);color:var(--surface)}
+.qa p{margin:0;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.flow li{position:relative}
+.flow a{display:flex;flex-direction:column;gap:4px;height:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:var(--bg)}
+.flow a:hover{border-color:var(--c)}
+.flow .n{font-family:var(--mono);font-size:12px;color:var(--c)}
+.flow .t{font-weight:700;font-size:15px;line-height:1.4}
+.flow .d{font-size:13px;color:var(--muted);line-height:1.5}
+.flow li+li::before{content:"→";position:absolute;left:-10px;top:50%;transform:translate(-50%,-50%);color:var(--muted);font-size:14px}
+.f1{--c:var(--f1)} .f2{--c:var(--accent)} .f3,.f4{--c:var(--hot)}
+
+/* 덩어리 */
+.frame{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.fhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.fno{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--surface);background:var(--c);border-radius:8px;padding:2px 9px}
+.frange{font-size:14px;font-weight:600;color:var(--c)}
+.band{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.does{margin:0;font-size:15px;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sum ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.sum li{position:relative;padding-left:16px;font-size:16.5px;font-weight:500}
+.sum li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.paras{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.paras details{border-bottom:1px solid var(--line)}
+.paras summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:10px;align-items:baseline;padding:10px 2px}
+.paras summary::-webkit-details-marker{display:none}
+.paras summary::after{content:"＋";color:var(--muted);font-size:14px;text-align:right}
+.paras details[open] summary::after{content:"－"}
+.pn{font-family:var(--mono);font-size:13px;color:var(--c);font-variant-numeric:tabular-nums}
+.pl{display:flex;flex-direction:column;gap:1px}
+.pl small{font-size:12px;font-weight:600;color:var(--muted)}
+.pl span{font-size:15.5px;font-weight:600;line-height:1.5}
+.paras ul{margin:0 0 12px 44px;padding:10px 14px;list-style:none;border-radius:10px;background:var(--bg);font-size:15px;display:flex;flex-direction:column;gap:3px}
+.paras ul li::before{content:"· ";color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+dl{margin:0;display:flex;flex-direction:column;gap:9px}
+dt{font-weight:700;font-size:15px}
+dd{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.trap ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.trap li{display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.55}
+.trap .x{color:var(--muted)}
+.trap .o{color:var(--ok);font-weight:600}
+.trap .x::before{content:"✕";color:var(--bad);font-weight:700;margin-right:6px}
+.trap .o::before{content:"○";font-weight:700;margin-right:6px}
+
+/* 끝 정리 */
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.steps b{font-size:13px;font-weight:700;color:var(--surface);background:var(--hot);border-radius:8px;padding:2px 9px;white-space:nowrap}
+.steps .side b{background:var(--accent)}
+.steps p{margin:0;font-size:15.5px}
+.steps em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:4px}
+.order{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px;font-size:15.5px}
+.order li::marker{font-family:var(--mono);color:var(--hot)}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:720px){
+  .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .qa{grid-template-columns:minmax(0,1fr);gap:6px}
+  .qa p+b{margin-top:8px}
+  .steps li{grid-template-columns:minmax(0,1fr)}
+  .steps b{justify-self:start}
+  .flow li+li::before{display:none}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .paras ul{margin-left:0}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+/* 문제 ↔ 해결 짝 · 수치 표 · 덩어리 셋 */
+.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pairs .cm{border-left-color:var(--ok)}
+.nums{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.nums th,.nums td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.nums th{font-size:13px;color:var(--muted);font-weight:700}
+.nums td:first-child{font-family:var(--mono);font-weight:500;white-space:nowrap;color:var(--hot)}
+.nums td:last-child{white-space:nowrap;color:var(--muted);font-size:13px}
+.kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;line-height:1.55}
+.kv dt{font-weight:700;color:var(--muted);font-size:13.5px;padding-top:1px}
+.kv dd{margin:0}
+@media (max-width:720px){.flow{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr);gap:2px}.kv dd{margin-bottom:8px}.nums{font-size:14px}.nums th,.nums td{padding:7px 5px}.nums td:first-child{white-space:normal;min-width:4.5em}}
+.pairs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pairs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;font-size:15px;line-height:1.5}
+.pairs .cm{padding:8px 12px;border-radius:10px;background:var(--chip);border-left:4px solid var(--accent)}
+.pairs .cf{padding:8px 12px;border-radius:10px;background:var(--chip);border-left:4px solid var(--hot);font-weight:600}
+.pairs i{font-style:normal;color:var(--muted)}
+.pairs em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:4px}
+.pairs .hd span{background:none;border:0;padding:0 12px;font-size:13px;font-weight:700;color:var(--muted)}
+@media (max-width:720px){.pairs li{grid-template-columns:minmax(0,1fr)}.pairs i{display:none}.pairs .hd{display:none}}
+.flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:720px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">문학과 영상 2-1 · 윤가은 〈콩나물〉 · 영화의 표현 방법 · 비평문 · 15장면</div>
+  <h1>콩나물 — 문학과 영상의 해석과 비평 · 큰 틀 정리</h1>
+  <p class="lead">단원을 네 덩어리로 나눠서 정리했어요. 장면 줄을 누르면 요약이 열려요.</p>
+  <div class="top-act"><button type="button" id="openAll">장면 요약 모두 펼치기</button></div>
+</header>
+<section class="whole" aria-label="단원 전체 지도">
+  <h3>단원 전체를 한 번에</h3>
+  <div class="qa"><b class="q">질문</b><p>영화 〈콩나물〉은 어떤 방법으로 일곱 살 보리의 모험과 성장을 보여 줄까? <small style="font-family:var(--sans);font-weight:500;font-size:13px;color:var(--muted)">(교과서 p.49~62 · 72 · 74~76)</small></p>
+  <b class="a">답</b><p>집을 나가 동네를 돌고 돌아오는 여로형 구조로 보리의 모험과 성장을 보여 준다. 보이스 오버 · 인서트 · 눈높이 촬영 · 필터 · 배경 음악처럼 시각과 청각을 함께 쓰는 복합 양식의 특성을 살려 어린이의 시선으로 가족과 세상을 그린다.</p></div>
+  <ol class="flow"><li class="f1"><a href="#f1"><span class="n">1 · 00~04장면</span><span class="t">S#1 집</span><span class="d">소리로 시작해 모자로 끝난다</span></a></li><li class="f2"><a href="#f2"><span class="n">2 · 05~07장면</span><span class="t">S#2~14 길 위</span><span class="d">응원하는 사람, 막는 사람</span></a></li><li class="f3"><a href="#f3"><span class="n">3 · 08~09장면</span><span class="t">S#15~17 돌아오다</span><span class="d">콩나물 대신 해바라기</span></a></li><li class="f4"><a href="#f4"><span class="n">4 · 10~14장면</span><span class="t">정리: 소재 · 구조 · 비평</span><span class="d">외울 짝을 한 번에</span></a></li></ol>
+</section>
+<section class="frame f1" id="f1"><div class="fhead"><span class="fno">1</span><span class="frange">00~04장면</span><span class="band">장면 탐험: S#1 집</span></div><h2>S#1 집: 소리로 시작해 모자로 끝난다</h2><p class="does">하는 일: 작품 소개와 S#1의 표현 방법</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>단편 · 극 · 독립 영화 / 일상적 · 감성적 · 환상적 / 어린이의 시선 + 모험을 통한 성장</li><li>검은 화면 + 소리 = 보이스 오버 → 상상 · 집중도 · 호기심</li><li>어른 얼굴 없이 보리만 = 어린아이 초점화</li><li>밀짚모자 인서트 → 중요한 소재 암시, 설레는 음악 → 길 떠나는 마음</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">00</span><span class="pl"><small>작품 소개 · 유인물 핵심 정리</small><span>〈콩나물〉 한눈에</span></span></summary><ul><li>〈콩나물〉(윤가은, 2013): 단편 · 극 · 독립 영화 / 일상적 · 감성적 · 환상적. 주제 = 어린이의 시선으로 본 가족과 세상 + 공동체 속 모험을 통한 어린이의 성장. 특징 = 어린이 눈높이 카메라, 담백한 연출, 일상 속 환상적 장면.</li></ul></details><details><summary><span class="pn">01</span><span class="pl"><small>S#1 · 보이스 오버</small><span>검은 화면, 소리만</span></span></summary><ul><li>S#1 검은 화면 + 효과음 · 대화 소리 = 보이스 오버(모습 없이 목소리만). 효과: 소리만으로 인물의 태도와 상황을 상상하게 하여 집중도와 호기심을 높임.</li></ul></details><details><summary><span class="pn">02</span><span class="pl"><small>S#1 · 어린아이 초점화</small><span>보리만 보여 준다</span></span></summary><ul><li>S#1에서 말하는 어른들의 얼굴은 안 보이고, 소리 나는 쪽으로 고개를 돌리는 보리만 보인다 = 어린아이 초점화. 영화가 어린아이의 시선에 초점을 두고 전개됨을 알려 준다.</li></ul></details><details><summary><span class="pn">03</span><span class="pl"><small>S#1 · 보리와 엄마</small><span>“엄마, 나 할 수 있어!”</span></span></summary><ul><li>보리 = 어리지만 자존감이 높고 고집이 있음, 두려움이 적고 붙임성이 있음 → 엄마 몰래 집을 나섬. 엄마 = 보리를 어리다고 여겨 콩나물을 키우듯 꽁꽁 싸매고 보호하려고만 함.</li></ul></details><details><summary><span class="pn">04</span><span class="pl"><small>S#1 끝 · 인서트와 보이스 오버</small><span>바닥의 밀짚모자</span></span></summary><ul><li>S#1 끝: 화면 = 방바닥의 밀짚모자(인서트) → 앞으로 중요한 소재임을 암시. 소리 = 엄마와 보리의 말(보이스 오버) → 관객이 모자에 집중. 아기자기하고 설레는 음악 → 길을 떠나는 보리의 마음.</li></ul></details></div></div></section>
+<section class="frame f2" id="f2"><div class="fhead"><span class="fno">2</span><span class="frange">05~07장면</span><span class="band">장면 탐험: S#2~14 길 위</span></div><h2>S#2~14 길 위: 응원하는 사람, 막는 사람</h2><p class="does">하는 일: 길에서 만난 사람들과 환상적인 장면</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>임신부: 응원 · 격려 / 공사장 인부: 규범 · 안전 — 둘 다 공동체의 일원</li><li>S#2부터 보리의 눈높이 촬영 → 아이의 시각</li><li>S#12~14 흐릿한 필터 → 환상 · 과거 느낌, 할아버지 = 조력자</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">05</span><span class="pl"><small>S#2~3 · 길에서 만난 사람들</small><span>응원하는 이웃, 막는 이웃</span></span></summary><ul><li>임신부 = 모험을 응원 · 격려하는 공동체의 일원(다정 · 따뜻). 공사장 인부 = 사회 규범과 안전을 강조하는 공동체의 일원(엄격 · 단호). S#2부터 보리의 눈높이로 촬영 → 어린아이의 시각으로 보게 함.</li></ul></details><details><summary><span class="pn">06</span><span class="pl"><small>S#4 · 중략 줄거리</small><span>고난의 연속</span></span></summary><ul><li>S#4: 큰 개 → 임신부에게 받은 빵을 던져 주고 스스로 빠져나감. 중략: 가게에 콩나물 없음 → 빨래를 주워 주다 채소 트럭을 놓침 → 놀이터에서 울음 · 할머니가 무릎 치료 → 실수로 막걸리를 마심.</li></ul></details><details><summary><span class="pn">07</span><span class="pl"><small>S#12~14 · 필터 촬영</small><span>밀짚모자 할아버지</span></span></summary><ul><li>S#12~14: 방의 밀짚모자와 비슷한 모자를 쓴 할아버지를 따라감 → 흐릿한 필터 촬영 = 환상이나 과거 같은 느낌. 할아버지 = 아이의 모험을 응원 · 격려하는 조력자(푸근 · 친절).</li></ul></details></div></div></section>
+<section class="frame f3" id="f3"><div class="fhead"><span class="fno">3</span><span class="frange">08~09장면</span><span class="band">장면 탐험: S#15~17 돌아오다</span></div><h2>S#15~17 돌아오다: 콩나물 대신 해바라기</h2><p class="does">하는 일: 여정의 마무리와 결말</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>S#15 석양 + 잔잔한 음악 → 여정이 마무리되어 감</li><li>S#16 인서트 몽타주 → 낮의 여정을 압축해 되짚음 + 시간의 경과</li><li>S#17 제사상에 해바라기 한 송이, 사진 속 할아버지가 해바라기 집 할아버지와 닮음</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">08</span><span class="pl"><small>S#15~16 · 음악과 인서트 몽타주</small><span>노을과 채소 가게</span></span></summary><ul><li>S#15: 석양 + 잔잔하고 서정적인 음악 → 여정이 마무리되어 감. S#16: 채소 가게에 왔지만 살 것을 잊음 → 인서트 몽타주로 낮 동안의 여정을 압축해 되짚고 시간의 경과를 드러냄.</li></ul></details><details><summary><span class="pn">09</span><span class="pl"><small>S#17 · 결말</small><span>제사상 위의 해바라기</span></span></summary><ul><li>S#17: 제사상에 콩나물은 없고, 보리가 가져온 해바라기 한 송이(할아버지가 좋아하시던 꽃)가 놓임. 보리는 해바라기 집 할아버지와 닮아 보이는 영정 사진 속 할아버지를 한동안 쳐다본다.</li></ul></details></div></div></section>
+<section class="frame f4" id="f4"><div class="fhead"><span class="fno">4</span><span class="frange">10~14장면</span><span class="band">장면 탐험: 정리: 소재 · 구조 · 비평</span></div><h2>정리: 소재 · 구조 · 비평: 외울 짝을 한 번에</h2><p class="does">하는 일: 대조 소재 · 여로형 구조 · 영화의 특성 · 비평문 · 매체</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>콩나물(해를 가림 → 보호, 엄마) ↔ 해바라기(해를 봄 → 응원 · 격려, 할아버지)</li><li>여로형 구조: 발단 → 전개 → 절정 → 하강 → 대단원</li><li>영화 = 시각 + 청각의 복합 양식 / 소설 = 문자 중심의 단일 양식</li><li>비평문 = 주체적 해석 · 평가 + 타당한 근거 / 영화관은 몰입, 온라인은 댓글 · 추천</li><li>❌ 시험범위 아님 — 〈썸머의 마술 과학〉 본문과 관련 활동(p.63~71 · 73, 활동 3의 소설 칸)</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">10</span><span class="pl"><small>유인물 · 대조적인 소재</small><span>콩나물 ↔ 해바라기</span></span></summary><ul><li>콩나물: 집을 나서는 계기 · 해를 가려야 잘 자람 → 아이를 보호하며 키우는 태도(엄마). 해바라기: 집으로 가지고 들어옴 · 해를 보아야 잘 자람 → 모험을 응원 · 격려하는 태도(할아버지).</li></ul></details><details><summary><span class="pn">11</span><span class="pl"><small>p.76 · 유인물 작품의 구성</small><span>여로형 구조</span></span></summary><ul><li>여로형 구조 = 머물던 곳을 떠나 여행하는 과정이 중심 → 보리의 모험과 성장. 발단(몰래 집을 나섬) → 전개(임신부 · 인부 · 젊은 여자) → 절정(밀짚모자 할아버지) → 하강(채소 가게, 살 것을 잊음) → 대단원(사진 속 할아버지).</li></ul></details><details><summary><span class="pn">12</span><span class="pl"><small>활동 1 · 3 · 양식의 특성</small><span>영화의 방법 총정리</span></span></summary><ul><li>영화 = 시각 + 청각의 복합 양식(소설 = 문자 중심의 단일 양식). S#1 보이스 오버 · 초점화 · 밀짚모자 인서트 · 설레는 음악 / S#2~ 눈높이 촬영 / S#12~14 흐릿한 필터 / S#15 잔잔한 음악 / S#16 인서트 몽타주.</li></ul></details><details><summary><span class="pn">13</span><span class="pl"><small>활동 5 · 비평문의 요소</small><span>비평문의 평가와 근거</span></span></summary><ul><li>비평문 = 근거를 들어 가치를 평가한 글. 학생의 평가: 훌륭한 영화. 근거 ① 짧지만 짜임새 있는 여로형 구조(〈바리데기〉 연상) ② 시각 · 청각 요소의 적절한 활용(올려다보는 촬영 · 필터 · 음악). 주체적 해석 + 타당한 근거 → 설득력.</li></ul></details><details><summary><span class="pn">14</span><span class="pl"><small>활동 4 · 매체에 따른 공유</small><span>영화관 vs 온라인</span></span></summary><ul><li>영화관: 큰 화면 · 입체적 음향 → 몰입. 온라인 동영상 플랫폼: 댓글로 감상 나누기 · 다른 작품 추천. → 같은 작품도 전달 매체에 따라 공유의 특성과 효과가 달라진다.</li></ul></details></div></div></section>
+
+<div class="two">
+  <div class="box"><h3>꼭 알 개념어</h3><dl><dt>보이스 오버</dt><dd>인물의 모습 없이 목소리만 들리게 하는 방법 (01)</dd><dt>어린아이 초점화</dt><dd>상황을 어린아이의 시선에 맞춰 보여 주는 것 (02)</dd><dt>인서트</dt><dd>특정한 상황이나 동작을 강조하려고 끼워 넣은 화면 — S#1 밀짚모자 (04)</dd><dt>조력자</dt><dd>도와주는 인물 — 밀짚모자 할아버지 (07)</dd><dt>인서트 몽타주</dt><dd>짧은 인서트를 이어 붙인 것 — S#16, 여정 되짚기 · 시간의 경과 (08)</dd><dt>여로형 구조</dt><dd>머물던 곳을 떠나 여행하는 과정이 중심인 구조 (11)</dd><dt>복합 양식</dt><dd>시각 · 청각 요소를 함께 쓰는 것 — 영화 (12)</dd><dt>단일 양식</dt><dd>주로 문자를 중심으로 하는 것 — 소설 (12)</dd><dt>비평문</dt><dd>가치를 논리적 근거와 함께 평가한 글 (13)</dd></dl></div>
+  <div class="box trap"><h3>헷갈리기 쉬운 것</h3><ol><li><span class="x">S#1의 밀짚모자 인서트는 시간의 경과를 드러낸다</span><span class="o">중요한 소재임을 암시. 시간의 경과는 S#16 인서트 몽타주</span></li><li><span class="x">해바라기는 아이를 보호하며 키우는 태도와 이어진다</span><span class="o">보호는 콩나물(해를 가림), 해바라기(해를 봄)는 응원 · 격려</span></li><li><span class="x">공사장 인부는 보리의 모험을 응원한다</span><span class="o">응원 · 격려는 임신부, 인부는 규범과 안전을 강조</span></li><li><span class="x">설레는 음악은 S#15에 쓰였다</span><span class="o">설레는 음악은 S#1, S#15는 잔잔하고 서정적인 음악</span></li><li><span class="x">흐릿한 필터는 S#16 채소 가게 장면에 쓰였다</span><span class="o">S#12~14, 할아버지를 만나는 장면</span></li><li><span class="x">보리는 결국 콩나물을 사서 제사상에 올렸다</span><span class="o">콩나물은 없고 해바라기 한 송이가 놓임</span></li><li><span class="x">영화는 단일 양식이다</span><span class="o">영화는 시각 + 청각의 복합 양식, 소설이 문자 중심의 단일 양식</span></li></ol></div>
+</div>
+<p class="foot">교과서 원문 · 유인물과 대조해 만든 요약이에요. 시험 답은 원문 표현으로 확인하세요. 인용 작품 이미지는 장면 탐험 화면에 있어요.</p>
+</div>
+<script>
+const btn=document.getElementById('openAll'),all=[...document.querySelectorAll('.paras details')];
+btn.addEventListener('click',()=>{const open=!all.every(d=>d.open);all.forEach(d=>d.open=open);btn.textContent=open?'장면 요약 모두 접기':'장면 요약 모두 펼치기';});
+</script>
+</body>
+</html>

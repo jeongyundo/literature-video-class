@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콩나물 — 문학과 영상의 해석과 비평 혼자 읽기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap">
+<style>
+/* Layout: 장면 목록 | 밤 공원 무대(질문·그림·자막·조작) | 쉬운 문장·원문·낱말. 좁으면 목록이 위로, 자료가 아래로 내려간다. */
+:root{
+  --bg:#eceff6; --surface:#ffffff; --ink:#141a2d; --muted:#596181; --line:#d6dbe8;
+  --accent:#2a61d6; --accent-ink:#ffffff; --hot:#c95f17; --meta:#6a4bd0; --ok:#12805a; --bad:#bf3a31;
+  --mark:#ffe1c2; --chip:#e2e7f3; --stage:#090e21; --stage-2:#141c3c;
+  --ex:#150b29; --ex-2:#2c1852; --exb:#7a4fd6;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Nanum Myeongjo","AppleMyungjo",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48;
+  --accent:#6ea4ff; --accent-ink:#0a0e1b; --hot:#ff9a3c; --meta:#b28cff; --ok:#3fcf92; --bad:#ff6f61;
+  --mark:#4c3217; --chip:#1c2540; --stage:#060a18; --stage-2:#111934; --ex:#100720; --ex-2:#26144a; --exb:#b892ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48;
+  --accent:#6ea4ff; --accent-ink:#0a0e1b; --hot:#ff9a3c; --meta:#b28cff; --ok:#3fcf92; --bad:#ff6f61;
+  --mark:#4c3217; --chip:#1c2540; --stage:#060a18; --stage-2:#111934; --ex:#100720; --ex-2:#26144a; --exb:#b892ff; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{max-width:1440px;margin:0 auto 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:800;font-size:24px;letter-spacing:-.01em}
+.brand small{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--muted);margin-left:10px;letter-spacing:0}
+.count{font-family:var(--mono);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.app{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:184px minmax(0,1fr) 320px;gap:18px;align-items:start}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav button{width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;display:flex;gap:10px;align-items:baseline;color:var(--muted)}
+nav button .n{font-family:var(--mono);font-size:12px;width:20px;font-variant-numeric:tabular-nums}
+nav button:hover{background:var(--chip);color:var(--ink)}
+nav button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+nav button.done .n::after{content:"✓";margin-left:2px;color:var(--ok)}
+nav button[aria-current="true"].done .n::after{color:inherit}
+main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.qhead{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--hot)}
+h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(21px,2.4vw,28px);line-height:1.35;text-wrap:balance}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,var(--stage-2),var(--stage));aspect-ratio:800/480;max-width:100%;width:min(100%,max(480px,calc((100svh - 370px)*5/3)));align-self:center}
+.stage svg{display:block;width:100%;height:100%}
+.stage.ex{background:radial-gradient(120% 90% at 30% 20%,var(--ex-2),var(--ex))}
+.stage svg text{font-family:var(--sans)}
+.tagline{margin-left:auto;font-size:12px;color:var(--muted)}
+.capbar{display:flex;flex-direction:column;gap:4px;min-height:58px}
+#cap{margin:0;font-size:19px;font-weight:600;line-height:1.45}
+#note{margin:0;font-size:14px;color:var(--muted)}
+#say{margin:0;display:flex;gap:8px;align-items:baseline;font-size:16px;font-weight:600;line-height:1.45}
+#say b{flex:none;font-size:12px;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor}
+#say span{color:var(--ink)}
+.say-m{color:var(--accent)} .say-a{color:var(--hot)} .say-q{color:var(--meta)} .say-p{color:var(--muted)}
+#note.bad{color:var(--bad)} #note.good{color:var(--ok)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)} .dots i.now{background:var(--hot);transform:scale(1.25)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:-4px}
+.tools .btn{padding:6px 12px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.controls .ask{width:100%;font-size:16px;font-weight:600;margin:0}
+.controls .btn.primary{width:100%;padding:15px 18px;font-size:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.controls .btn.primary small{font-family:var(--mono);font-size:13px;font-weight:500;opacity:.8}
+.controls .btn.choice{flex:1 1 220px;padding:14px 16px;font-size:17px;border-width:2px;border-radius:12px}
+.quiz h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.pager .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:10px;font-weight:500}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.choice{border-color:var(--accent);color:var(--accent);background:var(--surface);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.spacer{flex:1}
+.final{border:1px dashed var(--accent);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.final b{display:block;font-size:12px;color:var(--accent);letter-spacing:.06em;margin-bottom:2px}
+.final p{margin:0;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.5}
+.final .nx{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--muted);margin-top:6px}
+aside{min-width:0;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h2,.panel summary{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+details.panel summary{cursor:pointer;list-style:none;margin:0}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary::after{content:"▾";float:right}
+details.panel:not([open]) summary::after{content:"▸"}
+details.panel[open] summary{margin-bottom:8px}
+.role{font-weight:700;font-size:16px;margin:0}
+.goal{margin:4px 0 0;color:var(--muted);font-size:14px}
+blockquote{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.85}
+blockquote mark{background:var(--mark);color:inherit;padding:1px 2px;border-radius:3px;font-weight:700}
+blockquote u{text-decoration-color:var(--muted);text-underline-offset:3px}
+.link{border:0;background:none;padding:0;margin-top:8px;color:var(--accent);font-weight:600;font-size:14px}
+.qq{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 11px}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.opts button.used{opacity:.4}
+.picked{min-height:22px;font-size:14px;margin:0 0 8px;color:var(--accent);font-weight:600}
+.fb{margin:10px 0 0;font-size:14px}
+.fb.good{color:var(--ok)} .fb.bad{color:var(--bad)}
+.easy p{margin:0 0 9px;font-size:14.5px;line-height:1.6}
+.easy p:last-child{margin:0}
+.easy p b{display:block;font-size:13px;color:var(--accent)}
+.pager{max-width:1440px;margin:16px auto 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pager .hint{flex:1;min-width:0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:1120px){
+  .app{grid-template-columns:minmax(0,1fr) 300px}
+  nav{grid-column:1/-1;overflow-x:auto}
+  nav ol{flex-direction:row;gap:4px;padding-bottom:4px}
+  nav button{white-space:nowrap;width:auto}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  #cap{font-size:17px}
+  .pager .hint{order:3;width:100%;flex-basis:100%}
+}
+.band{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13px;color:var(--muted)}
+.band span{padding:3px 10px;border-radius:999px;background:var(--chip)}
+.band span.past{color:var(--ink)}
+.band span.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.band i{font-style:normal;opacity:.6}
+.controls .btn.ex{width:100%;padding:14px 18px;font-size:17px;border-radius:12px;border:2px solid var(--exb);color:var(--exb);background:var(--surface);font-weight:700;text-align:left}
+.ez p{margin:0 0 10px;font-size:15px;line-height:1.65}
+.ez p:last-child{margin:0}
+.ez .es{margin:0 0 10px}.ez .es:last-child{margin:0}.ez .es p{margin:0}
+.ez p b{color:var(--accent);margin-right:6px;font-family:var(--mono)}
+.ez .cut{display:block;margin-top:2px;font-size:13px}
+.ez .cutt{display:block;margin-top:4px;padding:6px 9px;border-radius:8px;background:var(--chip);color:var(--ink);font-size:13.5px}
+.map{width:100%;border-collapse:collapse;font-size:14px}
+.map td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+.map td:nth-child(2){width:24px;text-align:center;color:var(--muted)}
+.map td:first-child{color:var(--exb);font-weight:600}
+/* 칠판: 페이지 위 투명한 판 + 아래쪽 도구 막대 */
+.topr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end}
+#bBoard{padding:6px 12px;font-size:14px;font-weight:600}
+#bBoard[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:var(--accent-ink)}
+#board{position:fixed;left:0;top:0;width:100%;height:100%;z-index:40;touch-action:none;cursor:crosshair}
+.boardbar{position:fixed;z-index:41;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(10,14,30,.22)}
+.boardbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:7px 11px;font-size:14px;font-weight:600}
+.boardbar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.boardbar .sw{display:flex;gap:6px;padding:0 4px}
+.boardbar .sw button{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.boardbar .sw button[aria-pressed="true"]{background:var(--c);border-color:var(--ink);outline:3px solid var(--accent);outline-offset:2px}
+body.board-on{padding-bottom:120px}
+@media (max-width:760px){body.board-on{padding-bottom:200px}}
+/* 수업 연결: 상태 칩 · 알림 · 학생 상태 창 · 전체화면 안내 · 학생 화면(따라보기) */
+.live{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;cursor:default}
+.live::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.live.ok{color:var(--ok);border-color:var(--ok)} .live.warn{color:var(--hot);border-color:var(--hot)} .live.bad{color:var(--bad);border-color:var(--bad);border-width:2px}
+.live.own{cursor:pointer}
+#bView{padding:6px 12px;font-size:14px}
+#bView[aria-pressed="true"]{background:var(--meta);border-color:var(--meta);color:var(--accent-ink)}
+.toast{position:fixed;z-index:70;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:12px;background:var(--surface);border:2px solid var(--line);box-shadow:0 6px 24px rgba(10,14,30,.25);font-size:15px;font-weight:700}
+.toast.bad{border-color:var(--bad);color:var(--bad)} .toast.warn{border-color:var(--hot);color:var(--hot)} .toast.good,.toast.info{border-color:var(--ok);color:var(--ok)}
+.mon{position:fixed;z-index:65;top:calc(60px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:min(360px,calc(100vw - 32px));max-height:min(72vh,600px);overflow:auto;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 30px rgba(10,14,30,.25);font-size:14px}
+.mon h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.mon .who{margin:0 0 12px;padding:9px 11px;border-radius:10px;background:var(--bg);line-height:1.7}
+.mon .who b{display:block}
+.mon ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.mon li{display:flex;gap:8px;align-items:baseline} .mon li time{flex:none;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mon li.bad{color:var(--bad)} .mon li.warn{color:var(--hot)} .mon li.good{color:var(--ok)}
+.mon .tip{margin:10px 0 0;color:var(--muted);font-size:13px}
+.gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.gate>div{max-width:460px;text-align:center}
+.gate h2{margin:0 0 8px;font-family:var(--serif);font-weight:800;font-size:26px;line-height:1.35}
+.gate p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.gate .btn{padding:15px 28px;font-size:18px;border-radius:12px}
+.gate small{display:block;margin-top:16px;color:var(--muted);font-size:13px}
+body.view #bNextP,body.view #bBoard,body.view #tools,body.view #bNext,body.view #bEx,body.view #prevP,body.view #nextP{display:none!important}
+body.view #board{pointer-events:none!important;cursor:default}
+body.view main .btn,body.view nav button,body.view .opts button,body.view summary,body.view .link{cursor:default}
+body.view.board-on{padding-bottom:28px}
+.controls .btn.ex small{display:block;margin-top:2px;font-size:13px;font-weight:500;opacity:.85}
+.say-w{color:#0f7f8f}.say-e{color:#1f7a45}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .say-w{color:#57d9e6}:root:not([data-theme="light"]) .say-e{color:#5fd38a}}
+:root[data-theme="dark"] .say-w{color:#57d9e6}:root[data-theme="dark"] .say-e{color:#5fd38a}
+
+/* 혼자 읽기 */
+#bBoard{display:none}
+#bHelp{padding:6px 12px;font-size:14px}
+.route{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;counter-reset:r}
+.route li{counter-increment:r;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 5px;border-radius:999px;background:var(--chip);color:var(--muted);font-weight:600}
+.route li::before{content:counter(r);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface);color:var(--muted);font-size:12px;font-weight:700}
+.route li.now{background:var(--hot);color:var(--accent-ink)} .route li.now::before{color:var(--hot)}
+.route li.past{color:var(--ok)} .route li.past::before{content:"✓";color:var(--ok)}
+.rr-tip{margin:0 0 8px;color:var(--muted);font-size:14px}
+.rs-s{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 9px;border-radius:9px;font-family:var(--serif);font-size:16.5px;line-height:1.8;color:var(--ink)}
+.rs-s:hover,.rs-s[aria-expanded="true"]{background:var(--chip)}
+.rs-s b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent);margin-right:6px}
+.rs-e{margin:2px 9px 10px;padding:8px 12px;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;background:var(--bg);font-size:15px;line-height:1.65}
+.rs-l{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--accent)} .rs-l:first-child{margin-top:0}
+#rrDone{width:100%;margin-top:12px;padding:14px 16px;font-size:17px;border-radius:12px}
+.intro{position:fixed;inset:0;z-index:80;overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg)}
+.intro .card{width:min(580px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-shadow:0 10px 40px rgba(10,14,30,.12)}
+.intro .eyebrow{display:block;margin:0 0 4px}
+.intro h2{margin:0 0 12px;font-family:var(--serif);font-weight:800;font-size:clamp(23px,4vw,30px);line-height:1.35}
+.intro p{margin:0 0 12px;font-size:16px} .intro .big{font-size:18px} .intro .small{font-size:14px;color:var(--muted)}
+.intro .link{margin:0}
+.how{margin:0 0 14px;padding:0;list-style:none;counter-reset:h;display:flex;flex-direction:column;gap:8px}
+.how li{counter-increment:h;position:relative;padding:10px 12px 10px 46px;border-radius:12px;background:var(--bg);font-size:15px}
+.how li::before{content:counter(h);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px}
+.how b{display:block}
+.g18{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 8px}
+.g18 button{padding:8px 0;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-family:var(--mono);font-size:13px;color:var(--muted)}
+.g18 .g1{background:var(--ok);border-color:var(--ok);color:var(--accent-ink)} .g18 .g2{background:var(--hot);border-color:var(--hot);color:var(--accent-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px!important;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:3px;border:1px solid var(--line);background:var(--bg);vertical-align:-1px}
+.legend i.g1{background:var(--ok);border-color:var(--ok)} .legend i.g2{background:var(--hot);border-color:var(--hot)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.acts .btn{padding:12px 18px;font-size:16px;border-radius:12px} .acts .link{margin-left:auto}
+.tour{position:fixed;inset:0;z-index:75}
+.tour .ring{position:fixed;border:3px solid var(--hot);border-radius:14px;box-shadow:0 0 0 9999px rgba(8,12,28,.62);pointer-events:none}
+.tour .tcard{position:fixed;background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tour .tcard p{margin:0 0 12px;font-size:16px;line-height:1.55}
+.tour .trow{display:flex;align-items:center;gap:10px} .tour .trow span{margin-right:auto;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tour .btn{padding:9px 16px}
+@media (prefers-reduced-motion: reduce){ .dots i.now{transform:none} }
+
+/* 왼쪽 목록 숨김: 이동은 장면 끝 '다음' 버튼과 아래 이전·다음 버튼으로 */
+.app>nav{display:none}
+@media (min-width:1121px){.app{grid-template-columns:minmax(0,1fr) 320px}}
+/* 제목 · 흐름 띠 · 질문을 작게 해서 무대를 크게 */
+.top{margin-bottom:6px}.brand{font-size:18px}.brand small{font-size:12px}.band{font-size:12px;gap:3px 5px}.band span{padding:1px 8px}main{gap:8px}.eyebrow{font-size:11px}h1{font-size:clamp(16px,1.6vw,20px);line-height:1.3}
+/* 흐름 띠를 제목 옆으로(부제는 숨김) */
+.top{align-items:center}.brand small{display:none}.top .band{flex:1;min-width:0}
+
+.stage{background:#efe6d2}
+@media(max-width:760px){.top .band{flex:1 1 100%}}
+</style>
+
+
+<header class="top" data-a="top">
+  <div class="brand" data-a="brand">콩나물 — 문학과 영상의 해석과 비평<small>혼자 읽기 · 문학과 영상 2-1 · 윤가은 〈콩나물〉 · 영화의 표현 방법 · 비평문</small></div>
+  <div class="band" id="band" aria-label="글 전체 흐름" data-a="band" data-s="band"></div>
+  <div class="topr"><button class="live vok" id="live" type="button" hidden></button><button class="btn vok" id="bView" type="button" aria-pressed="false" hidden>학생 화면 보기</button><button class="btn" id="bHelp" type="button">사용법</button><button class="btn" id="bBoard" type="button" aria-pressed="false">칠판 켜기</button><div class="count" id="count">01 / 18</div></div>
+</header>
+
+<div class="app" data-a="app">
+  <nav aria-label="장면 목록" data-a="nav"><ol id="nav"></ol></nav>
+  <main data-a="main">
+    <div class="qhead" data-s="head"><span class="eyebrow" id="eyebrow" data-a="eyebrow"></span><h1 id="q" data-a="q"></h1></div>
+    <ol class="route" id="route" aria-label="이 장면 읽는 순서"><li>그림·쉬운 문장</li><li>지문 요약 다시 읽기</li><li>확인 질문</li></ol>
+    <div class="stage" id="stage" data-a="stage" data-s="stage">
+      <svg viewBox="0 0 800 480" id="svg" role="img" aria-labelledby="cap">
+        <defs id="defs"></defs><g id="stars"></g><g id="layer"></g>
+      </svg>
+    </div>
+    <div class="tools" id="tools" data-a="tools"></div>
+    <div class="capbar" data-s="cap">
+      <p id="say" data-a="say" hidden></p>
+      <p id="cap" data-a="cap" aria-live="polite"></p>
+      <p id="note" data-a="note"></p>
+      <div class="dots" data-a="dotsl"><span id="dots" class="dots" aria-hidden="true"></span><span class="tagline" id="tag" data-a="tag"></span></div>
+    </div>
+    <div class="controls" id="controls" data-a="ctl" data-s="ctl"></div>
+    <div class="final" id="final" data-a="final" data-s="final" hidden><b>핵심 한 문장</b><p id="finalT" data-a="finalT"></p><p class="nx" id="finalN" data-a="finalN"></p></div>
+    <section class="panel reread" id="reread" hidden><h2>지문 요약 다시 읽기</h2><p class="rr-tip">이제 이 장면을 원래 글로 읽어요. 막히는 문장을 누르면 쉬운 말이 나와요.</p><div id="rrText"></div><button class="btn primary" id="rrDone" type="button">원문 다 읽었어요 → 확인 질문</button></section>
+    <section class="panel quiz" id="quizBox" data-a="quiz" data-s="quiz" hidden><h2>확인 질문</h2><p class="qq" id="qq" data-a="qq"></p><p class="picked" id="picked" hidden></p><div class="opts" id="qopts"></div><p class="fb" id="qfb" data-a="qfb"></p></section>
+  </main>
+  <aside data-a="aside">
+    <details class="panel easy" id="easyBox" data-a="easyBox" data-s="easy" open><summary>낱말 풀이</summary><div id="easy" data-a="easy"></div></details>
+    <section class="panel" data-a="rolep" data-s="rolep"><h2>이 장면의 역할</h2><p class="role" id="role" data-a="role"></p><p class="goal" id="goal" data-a="goal"></p></section>
+    <section class="panel ez" id="ezBox" data-a="ezBox" data-s="ez"><h2 id="ezH" data-a="ezH">쉬운 문장</h2><div id="ez"></div></section>
+    <details class="panel" id="srcBox" data-a="srcBox" data-s="src" open><summary>지문 요약 (교과서를 펴고 함께 보기)</summary><blockquote id="src" data-a="src"></blockquote><button class="link" id="full" type="button">장면 전체 읽기</button></details>
+  </aside>
+</div>
+
+<footer class="pager" data-a="pager" data-s="pager">
+  <button class="btn" id="prevP" type="button">← 이전 장면</button>
+  <span class="hint" id="hint" data-a="hint"></span>
+  <button class="btn" id="nextP" type="button">다음 장면 →</button>
+</footer>
+
+<canvas id="board" hidden aria-hidden="true"></canvas>
+<div class="boardbar" id="boardBar" role="toolbar" aria-label="칠판 도구" hidden>
+  <button type="button" data-tool="hand">손</button>
+  <button type="button" data-tool="pen">펜</button>
+  <button type="button" data-tool="hl">형광펜</button>
+  <button type="button" data-tool="eraser">지우개</button>
+  <span class="sw">
+    <button type="button" data-col="pen|#e5484d" aria-label="빨강" style="--c:#e5484d"></button>
+    <button type="button" data-col="pen|#2a61d6" aria-label="파랑" style="--c:#2a61d6"></button>
+    <button type="button" data-col="pen|#141a2d" aria-label="검정" style="--c:#141a2d"></button>
+    <button type="button" data-col="pen|#ffffff" aria-label="흰색" style="--c:#ffffff"></button>
+    <button type="button" data-col="hl|#ffe14d" aria-label="노랑" style="--c:#ffe14d"></button>
+    <button type="button" data-col="hl|#7cf08a" aria-label="연두" style="--c:#7cf08a"></button>
+    <button type="button" data-col="hl|#ff8fc7" aria-label="분홍" style="--c:#ff8fc7"></button>
+  </span>
+  <button type="button" id="bUndo">되돌리기</button>
+  <button type="button" id="bClear">모두 지우기</button>
+  <button type="button" id="bBoardOff">칠판 끄기</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="mon" id="mon" role="dialog" aria-label="학생 화면 상태" hidden></div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden><div>
+  <h2 id="gateT">수업 화면은 전체화면으로 봐요</h2>
+  <p id="gateP">아래 버튼을 누르면 수업 화면이 전체화면으로 열려요.</p>
+  <button class="btn primary vok" id="gateBtn" type="button">전체화면으로 보기</button>
+  <small>선생님 화면에 전체화면 여부와 다른 탭으로 나갔는지가 표시돼요.</small>
+</div></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="혼자 읽기 안내" hidden><div class="card" id="introCard"></div></div>
+<div class="tour" id="tour" hidden><div class="ring" id="tourRing"></div><div class="tcard" id="tourCard" role="dialog" aria-label="화면 사용법"><p id="tourMsg" aria-live="polite"></p><div class="trow"><span id="tourN"></span><button class="btn" id="tourSkip" type="button">그만 보기</button><button class="btn primary" id="tourNext" type="button">다음</button></div></div></div>
+
+<script>
+/* ---------- 그리기 도구 (워드투벡과 같은 방식 + 무대 너비 FS·휴대폰 숨김·화면 안쪽 고정) ---------- */
+const C={txt:'#e6ebf7',dim:'#8b94b0',sp:'#f4f6ff',q:'#5aa2ff',hot:'#ff9a3c',grav:'#43d2a6',meta:'#b892ff',pred:'#8d96ad',bad:'#ff6b6b',line:'#3a4363',bg:'rgba(8,12,28,.86)',card:'rgba(20,28,58,.95)',cell:'#0d1430'};
+const PI=Math.PI;
+const f1=n=>Math.round(n*10)/10;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const L=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const sub=(t,a,b)=>cl((t-a)/(b-a));
+const G=(op,inner)=>op<=0||!inner?'':op>=1?inner:`<g opacity="${f1(op*100)/100}">${inner}</g>`;
+const tw=(s,z)=>{let w=0;for(const ch of s)w+=/[ -~]/.test(ch)?z*.56:z*.98;return w;};
+let FS=1,SM=false;
+/* o.m = 작은 이름표(휴대폰·세로 태블릿에서 숨김). 글자는 무대 밖으로 나가지 않게 x를 안쪽으로 당긴다 */
+const tx=(x,y,s,o={})=>{if(o.m&&SM)return '';const z=(o.z||15)*FS,w=tw(String(s),z),a=o.a||'start';
+  x=a==='middle'?cl(x,w/2+6,794-w/2):a==='end'?cl(x,w+6,794):cl(x,6,Math.max(6,794-w));
+  return `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z)}" fill="${o.c||C.txt}" text-anchor="${a}" font-weight="${o.w||500}">${s}</text>`;};
+function pill(x,y,s,o={}){if(o.m&&SM)return '';const z=(o.z||14)*FS,w=tw(s,z)+22,h=z+14;let x0=o.a==='start'?x:o.a==='end'?x-w:x-w/2;x0=cl(x0,6,Math.max(6,794-w));
+  return `<rect x="${f1(x0)}" y="${f1(y-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h/2)}" fill="${o.bg||C.bg}" stroke="${o.c||C.dim}" stroke-width="1.4"/>`+tx(x0+w/2,y+z*.36,s,{a:'middle',z:o.z||14,c:o.fc||o.c||C.txt,w:o.w||600});}
+const ln=(x1,y1,x2,y2,c,o={})=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${o.w||2}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linecap="round"/>`;
+const MK={sp:C.sp,q:C.q,hot:C.hot,grav:C.grav,meta:C.meta,pred:C.pred,bad:C.bad};
+const ar=(x1,y1,x2,y2,k,o={})=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${MK[k]}" stroke-width="${o.w||3}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linecap="round" marker-end="url(#m-${k})"/>`;
+const pa=(d,c,o={})=>`<path d="${d}" fill="${o.fill||'none'}" stroke="${c}" stroke-width="${o.w||3}"${o.dash?` stroke-dasharray="${o.dash}"`:''}${o.op!=null?` opacity="${o.op}"`:''}${o.mk?` marker-end="url(#m-${o.mk})"`:''} stroke-linecap="round" stroke-linejoin="round"/>`;
+const bx=(x,y,w,h,o={})=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" rx="${o.r??10}" fill="${o.f||C.card}" stroke="${o.c||C.line}" stroke-width="${o.w||1.5}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+const dot=(x,y,r,c)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}"/>`;
+const E=a=>a.map(([t,d])=>`<p><b>${t}</b>${d}</p>`).join('');/* ---------- 1-1 공통 장치: 각색 작업실 코르크 보드(기획안 v1.4) — 배경·인형·표지는 img/의 그림, 글자·쪽지·실·띠는 여기서 그린다 ---------- */
+Object.assign(C,{txt:'#2B211A',dim:'#6b6358',card:'#fbfaf4',bg:'rgba(251,250,244,.97)',line:'#cfc6b4'});
+const MUK='#2B211A',CREAM='#fbfaf4',CORAL='#e0505f',LIT='#c99a16',VID='#2E7E80',HAN='#7a6fb0',NEWC='#d45a82';
+const K={m:'#3f6fb0',a:'#b8650f',q:'#7a2a5a',w:VID,e:LIT,p:'#6b6358',y:'#c99a16',bad:'#c0392b'};
+const mix=(a,b,t)=>{const h=s=>[1,3,5].map(j=>parseInt(s.slice(j,j+2),16)),A=h(a),B=h(b);return '#'+A.map((v,j)=>Math.round(L(v,B[j],cl(t))).toString(16).padStart(2,'0')).join('');};
+const sm=(a,b)=>SM?b:a;
+const SZ={d_baekik_kneel:[132,189],d_deokim:[132,222],d_deokim_kneel:[132,178],d_deokim_kneel_tear:[132,178],d_deokim_out:[132,222],d_hongdeokro:[132,238],d_hwawan:[132,238],d_hyebin:[132,238],d_hyebin_tear:[132,238],
+ d_san:[132,236],d_san_kneel:[132,192],d_san_tear:[132,236],d_san_up:[143,236],d_sigang:[132,233],d_yeongjo:[132,236],d_yeongjo_up:[143,236],p_book:[90,64],p_broom:[112,126],p_coin:[60,60],p_scroll:[94,164],p_shoe:[150,150],
+ s_san_kneel:[137,197],s_yeongjo_up:[148,241],w_great_wave:[900,605],w_la_mer:[420,636],w_novel:[400,513],w_poster:[264,378],w_sunshine_poster:[260,380],w_sunshine_novel:[360,528],w_billy_poster:[361,271],w_billy_novel:[360,544]};
+const ext=n=>n.startsWith('w_')||n.startsWith('bg_')?'.jpg':'.png';
+/* 그림 한 장: x,y = 왼쪽 위 · w,h = 크기 · o.r 회전 · o.flip 좌우 뒤집기 · o.sh 종이 그림자 */
+function pic(n,x,y,w,h,o={}){let tr='';const cx=x+w/2,cy=y+h/2;
+  if(o.flip)tr+=`translate(${f1(2*cx)} 0) scale(-1 1) `;if(o.r)tr+=`rotate(${o.r} ${f1(cx)} ${f1(cy)})`;
+  return G(o.op??1,`<image href="img/${n}${ext(n)}" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="${o.fit||'none'}"${tr?` transform="${tr}"`:''}${o.sh===0?'':' filter="url(#psh)"'}/>`);}
+const bgi=(n,op=1)=>G(op,`<image href="img/${n}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="none"/>`);
+/* 종이 인형: cx = 가운데, fy = 발, k = 크기 */
+function fig(n,cx,fy,o={}){const [w,h]=SZ[n],k=o.k||.85;return pic(n,cx-w*k/2,fy-h*k,w*k,h*k,o);}
+const MOUTH=(cx,fy,k=.85,h=236)=>[cx,fy-h*k-6];
+/* 종이 조각들 */
+function paper(x,y,w,h,o={}){const cx=x+w/2,cy=y+h/2;return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${o.rx??3}" fill="${o.c||'#F0E1A8'}"${o.st?` stroke="${o.st}" stroke-width="${o.sw||2}"`:''} filter="url(#psh)"${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}/>`;}
+const HAND="font-family:'Nanum Pen Script',cursive",SERIF="font-family:'Nanum Myeongjo',serif";
+function note(cx,cy,lines,o={}){if(o.m&&SM)return '';const z=(o.z||21)*FS,lh=z*1.08,w=o.w||Math.max(...lines.map(s=>tw(s,z)*.82))+30,h=o.h||lines.length*lh+22;
+  let s=paper(cx-w/2,cy-h/2,w,h,{c:o.c||'#F0E1A8',r:o.r});
+  s+=`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+lines.map((t,j)=>`<text x="${f1(cx)}" y="${f1(cy-(lines.length-1)*lh/2+j*lh+z*.33)}" font-size="${f1(z)}" text-anchor="middle" fill="${o.fc||'#3a3530'}" style="${HAND}">${t}</text>`).join('')+'</g>';
+  if(o.pin)s+=pin(cx,cy-h/2+4,o.pin);return G(o.op??1,s);}
+function tag(cx,cy,s,o={}){if(o.m&&SM)return '';const z=(o.z||13)*FS,w=tw(s,z)+22,h=z+14;
+  return G(o.op??1,`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+paper(cx-w/2,cy-h/2,w,h,{c:o.bg||CREAM,rx:2})+`<text x="${f1(cx)}" y="${f1(cy+z*.36)}" font-size="${f1(z)}" text-anchor="middle" font-weight="${o.w||700}" fill="${o.fc||MUK}">${s}</text></g>`);}
+const SRC={lit:['#FADE85','원작 소설 그대로'],new:['#F1A1BC','드라마에서 새로'],han:['#CFC8EA','〈한중록〉에서'],vid:['#BFE0DD','영상의 방법']};
+const src=(cx,cy,kind,s,o={})=>tag(cx,cy,s||SRC[kind][1],{bg:SRC[kind][0],z:12,m:1,...o});   /* 출처 꼬리표(장치 바) */
+const pin=(x,y,c=CORAL)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="${c}"/><circle cx="${f1(x-1.6)}" cy="${f1(y-1.8)}" r="1.8" fill="#fff" opacity=".7"/>`;
+function yarn(x1,y1,x2,y2,c,o={}){const mx=(x1+x2)/2,my=(y1+y2)/2+(o.sag??20);const d=`M${f1(x1)} ${f1(y1)}Q${f1(mx)} ${f1(my)} ${f1(x2)} ${f1(y2)}`;
+  return G(o.op??1,`<path d="${d}" fill="none" stroke="${mix(c,'#000000',.35)}" stroke-width="4.2" stroke-linecap="round"${o.dash?` stroke-dasharray="${o.dash}"`:''}/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`);}
+function photo(n,cx,cy,w,o={}){const [iw,ih]=SZ[n],h=w*ih/iw,b=7,cap=o.cap?16*FS:0,W2=w+2*b,H2=h+2*b+cap;
+  let s=`<g${o.r?` transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})"`:''}>`+paper(cx-W2/2,cy-H2/2,W2,H2,{c:CREAM,rx:2})+pic(n,cx-w/2,cy-H2/2+b,w,h,{sh:0});
+  if(o.cap)s+=`<text x="${f1(cx)}" y="${f1(cy+H2/2-6)}" font-size="${f1(12*FS)}" text-anchor="middle" font-weight="700" fill="${MUK}">${o.cap}</text>`;
+  s+=pin(cx,cy-H2/2+6,o.pin||CORAL)+'</g>';return G(o.op??1,s);}
+/* 영상 표시(결 C): 카메라 프레임 모서리 + 빨간 펜 라벨 */
+function corners(x0,y0,x1,y1,label,o={}){const l=20,c=o.c||CORAL;let s='';
+  [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,a,b])=>{s+=`<path d="M${f1(x+a*l)} ${f1(y)}H${f1(x)}V${f1(y+b*l)}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;});
+  s+=`<text x="${f1(x0+2)}" y="${f1(o.below?y1+20*FS:y0-7)}" font-size="${f1(20*FS)}" fill="${c}" style="${HAND}">${label}</text>`;return G(o.op??1,s);}
+function bub(ax,ay,s,who,o={}){if(o.m&&SM)return '';
+  const col={m:K.m,a:K.a,w:K.w,e:K.e,q:K.q,p:C.dim}[who];
+  if(SM){const d=o.dir||(who==='a'||who==='w'?-1:1),x0=cl(d>0?ax-6:ax-58,6,730),y0=Math.max(56,ay-58);return `<g data-say="${who}|${s}">`+bx(x0,y0,64,36,{r:12,f:C.card,c:col,w:2.4})+tx(x0+32,y0+27,'…',{a:'middle',z:13,c:MUK,w:700})+'</g>';}
+  const z=(o.z||15)*FS,w=tw(s,z)+28,h=z+20,dir=o.dir||(who==='a'||who==='w'?-1:1);
+  let x0=dir>0?ax-18:ax+18-w;x0=cl(x0,6,794-w);const y0=Math.max(50,ay-24-h-(o.up||0)),tx0=cl(ax,x0+16,x0+w-16);
+  return `<g filter="url(#psh)"><path d="M${f1(tx0-8)} ${f1(y0+h-1)}L${f1(ax)} ${f1(ay)}L${f1(tx0+8)} ${f1(y0+h-1)}Z" fill="${C.card}" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/>`+
+    bx(x0,y0,w,h,{r:12,f:C.card,c:col,w:1.8,dash:o.dash})+`<rect x="${f1(tx0-7)}" y="${f1(y0+h-3)}" width="14" height="4.5" fill="${C.card}"/></g>`+tx(x0+w/2,y0+h/2+z*.36,s,{a:'middle',z:o.z||15,c:MUK,w:700});}
+const arrowTo=(x1,y1,x2,y2,c,o={})=>{const a=Math.atan2(y2-y1,x2-x1),hx=x2-11*Math.cos(a),hy=y2-11*Math.sin(a);
+  return G(o.op??1,ln(x1,y1,hx,hy,c,{w:o.w||2.6,dash:o.dash})+`<path d="M${f1(x2)} ${f1(y2)}L${f1(hx-6*Math.sin(a))} ${f1(hy+6*Math.cos(a))}L${f1(hx+6*Math.sin(a))} ${f1(hy-6*Math.cos(a))}Z" fill="${c}"/>`);};
+const hit=(x,y,r=12,o={})=>G(o.op??1,`<path d="${[...Array(16)].map((_,j)=>{const a=j*PI/8,rr=j%2?r*.45:r;return (j?'L':'M')+f1(x+rr*Math.cos(a))+' '+f1(y+rr*Math.sin(a));}).join('')}Z" fill="#ffd166" stroke="#ff7a59" stroke-width="1.6"/>`);
+const big=(x,y,s,z,c,o={})=>G(o.op??1,`<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(z*FS)}" text-anchor="${o.a||'middle'}" font-weight="800" fill="${c}"${o.hand?` style="${HAND}"`:''}${o.r?` transform="rotate(${o.r} ${f1(x)} ${f1(y)})"`:''}>${s}</text>`);
+/* 상호 작용 띠(장치 마): 왼쪽 위. mode = l2v · han · new · both · v2l · genre */
+function band(mode,label,o={}){const z=13*FS,lw=tw(label,z),w=184+lw+16,h=38;
+  const on=c=>c,off='#b9b4a8',l=o.l||'w_novel',r=o.r||'w_poster',lt=o.lt||'문학',rt=o.rt||'영상';
+  const cL=['l2v','both','han'].includes(mode)?(mode==='han'?HAN:LIT):off,cR=['v2l','both','new'].includes(mode)?VID:off;
+  const a1=mode==='l2v'?LIT:mode==='han'?HAN:mode==='both'?MUK:'#d8d3c8',a2=mode==='v2l'?VID:mode==='both'?MUK:'#d8d3c8';
+  const lc={l2v:LIT,han:HAN,v2l:VID,new:NEWC,both:MUK,genre:MUK}[mode];
+  let s=paper(8,6,w,h,{c:CREAM,rx:3})+pic(l,14,10,22,30,{sh:0})+`<text x="40" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="800" fill="${cL}">${lt}</text>`;
+  s+=ln(76,18,104,18,a1,{w:3})+`<path d="M104 13L112 18L104 23Z" fill="${a1}"/>`+ln(84,32,112,32,a2,{w:3})+`<path d="M84 27L76 32L84 37Z" fill="${a2}"/>`;
+  if(mode==='new')s+=`<text x="94" y="${f1(25+12*.36)}" font-size="14" text-anchor="middle" fill="${NEWC}">✦</text>`;
+  s+=`<text x="148" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="800" fill="${cR}" text-anchor="end">${rt}</text>`+pic(r,152,10,22,30,{sh:0});
+  s+=ln(180,12,180,38,'#d8d3c8',{w:1.2})+`<text x="188" y="${f1(25+z*.36)}" font-size="${f1(z)}" font-weight="700" fill="${lc}">${label}</text>`;
+  return SM?G(1,`<g transform="scale(.8)">`+s+'</g>'):s;}
+const WT=s=>s;   /* 자리 표시: 글자 그대로 */
+/* ---------- 종이 인형 + 드라마 사진 함께: 폴라로이드(누르면 크게) ---------- */
+let PH=0;
+/* 장면별 폴라로이드 자리 [cx,cy,w,회전] 하나, 또는 단계마다 하나씩(null = 이 단계에선 접고 '드라마 사진' 단추만) */
+const TR=[680,90,200,2],LF=[190,140,200,-3];
+const LF2=[150,138,196,-2],PL={'창가의 다짐':[LF2,LF2,LF2,[680,120,190,2]],'시경을 함께 읊다':[TR,TR,TR,null,null],'네 아비처럼 되면':[TR,TR,LF,LF],'곁에 있겠습니다':[TR,[150,126,190,-2]]};
+function pola(p,sc,i){const P=PL[sc.nav]||TR,at=j=>Array.isArray(P[0])||P[0]===null?P[Math.min(j,P.length-1)]:P;
+  const A=at(Math.max(0,i-1)),B=at(i),e=i?ease(sub(p(i),0,.3)):1;
+  if(!A&&!B)return phChip(1);if(!B)return G(1-e,pola2(p,sc,i,A))+phChip(e);if(!A)return G(e,pola2(p,sc,i,B))+phChip(1-e);
+  // 멀리 옮길 때는 화면을 가로질러 미끄러지지 않고, 제자리에서 사라졌다가 앞 단계 글씨가 걷힌 뒤 새 자리에 나타난다
+  if(Math.hypot(A[0]-B[0],A[1]-B[1])>150)return G(1-ease(sub(p(i),0,.12)),pola2(p,sc,i,A))+G(ease(sub(p(i),.55,.75)),pola2(p,sc,i,B));
+  return pola2(p,sc,i,A.map((v,j)=>L(v,B[j],e)));}
+function phChip(op){if(op<=0)return '';const z=13*FS,t='🎬 드라마 사진',w=tw(t,z)+22;return G(op,`<g data-ph="1" style="cursor:pointer"><rect x="${f1(794-w)}" y="8" width="${f1(w)}" height="${f1(z+14)}" rx="6" fill="${CREAM}" stroke="${VID}" stroke-width="2"/><text x="${f1(794-w/2)}" y="${f1(15+z*.86)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${VID}">${t}</text></g>`);}
+function pola2(p,sc,i,[cx,cy,w,r]){const h=w*.5,b=7,cap=15*FS,W2=w+2*b,H2=h+2*b+cap+4,x=cx-w/2,y=cy-H2/2+b;
+  const im=sc.sh.map(([j,n,a=0])=>{const op=j===0&&a===0?1:ease(sub(p(j),a,a+.3));return op>0?G(op,`<image href="img/${n}.jpg" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="xMidYMid slice"/>`):'';}).join('');
+  return `<g data-ph="1" style="cursor:pointer" transform="rotate(${r} ${f1(cx)} ${f1(cy)})">`+paper(cx-W2/2,cy-H2/2,W2,H2,{c:CREAM,rx:2})+im
+   +`<rect x="${f1(x+w-58)}" y="${f1(y+h-22)}" width="54" height="18" rx="9" fill="rgba(14,10,8,.7)"/><text x="${f1(x+w-31)}" y="${f1(y+h-9)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">크게 ▸</text>`
+   +`<text x="${f1(cx)}" y="${f1(cy+H2/2-7)}" font-size="${f1(11.5*FS)}" text-anchor="middle" font-weight="700" fill="${MUK}">드라마 실제 장면 · MBC ${sc.ep} ${sc.tm[i]}</text>`+pin(cx,cy-H2/2+5,VID)+'</g>';}
+function phBack(){const z=13*FS,t='✂ 종이 인형으로',w=tw(t,z)+22;return `<g data-ph="0" style="cursor:pointer"><rect x="${f1(794-w)}" y="36" width="${f1(w)}" height="${f1(z+14)}" rx="6" fill="${CREAM}" stroke="${VID}" stroke-width="2"/><text x="${f1(794-w/2)}" y="${f1(43+z*.86)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${VID}">${t}</text></g>`;}
+/* ---------- 드라마 장면 사진(MBC 공식 클립 캡처) 위에 자막·쪽지 ---------- */
+const SH=(n,op=1)=>G(op,`<image href="img/${n}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="xMidYMid slice"/>`);
+/* 단계 j에서 a 시점부터 사진이 서서히 겹쳐 나온다(앞 사진은 아래에 그대로) */
+const shots=(p,L)=>L.map(([j,n,a=0])=>SH(n,j===0&&a===0?1:ease(sub(p(j),a,a+.3)))).join('');
+/* 단계 j의 a~b 사이에 나타나고, 다음 단계가 시작되면 먼저 사라진다 */
+const VIS=(p,j,a=.4,b)=>(j===0&&a===0?1:ease(sub(p(j),a,b??Math.min(1,a+.3))))*(1-ease(sub(p(j+1),0,.22)));
+/* 같은 단계 안에서 c 시점에 사라짐(다음 자막에 자리를 넘김) */
+const UNTIL=(p,j,c)=>1-ease(sub(p(j),c,c+.06));
+function sub2(who,line,op,y=436){if(op<=0)return '';const col={산:K.m,덕임:K.a,영조:K.q,내관:'#6b6358'}[who]||'#6b6358',z=16*FS,cz=12*FS;
+  const cw=who?tw(who,cz)+16:0,w=784,x0=8,h=z+26;   /* 화면 폭 전체: 사진에 박힌 자막을 가림 */
+  return G(op,`<rect x="${f1(x0)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="8" fill="rgba(14,10,8,.84)"/>`
+   +(who?`<rect x="${f1(x0+10)}" y="${f1(y+h/2-cz/2-5)}" width="${f1(cw)}" height="${f1(cz+10)}" rx="4" fill="${col}"/><text x="${f1(x0+10+cw/2)}" y="${f1(y+h/2+cz*.36)}" font-size="${f1(cz)}" font-weight="800" text-anchor="middle" fill="#fff">${who}</text>`:'')
+   +`<text x="${f1(x0+(who?cw+22:13))}" y="${f1(y+h/2+z*.36)}" font-size="${f1(z)}" font-weight="700" fill="#fbfaf4">${line}</text>`);}
+/* 오른쪽 위: 사진 출처(채널 로고 자리를 덮음) */
+function stamp(ep,tm){const z=11*FS,t=`사진 · MBC ${ep} 클립 ${tm}`,w=tw(t,z)+18;
+  return `<rect x="${f1(794-w)}" y="8" width="${f1(w)}" height="${f1(z+12)}" rx="4" fill="rgba(14,10,8,.78)"/><text x="${f1(794-w/2)}" y="${f1(14+z*.86)}" font-size="${f1(z)}" text-anchor="middle" fill="#fbfaf4">${t}</text>`;}
+const dim=(op)=>G(op,`<rect x="0" y="0" width="800" height="480" fill="rgba(10,6,14,.55)"/>`);
+
+
+/* ---------- 문학과 영상 1-2 · 3-1 · 3-2 공통 (1-1 도구 위에 덧붙임): 평면 무대(코르크 ✕) · 영상 작업 그림 재사용 · 핵심 낱말 띠 · 원문 밖 표시 ---------- */
+const BGC=['#f3ecdc','#e3edf0','#f3e6df','#e8e5f3'];
+const flat=c=>`<rect width="800" height="480" fill="${c}"/>`+[...Array(9)].map((_,j)=>`<line x1="0" y1="${48*(j+1)}" x2="800" y2="${48*(j+1)}" stroke="#000" stroke-opacity=".035"/>`).join('');
+/* 나타남 · 사라짐: 단계 j의 a~b에 나타남 / 단계 j가 시작되면 사라짐 */
+const IN=(p,j,a=0,b)=>ease(sub(p(j),a,b??a+.35));
+const OUT=(p,j)=>1-ease(sub(p(j),0,.25));
+const ON=(p,j,k,a=0)=>IN(p,j,a)*(k==null?1:OUT(p,k));
+/* 조각 그림(투명 PNG): cx 가운데 · fy 발 · h 높이 */
+function pc(n,cx,fy,h,o={}){const [w0,h0]=SZ[n],w=h*w0/h0;return pic(n,cx-w/2,fy-h,w,h,o);}
+/* 포스터 · 표지 · 제목 화면: 높이 h인 사진 카드(핀 · 캡션) */
+const pst=(n,cx,cy,h,o={})=>{const [w0,h0]=SZ[n];return photo(n,cx,cy,h*w0/h0,o);};
+/* 장면 그림을 창 안에: z 확대 · fx,fy 초점(0~1). 창 밖으로 그림이 비지 않게 막는다 */
+function win(n,x,y,w,h,o={}){const [iw,ih]=SZ[n]||[960,540],z=o.z||1,s=Math.max(w/iw,h/ih)*z,W=iw*s,H=ih*s;
+  const ix=cl(x+w/2-W*(o.fx??.5),x+w-W,x),iy=cl(y+h/2-H*(o.fy??.5),y+h-H,y),id=`w${Math.round(x)}_${Math.round(y)}_${Math.round(w)}_${Math.round(h)}`;
+  const ext=n.startsWith('w_')||n.startsWith('bg_')?'.jpg':'.png';
+  return G(o.op??1,paper(x-6,y-6,w+12,h+12,{c:o.fc||CREAM,rx:4})+`<clipPath id="${id}"><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="2"/></clipPath>`
+   +`<image href="img/${n}${ext}" x="${f1(ix)}" y="${f1(iy)}" width="${f1(W)}" height="${f1(H)}" preserveAspectRatio="none" clip-path="url(#${id})"/>`
+   +(o.cap?`<text x="${f1(x+w/2)}" y="${f1(y+h+22*FS)}" font-size="${f1(13*FS)}" text-anchor="middle" font-weight="800" fill="${MUK}">${o.cap}</text>`:''));}
+/* 원문 밖 표시: 상상 장면(빨간 점선 테두리) · 예시(청록 딱지) */
+const IMG=(x0,y0,x1,y1,op=1)=>G(op,`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="6" fill="none" stroke="${CORAL}" stroke-width="3.5" stroke-dasharray="11 6"/>`+tag(x0+50,y0,'상상 장면',{bg:CORAL,fc:'#fff',z:12}));
+const EXT=(x,y,op=1,s='예시')=>tag(x,y,s,{bg:VID,fc:'#fff',z:12,op});
+/* 핵심 낱말 띠: 짙은 띠 + 한 자씩 올라오는 글자(노란 강조) */
+function kw(cx,cy,s,v,o={}){if(v<=0)return '';const z=(o.z||24)*FS,tw0=tw(s,z),w=tw0+34,h=z+22;let x=cx-tw0/2,t='';const n=[...s].length;
+  [...s].forEach((ch,j)=>{const a=ease(sub(v,j/n*.5,j/n*.5+.45)),cw=tw(ch,z);if(a>0)t+=`<text x="${f1(x+cw/2)}" y="${f1(cy+z*.36+(1-a)*12)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${o.c||'#ffd166'}" opacity="${f1(a)}">${ch}</text>`;x+=cw;});
+  return G(Math.min(1,v*3)*(o.op??1),`<rect x="${f1(cx-w/2)}" y="${f1(cy-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="8" fill="#1d2433" opacity=".93"/>`+t);}
+/* 장면 머리 띠(왼쪽 위) */
+function head(s,c=MUK){const z=14*FS,w=tw(s,z)+28;return paper(8,8,w,z+16,{c:CREAM,rx:4})+`<rect x="8" y="8" width="6" height="${f1(z+16)}" fill="${c}"/><text x="${f1(11+w/2)}" y="${f1(16+z*.9)}" font-size="${f1(z)}" text-anchor="middle" font-weight="800" fill="${c}">${s}</text>`;}
+/* 네모 칸: 제목 + 줄들(글자는 칸 가운데) */
+function box(cx,cy,w,lines,o={}){const z=(o.z||15)*FS,lh=z*1.3,h=o.h||lines.length*lh+20+(o.t?z+8:0);let s=paper(cx-w/2,cy-h/2,w,h,{c:o.c||CREAM,rx:6,st:o.st,sw:o.sw});
+  let y=cy-h/2+12+z*.9;if(o.t){s+=`<text x="${f1(cx)}" y="${f1(y)}" font-size="${f1(z*1.05)}" text-anchor="middle" font-weight="800" fill="${o.tc||MUK}">${o.t}</text>`;y+=z+8;}
+  lines.forEach(l=>{s+=`<text x="${f1(cx)}" y="${f1(y)}" font-size="${f1(z)}" text-anchor="middle" font-weight="${o.w||600}" fill="${o.fc||MUK}">${l}</text>`;y+=lh;});
+  return G(o.op??1,o.r?`<g transform="rotate(${o.r} ${f1(cx)} ${f1(cy)})">${s}</g>`:s);}
+/* 카메라 */
+function cam(x,y,k=1,o={}){const c=o.c||MUK;return G(o.op??1,`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${o.r||0}) scale(${k})"><rect x="-22" y="-14" width="34" height="28" rx="4" fill="${c}"/><path d="M12 -8L28 -16V16L12 8Z" fill="${c}"/><circle cx="-14" cy="-20" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="2" cy="-20" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="-5" cy="0" r="6" fill="#9fd3d4"/></g>`);}
+/* 막대(0~1 비율 v) */
+const barH=(x,y,w,h,v,c,o={})=>bx(x,y,w,h,{r:4,f:o.bg||'#e9e2d2',c:'#cfc6b4',w:1})+bx(x,y,w*cl(v),h,{r:4,f:c,c,w:1});
+/* 줄글 한 줄(왼쪽 맞춤, 손글씨 아님) */
+const say=(x,y,s,o={})=>tx(x,y,s,{z:o.z||15,c:o.c||MUK,w:o.w||700,a:o.a,m:o.m});
+/* 시험범위 아님 도장(오른쪽 위): 2026-12-10 선생님 말씀으로 시험에 안 나오는 작품 · 활동 */
+const NOX=(op=1)=>op>0?G(op,`<g transform="rotate(-6 690 42)"><rect x="596" y="18" width="188" height="48" rx="6" fill="#fff" stroke="#c0392b" stroke-width="3.5"/><text x="690" y="50" font-size="${f1(21*FS)}" text-anchor="middle" font-weight="800" fill="#c0392b">❌ 시험범위 아님</text></g>`):'';
+Object.assign(SZ,{"bg_town": [960, 540], "w_s1": [564, 420], "w_s1smile": [538, 420], "w_s2hill": [314, 420], "w_s2": [640, 399], "w_s3": [613, 420], "w_s4": [485, 420], "w_s12": [433, 420], "w_s14": [564, 420], "w_s15": [578, 420], "w_s16dog": [372, 246], "w_s16ice": [483, 288], "w_s16night": [519, 306], "w_s17": [640, 395], "w_s17photo": [640, 396], "k-hat": [550, 355], "k-bori": [343, 420], "m-barrier": [417, 330], "m-chili": [571, 270], "m-laundry": [441, 238], "m-table": [464, 345], "m-wires": [480, 420], "siru": [290, 346], "siru-covered": [327, 335], "w_kong": [297, 420], "w_sun": [640, 396], "w_bari": [309, 420], "w_house": [264, 377]});
+/* ---------- 2-1 문학과 영상의 해석과 비평 (교과서 p.49~62 · p.72 · p.74~76 · 유인물 「콩나물」 제재 정리) — 시험범위인 〈콩나물〉만 다룬다(〈썸머의 마술 과학〉은 범위 밖, 2026-12-10).
+   시나리오는 저작권이 있어 원문을 옮기지 않고 내용을 줄여 적었다(대사는 짧은 것만). 그림은 영상 2-1의 교과서 장면 사진 · 조각 · 지도 ---------- */
+const SENTS=[
+/* 00 한눈에 */
+["영화 〈콩나물〉(2013)은 윤가은 감독의 단편 영화로, 콩나물을 사려고 집을 나선 일곱 살 보리의 이야기이다.",
+ "(유인물) 갈래는 단편 영화 · 극 영화 · 독립 영화이고, 성격은 일상적 · 감성적 · 환상적이다.",
+ "(유인물) 제재는 소녀의 모험, 제사를 중심에 둔 가족애, 마을 공동체와 개인의 성장이다.",
+ "(유인물) 주제는 어린이의 시선으로 본 가족과 세상의 모습, 공동체 속 모험을 통한 어린이의 성장이다.",
+ "(유인물) 특징: ① 카메라 각도를 어린이 눈높이에 맞춤 ② 과장 없는 담백한 연출로 섬세하고 따뜻한 시선이 느껴짐 ③ 현실적인 일상 이야기에 환상적인 장면을 녹여 냄."],
+/* 01 검은 화면 */
+["(S#1) 화면은 까맣고 칼질 소리, 지글지글 요리하는 소리, 여자들의 대화, 초인종과 문 두드리는 소리만 들려온다.",
+ "인물들의 말소리는 보이스 오버로 들린다. 보이스 오버는 화면에 인물의 모습 없이 대사나 해설 같은 목소리만 들리게 하는 방법이다.",
+ "(유인물) 관객은 소리만으로 인물의 태도와 상황을 상상하게 되고, 집중도와 호기심이 높아진다."],
+/* 02 고개 돌리는 보리 */
+["(S#1) 화면이 밝아지면, 분주하게 제사 음식을 하는 어른들을 빤히 쳐다보며 끼어들고 싶어 하는 보리가 보인다.",
+ "엄마가 콩나물을 안 사 온 것을 깨닫고 놀란다. 콩나물은 돌아가신 할아버지가 좋아하시던 음식이다.",
+ "말하는 어른들의 얼굴은 나오지 않고, 말소리가 나는 쪽으로 이쪽저쪽 고개를 돌리는 보리의 모습만 보인다.",
+ "(유인물) 어린아이 초점화: 영화 속 상황이 어린아이의 시선에 초점을 두고 펼쳐진다는 것을 알려 준다."],
+/* 03 나 할 수 있어 */
+["(S#1) 작은동서가 보리에게 심부름을 시키자고 하자, 엄마는 유치원도 혼자 못 다니고 길도 모른다며 말린다.",
+ "보리는 입을 삐죽 내밀며 “엄마, 나 할 수 있어!”라고 하지만, 엄마는 위험하다며 들어가 있으라고 한다.",
+ "보리는 숨겨 둔 동전 지갑을 꺼내고 가방을 메고는, 엄마의 눈치를 보며 슬그머니 집을 나선다.",
+ "(유인물) 보리: 어리지만 자존감이 높고 고집이 있다. 두려움이 적고 붙임성이 있다.",
+ "(유인물) 보리 엄마: 보리를 어리다고 여겨, 콩나물을 키우듯이 꽁꽁 싸매고 보호하려고만 한다."],
+/* 04 밀짚모자 */
+["(S#1) 보리가 가방을 빼낼 때 옆에 걸려 있던 모자가 바닥에 떨어진다.",
+ "보리가 집을 나서는 순간, 화면에는 방바닥의 갈색 밀짚모자가 인서트로 나온다. 집 앞에서만 놀라는 엄마의 말과 “네!” 하는 보리의 대답은 목소리로만 들린다.",
+ "(유인물) 인서트로 밀짚모자를 보여 주어, 앞으로 중요한 역할을 하는 소재임을 암시한다.",
+ "(유인물) 대화를 보이스 오버로 들려주어, 관객이 화면에 보이는 밀짚모자에 집중하게 한다.",
+ "(유인물) 이때 아기자기하고 설레는 배경 음악을 써서, 길을 떠나는 보리의 마음을 형상화한다."],
+/* 05 임신부와 인부 */
+["(S#2) 한여름 매미 소리 속에서 보리가 콩나물 노래를 지어 부르며 비탈진 골목길을 내려간다.",
+ "옆집 임신부는 혼자 심부름하는 보리를 흐뭇해하며 빵을 고르게 하고, 조심히 다녀오라고 한다.",
+ "(유인물) 임신부: 보리의 모험을 응원하고 격려하는 공동체의 일원으로, 다정하고 따뜻하다.",
+ "(S#3) 공사 중인 계단 길에서 인부가 위험하다며 막는다. 보리는 몰래 지나가려다 들켜 되돌아간다.",
+ "(유인물) 공사장 인부: 사회 규범과 안전을 강조하는 공동체의 일원으로, 엄격하고 단호하다.",
+ "(유인물) S#2부터는 보리의 눈높이에 맞춰 촬영하여, 영화 속 상황을 어린아이의 시각으로 보게 한다."],
+/* 06 개와 중략 */
+["(S#4) 골목 한가운데에 큰 개가 있다. 보리는 통화하며 가는 젊은 여자를 따라가지만, 여자는 곧 자기 집으로 들어가 버린다.",
+ "겁먹은 보리는 가방에서 빵을 꺼내 뜯어 던져 주고, 개가 먹는 동안 골목을 빠져나간다.",
+ "(중략 줄거리) 동네 가게에 콩나물이 없어 채소 트럭을 찾아가다가, 떨어진 빨래를 주워 주느라 트럭을 놓치고 시장으로 향한다.",
+ "(중략 줄거리) 놀이터에서 놀다가 아이스크림 때문에 울음을 터뜨리고, 귀가 들리지 않는 할머니가 무릎의 상처를 치료해 준다.",
+ "(중략 줄거리) 동네 어른들이 물을 챙겨 주지만, 보리는 실수로 막걸리를 마신다."],
+/* 07 밀짚모자 할아버지 */
+["(S#12) 평상에 앉아 있던 보리가 자기 방에 있던 것과 비슷한 밀짚모자를 쓴 할아버지를 보고 따라간다.",
+ "(S#13) 언덕길을 넘자 작은 밭과 언덕, 드문드문 집이 있는 조금 다른 풍경이 펼쳐진다.",
+ "(S#14) 해바라기가 가득한 마당에서 보리는 그 모자가 아빠 것이라고 하지만, 아까 보았던 구멍이 모자에 없다.",
+ "할아버지는 잘못 온 것 같다는 보리에게 잘 왔다고 말하며 시장 가는 길을 알려 주고, 함께 해바라기를 본다.",
+ "(유인물) S#12~14는 흐릿한 효과를 주는 필터로 촬영하여, 환상이나 과거 상황 같은 느낌을 준다.",
+ "(유인물) 할아버지: 아이의 모험을 응원하고 격려하는 조력자로, 푸근하고 친절하다."],
+/* 08 다리와 채소 가게 */
+["(S#15) 석양이 붉게 물든 다리 위로 보리가 지나온 골목 풍경이 하나씩 지나가고, 잔잔한 음악이 흐른다.",
+ "(유인물) 잔잔하고 서정적인 배경 음악으로, 보리의 여정이 마무리되어 가는 상황을 형상화한다.",
+ "(S#16) 저녁 무렵 시장의 채소 가게에 도착하지만, 보리는 무엇을 사야 하는지 잊어버린다.",
+ "인서트 몽타주로 먹다 남은 음식, 빨간 고추, 아이스크림 봉지, 빨래, 개집, 통행금지 표지판, 전깃줄, 가로등과 계단이 차례로 나온다.",
+ "(유인물) 보리의 낮 동안의 여정을 압축해 되짚어 주면서, 시간의 경과를 드러낸다."],
+/* 09 제사상 */
+["(S#17) 밤, 거실에 할아버지의 제사상이 차려져 있다. 제사 음식 가운데 콩나물은 없다.",
+ "보리가 술잔을 올리고 절을 한다. 제사상 위에는 보리가 가져온 해바라기 한 송이가 놓여 있다.",
+ "아빠는 할아버지가 해바라기를 좋아하셨는데 보리가 어떻게 알았는지 궁금해한다.",
+ "영정 사진 속 할아버지는 해바라기 집의 할아버지와 닮은 것도 같다. 보리는 한동안 사진을 쳐다본다."],
+/* 10 콩나물 ↔ 해바라기 */
+["(유인물) 콩나물: 보리가 집을 나서는 계기가 된다. 해를 가려 주어야 잘 자란다.",
+ "(유인물) 콩나물은 아이를 보호하며 키우는 태도와 관련된다.",
+ "(유인물) 해바라기: 보리가 집으로 가지고 들어온다. 해를 보아야 잘 자란다.",
+ "(유인물) 해바라기는 아이의 모험을 응원하고 격려하는 태도와 관련된다."],
+/* 11 여로형 구조 */
+["(p.76 · 유인물) 여로형 구조: 인물이 머물던 곳을 떠나 다른 곳을 여행하는 과정이 이야기의 중심이 되는 구조이다. 주인공은 이 과정에서 자신이나 세계를 새롭게 보게 되는 일이 많다.",
+ "(유인물) 〈콩나물〉은 집을 나선 보리가 동네 곳곳을 돌다가 집으로 돌아오는 이야기로, 보리의 모험과 성장을 보여 준다.",
+ "(유인물) 발단: 콩나물을 사러 몰래 집을 나선다. 전개: 임신부, 공사장 인부, 젊은 여자 등을 만난다.",
+ "(유인물) 절정: 밀짚모자 할아버지를 따라가 이야기를 나눈다.",
+ "(유인물) 하강: 저녁 무렵 채소 가게에 도착하지만 무엇을 사야 했는지 잊는다. 대단원: 집에 돌아와 제사상 위 사진 속 할아버지를 쳐다본다."],
+/* 12 영화의 특성 */
+["(활동 3) 소설은 주로 문자를 중심으로 하는 단일 양식의 특성을 지닌다.",
+ "(활동 3) 영화는 시각적 요소와 청각적 요소를 함께 쓰므로 복합 양식의 특성을 지닌다.",
+ "(활동 3) “엄마, 나 할 수 있어!” 장면에서 관객은 보리의 표정을 보고 목소리를 들으며 심리를 바로 느낀다.",
+ "(활동 1 · 유인물) 장면과 기법: S#1 보이스 오버 · 초점화 · 인서트 · 설레는 음악, S#2~ 눈높이 촬영, S#12~14 필터, S#15 잔잔한 음악, S#16 인서트 몽타주."],
+/* 13 비평문 */
+["(활동 5) 비평문은 어떤 대상의 가치를 논리적인 근거를 들어 평가한 글이다.",
+ "학생은 〈콩나물〉을 보리의 눈으로 본 가족과 동네에 대한 영화로 보고, 두 가지 점에서 훌륭하다고 평가했다.",
+ "첫째 근거: 짧지만 짜임새 있는 여로형 구조이다. 고난을 이겨 내고 성장한다는 점에서 설화 〈바리데기〉를 떠올렸다.",
+ "둘째 근거: 시각적 · 청각적 요소를 알맞게 썼다. 아이가 올려다보는 듯한 촬영, 할아버지 장면의 흐릿한 필터, 장면에 맞는 배경 음악을 들었다.",
+ "(활동 5) 비평문을 쓸 때는 기존 해석에만 기대지 말고 주체적인 해석과 평가를 담되, 타당한 근거를 갖추어야 설득력이 있다."],
+/* 14 공유 매체 */
+["(활동 4) 영화관에서 감상하면 큰 화면과 입체적인 음향 덕분에 작품에 더 몰입할 수 있다.",
+ "(활동 4) 온라인 동영상 플랫폼에서는 댓글로 감상을 나누고, 같은 감독의 다른 작품을 추천하고 이어서 볼 수 있다.",
+ "(활동 4) 같은 작품이라도 전달 매체에 따라 공유의 특성과 효과가 달라진다."]];
+const PARA=SENTS.map(a=>a.join(' '));
+const EZ=[
+["일곱 살 보리가 혼자 콩나물을 사러 가는 짧은 영화. 감독은 윤가은.","짧은 영화이고, 이야기가 있는 영화이고, 큰 회사 돈에 기대지 않고 만든 영화. 느낌은 일상적 + 감성적 + 환상적.","재료: 꼬마의 모험, 제사로 모인 가족의 사랑, 동네와 함께 크는 아이.","말하려는 것: 아이 눈으로 본 가족과 세상 + 모험하며 크는 아이.","① 카메라가 아이 키 높이 ② 부풀리지 않고 담담하게 ③ 평범한 하루에 꿈같은 장면을 섞음."],
+["시작하자마자 깜깜하다. 소리만 들린다.","보이스 오버 = 사람은 안 보이고 목소리만 들리는 것.","안 보이니까 상상하게 되고, 더 집중하고 궁금해진다."],
+["불이 켜지듯 화면이 밝아지면 어른들을 쳐다보는 보리가 나온다.","콩나물을 깜빡했다! 할아버지가 좋아하시던 반찬인데.","어른 얼굴은 안 나오고, 소리 나는 쪽을 보는 보리만 나온다.","‘이 영화는 아이 눈으로 볼 거야’ 하고 알려 주는 방법."],
+["“보리 시키죠?” → 엄마: “얘는 길도 몰라.”","보리: “할 수 있어!” 엄마: “안 돼, 위험해.”","보리는 지갑을 챙겨 몰래 나간다.","보리 = 당차고 고집 있고, 겁이 적고 사람을 잘 따름.","엄마 = 콩나물에 천을 덮듯 아이를 감싸기만 함."],
+["모자가 툭 떨어진다.","화면에는 모자만, 엄마와 보리의 말은 소리로만.","모자를 따로 보여 줌 = ‘나중에 중요해’라는 힌트(복선).","말소리만 들리니 눈은 모자에 간다.","음악이 두근두근 = 보리 마음도 두근두근."],
+["보리가 신나게 노래하며 내려간다.","옆집 아주머니가 빵을 주며 응원한다.","임신부 = 응원해 주는 따뜻한 이웃.","공사장 아저씨는 “위험해, 저리 가!” 하고 막는다.","인부 = 규칙과 안전을 지키게 하는 엄한 이웃.","카메라가 보리 키 높이라 우리도 아이처럼 보게 된다."],
+["큰 개가 길을 막았다. 따라가던 언니는 집으로 쏙.","빵을 던져 주고 그사이에 도망!","가게엔 콩나물이 없고, 빨래를 주워 주다 트럭도 놓쳤다.","놀다가 울고, 할머니가 다친 무릎을 치료해 줬다.","물인 줄 알고 막걸리를 마셨다."],
+["우리 집 모자와 닮은 모자! 보리가 따라간다.","언덕을 넘으니 동네가 좀 달라 보인다.","구멍 났던 모자가 멀쩡하다. 뭔가 이상하다.","할아버지: “잘 왔어요.” 길도 알려 준다.","화면이 뿌옇다 = 꿈이나 옛날 같은 느낌.","할아버지 = 보리를 돕고 응원하는 사람(조력자)."],
+["노을, 지나온 길들, 잔잔한 음악.","조용한 음악 = 하루 모험이 끝나 간다.","가게에 왔는데… 뭘 사러 왔더라?","짧은 화면들이 이어진다. 전부 낮에 지나온 것들.","하루를 빨리 되감아 보여 주고, 시간이 흘렀음을 알린다."],
+["제사상에 콩나물이 없다.","대신 보리가 가져온 해바라기가 있다.","“아버지가 좋아하시던 건데, 어떻게 알았지?”","사진 속 할아버지가 낮에 본 그 할아버지와 닮았다."],
+["콩나물 = 집을 나선 까닭. 빛을 가려야 자란다.","콩나물 = 감싸서 키우기(엄마).","해바라기 = 집에 들고 온 것. 빛을 봐야 자란다.","해바라기 = 나가 보라고 응원하기(할아버지)."],
+["여로형 = 떠나서 돌아다니는 길이 곧 이야기. 길 위에서 주인공이 달라진다.","집 → 동네 → 집. 그사이 보리가 자란다.","발단: 몰래 나감 / 전개: 여러 사람을 만남.","절정: 밀짚모자 할아버지와 이야기.","하강: 뭘 사야 할지 잊음 / 대단원: 사진 속 할아버지를 봄."],
+["소설 = 글자 한 가지로.","영화 = 보이는 것 + 들리는 것을 함께.","삐죽 나온 입(보기) + 목소리(듣기) = 마음이 바로 전해진다.","어느 장면에서 어떤 방법을 썼는지 짝지어 외우기."],
+["비평문 = 좋다·나쁘다를 근거를 들어 말하는 글.","평가: “이 영화는 두 가지 점에서 훌륭하다.”","근거 1: 떠났다 돌아오며 자라는 짜임. 〈바리데기〉처럼!","근거 2: 보이는 것과 들리는 것을 잘 썼다.","내 생각 + 맞는 근거 = 설득력."],
+["영화관: 크고 소리도 좋아서 푹 빠진다.","온라인: 댓글로 이야기하고 다른 영화도 이어 본다.","같은 영화도 어디서 보느냐에 따라 나누는 방법이 다르다."]];
+const CUT={"1-1":"인물들의 말소리는 / 보이스 오버로 들린다. / 보이스 오버는 / 화면에 인물의 모습 없이 / 대사나 해설 같은 목소리만 / 들리게 하는 방법이다.","11-0":"여로형 구조: / 인물이 머물던 곳을 떠나 / 다른 곳을 여행하는 과정이 / 이야기의 중심이 되는 구조이다. / 주인공은 이 과정에서 / 자신이나 세계를 / 새롭게 보게 되는 일이 많다."};
+
+const RED='#c0392b',BLU='#3f6fb0',GRN='#2E7E80',SUNC='#c98a00',NIGHT='#14100c';
+/* 교과서에 실린 영화 장면 사진: 검은 테두리 창 */
+const still=(n,x,y,w,h,o={})=>win(n,x,y,w,h,{fc:NIGHT,...o});
+/* 장면 번호 딱지 */
+const sno=(x,y,s,op=1)=>tag(x,y,s,{bg:NIGHT,fc:'#ffd166',z:13,op});
+/* 소리 물결 */
+const wave=(x,y,c,v,n=3)=>[...Array(n)].map((_,j)=>G(cl(v*n-j),`<path d="M${f1(x+j*13)} ${f1(y-9-j*6)}Q${f1(x+12+j*16)} ${f1(y)} ${f1(x+j*13)} ${f1(y+9+j*6)}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`)).join('');
+/* 음표 */
+const noteM=(x,y,c,k=1)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})"><ellipse cx="0" cy="0" rx="8" ry="6" fill="${c}" transform="rotate(-18)"/><path d="M7 -2V-30Q18 -24 18 -12" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/></g>`;
+/* 해 */
+const sunO=(x,y,r)=>`<g transform="translate(${f1(x)} ${f1(y)})">${[...Array(12)].map((_,j)=>`<path d="M0 ${f1(-r-6)}V${f1(-r-18)}" stroke="#f2a900" stroke-width="5" stroke-linecap="round" transform="rotate(${j*30})"/>`).join('')}<circle r="${r}" fill="#ffc933"/></g>`;
+/* 동네 지도(상상 지도) 위 자리: 800×450 그림 기준 */
+const MAPP=[[160,385],[152,225],[362,232],[655,165],[640,70],[690,318],[490,322],[160,385]];
+const along=v=>{const L=[];let sum=0;for(let j=0;j<MAPP.length-1;j++){const d=Math.hypot(MAPP[j+1][0]-MAPP[j][0],MAPP[j+1][1]-MAPP[j][1]);L.push(d);sum+=d;}
+  let r=cl(v)*sum,pts=[MAPP[0]];for(let j=0;j<L.length;j++){if(r>=L[j]){pts.push(MAPP[j+1]);r-=L[j];}else{const q=r/L[j];pts.push([MAPP[j][0]+(MAPP[j+1][0]-MAPP[j][0])*q,MAPP[j][1]+(MAPP[j+1][1]-MAPP[j][1])*q]);break;}}return pts;};
+
+const SC=[
+/* 00 한눈에 */
+{nav:'〈콩나물〉 한눈에',role:'작품 소개 · 유인물 핵심 정리',goal:'〈콩나물〉의 갈래 · 성격 · 제재 · 주제 · 특징을 말할 수 있다.',
+ easy:E([["독립 영화","큰 제작사의 자본에 기대지 않고 만든 영화"],["극 영화","배우가 이야기를 연기하는 영화"],["제재","작품의 바탕이 되는 재료"],["담백하다","꾸미거나 부풀리지 않고 깔끔하다"]]),
+ q:'일곱 살이 혼자 콩나물을 사러 가면 무슨 일이 생길까?',
+ steps:[{cap:'영화 〈콩나물〉(2013, 윤가은)은 할아버지 제사상에 올릴 콩나물을 사려고 혼자 집을 나선 일곱 살 보리의 이야기이다.',s:[1]},
+  {cap:'갈래는 단편 영화 · 극 영화 · 독립 영화, 성격은 일상적 · 감성적 · 환상적이다. 소녀의 모험, 제사를 중심에 둔 가족애, 공동체와 개인의 성장을 다룬다.',btn:'갈래 · 성격 · 제재',d:2.8,s:[2,3]},
+  {cap:'주제는 두 가지 — 어린이의 시선으로 본 가족과 세상, 공동체 속 모험을 통한 어린이의 성장. 카메라는 아이 눈높이, 연출은 담백하게, 일상에 환상적인 장면을 녹였다.',btn:'주제 · 특징',d:3,s:[4,5]}],
+ draw(p){const a=IN(p,0),b=IN(p,1),c=IN(p,2);let s=flat(BGC[0])+head('〈콩나물〉 한눈에',RED)+pst('w_kong',150,245,300,{r:-2,cap:'윤가은 감독 · 2013'});
+  s+=G(a*OUT(p,1),still('w_s2hill',330,70,420,270,{fy:.3})+sno(375,92,'S#2')+kw(540,395,'일곱 살 보리의 콩나물 심부름',1,{z:22}));
+  if(b>0)s+=G(b*OUT(p,2),still('w_s1smile',330,66,200,156,{})+[['단편 · 극 · 독립 영화','#FADE85'],['일상적 · 감성적 · 환상적','#F1A1BC']].map(([t,f],j)=>G(IN(p,1,.1+j*.15),tag(665,108+j*58,t,{bg:f,z:16,r:j?2:-2}))).join('')
+    +['소녀의 모험','제사를 중심에 둔 가족애','마을 공동체와 개인의 성장'].map((t,j)=>G(IN(p,1,.4+j*.15),ln(350,290+j*52,372,290+j*52,RED,{w:4})+say(384,296+j*52,t,{z:19}))).join(''));
+  if(c>0)s+=G(c,kw(545,92,'어린이의 시선으로 본 가족과 세상',IN(p,2,0,.4),{z:20})+kw(545,146,'모험을 통한 어린이의 성장',IN(p,2,.15,.55),{z:20})
+    +G(IN(p,2,.4),still('w_s3',330,196,200,130,{})+cam(590,262,1,{c:CORAL})+ln(566,262,536,262,CORAL,{w:3,dash:'6 5'})+say(625,267,'아이 눈높이',{z:17}))
+    +G(IN(p,2,.6),say(340,372,'과장 없이 담백하게 → 섬세하고 따뜻한 시선',{z:17}))+G(IN(p,2,.75),say(340,412,'현실적인 일상 + 환상적인 장면',{z:17})));
+  return s;},
+ quiz:{q:'〈콩나물〉의 주제로 알맞은 것은?',o:[{t:'공동체 속 모험을 통한 어린이의 성장',ok:1,fb:'맞아(④). 보리는 동네를 돌며 자란다.'},{t:'제사 음식을 빠짐없이 차리는 일의 중요성',fb:'제사상에는 끝내 콩나물이 없어. 중심은 보리의 모험과 성장이야(④).'}]},
+ final:'〈콩나물〉(윤가은, 2013): 단편 · 극 · 독립 영화 / 일상적 · 감성적 · 환상적. 주제 = 어린이의 시선으로 본 가족과 세상 + 공동체 속 모험을 통한 어린이의 성장. 특징 = 어린이 눈높이 카메라, 담백한 연출, 일상 속 환상적 장면.',next:'영화가 시작됐는데 화면이 까맣다?'},
+
+/* 01 검은 화면 */
+{nav:'검은 화면, 소리만',role:'S#1 · 보이스 오버',goal:'첫 장면의 보이스 오버가 주는 효과를 설명할 수 있다.',
+ easy:E([["S#","장면 번호(scene number)"],["보이스 오버","인물은 안 보이고 목소리만 들리게 하는 방법"],["초인종","문밖에서 눌러 알리는 벨"]]),
+ q:'영화가 시작됐는데 화면이 까맣다. 고장일까?',
+ steps:[{cap:'첫 장면 S#1. 검은 화면에 소리만 들린다. 칼질 소리, 지글지글 요리하는 소리, 여자들의 대화, 그리고 초인종과 문 두드리는 소리.',s:[1]},
+  {cap:'인물의 모습은 안 보이고 목소리만 들린다. 이런 방법을 보이스 오버라고 한다.',btn:'이 방법의 이름',d:2.4,s:[2],
+   ch:{q:'화면을 까맣게 두고 소리만 들려준 까닭은?',key:'vo',o:[{t:'소리만으로 상상하게 해서 호기심을 높이려고',v:1,fb:'맞아. 안 보이면 더 궁금해진다.'},{t:'밤에 일어난 일이라는 것을 알리려고',v:0,ok:false,fb:'S#1은 낮이야. 안 보여 주는 대신 무엇을 하게 만드는지 생각해 봐.'}]}},
+  {cap:'관객은 소리만으로 인물의 태도와 상황을 상상한다. 그래서 집중도와 호기심이 높아진다.',btn:'효과 보기',d:3,s:[3]}],
+ draw(p){const b=IN(p,1),c=IN(p,2);let s=`<rect width="800" height="480" fill="#0c0a09"/>`+sno(60,28,'S#1 · 낮');
+  const S4=[['탁탁탁','칼질',150,130],['지글지글','요리하는 소리',560,120],['“떡 왔어요.”','문밖의 목소리',170,300],['띵동','초인종',590,290]],o=OUT(p,2);
+  s+=G(o,S4.map(([t,d,x,y],j)=>big(x,y,t,46,['#ffd166','#ff9f6e','#fbfaf4','#8fd3d4'][j],{hand:1,r:j%2?5:-5})+tx(x,y+34,d,{a:'middle',z:16,c:'#b9b0a2',w:600})+wave(x+tw(t,46*FS)/2*.8+14,y-9,['#ffd166','#ff9f6e','#fbfaf4','#8fd3d4'][j],1)).join(''));
+  if(b>0)s+=G(b*o,kw(400,210,'보이스 오버 = 모습 없이 목소리만',IN(p,1,.05,.6),{z:24})+G(IN(p,1,.6),tx(400,420,'대사 · 해설 등의 목소리만 들리게 하는 방법',{a:'middle',z:16,c:'#fbfaf4',w:600})));
+  if(c>0){const r=L(40,190,ease(sub(p(2),.05,.6)));
+   s+=G(c,`<clipPath id="think"><ellipse cx="400" cy="200" rx="${f1(r*1.5)}" ry="${f1(r*.82)}"/></clipPath><g clip-path="url(#think)" opacity=".8"><image href="img/w_s1smile.jpg" x="115" y="20" width="570" height="370" preserveAspectRatio="xMidYMid slice"/><rect x="115" y="20" width="570" height="370" fill="#0c0a09" opacity="${f1(L(.7,.25,c))}"/></g>`
+     +G(IN(p,2,.25),tag(400,70,'누가 있지? 무슨 날이지?',{bg:'#FADE85',z:16,r:-2})))+kw(400,425,'상상하게 됨 → 집중도 · 호기심 ↑',IN(p,2,.45,.95),{z:24});}
+  return s;},
+ quiz:{q:'S#1을 검은 화면과 보이스 오버로 시작한 효과는?',o:[{t:'소리만으로 상황을 상상하게 해 집중도와 호기심을 높인다',ok:1,fb:'맞아(③).'},{t:'등장인물의 표정을 자세히 보여 준다',fb:'검은 화면이라 표정은 안 보여(①). 소리만으로 상상하게 하는 거야(③).'}]},
+ final:'S#1 검은 화면 + 효과음 · 대화 소리 = 보이스 오버(모습 없이 목소리만). 효과: 소리만으로 인물의 태도와 상황을 상상하게 하여 집중도와 호기심을 높임.',next:'화면이 밝아졌는데 왜 어른들 얼굴은 안 나올까?'},
+
+/* 02 고개 돌리는 보리 */
+{nav:'보리만 보여 준다',role:'S#1 · 어린아이 초점화',goal:'어른의 얼굴을 보여 주지 않은 의도를 ‘어린아이의 시선’과 이어 설명할 수 있다.',
+ easy:E([["분주하다","몹시 바쁘다"],["초점화","누구의 눈으로 보여 줄지 정해 그쪽에 맞추는 것"],["제사","돌아가신 분을 기리며 음식을 차리고 절하는 일"]]),
+ q:'어른들이 말하는데 카메라는 왜 보리만 찍을까?',
+ steps:[{cap:'화면이 밝아지면 제사 음식을 하느라 바쁜 어른들, 그 틈에서 어른들을 빤히 쳐다보는 보리가 나온다.',s:[1]},
+  {cap:'엄마가 놀란다. 할아버지가 좋아하시던 콩나물을 안 사 온 것이다! 그런데 말하는 어른들의 얼굴은 안 나오고, 소리 나는 쪽으로 고개를 돌리는 보리만 보인다.',btn:'“콩나물 안 사 왔다!”',d:3.2,s:[2,3],
+   ch:{q:'어른들의 얼굴을 안 보여 준 의도는?',key:'fc',o:[{t:'어린아이의 시선에 초점을 맞추려고',v:1,fb:'맞아. 이제부터 보리의 눈으로 본다는 신호야.'},{t:'어른들이 중요하지 않은 손님이라서',v:0,ok:false,fb:'엄마와 동서들은 손님이 아니야. 카메라가 누구에게 맞춰져 있는지 봐.'}]}},
+  {cap:'이것이 어린아이 초점화. 영화 속 상황이 어린아이의 시선에 초점을 두고 펼쳐진다는 것을 알려 준다.',btn:'의도 보기',d:2.8,s:[4]}],
+ draw(p){const b=IN(p,1),c=IN(p,2),sw=ease(sub(p(1),.45,.6));let s=flat(BGC[0])+head('S#1 · 보리의 집 / 낮',RED);
+  s+=still('w_s1smile',230,66,340,262,{op:1-sw})+(sw>0?still('w_s1',230,66,340,262,{op:sw}):'');
+  const ad=(x,op)=>G(op,`<g transform="translate(${x} 0)"><rect x="-74" y="66" width="148" height="262" rx="4" fill="#2a241f"/><circle cx="0" cy="168" r="36" fill="none" stroke="#8d8375" stroke-width="3" stroke-dasharray="8 6"/><path d="M-52 300Q0 206 52 300" fill="none" stroke="#8d8375" stroke-width="3" stroke-dasharray="8 6"/>`+tx(0,176,'?',{a:'middle',z:26,c:'#8d8375',w:800})+'</g>');
+  if(b>0)s+=ad(120,b)+ad(680,b)+G(IN(p,1,.1)*OUT(p,2),bub(130,140,'콩나물 안 사 왔다!','q',{z:15}))+G(IN(p,1,.5)*OUT(p,2),bub(670,140,'콩나물, 왜요?','p',{z:15,dir:-1}))
+    +G(IN(p,1,.7)*OUT(p,2),kw(400,390,'소리 나는 쪽으로 이쪽저쪽 — 보리만 보임',1,{z:20}));
+  if(c>0)s+=G(c,`<rect x="224" y="60" width="352" height="274" rx="6" fill="none" stroke="${CORAL}" stroke-width="5"/>`+cam(400,372,1.1,{c:CORAL,r:-90})+kw(400,430,'어린아이 초점화 = 아이의 시선에 초점',IN(p,2,.2,.8),{z:23}));
+  else s+=G(OUT(p,1),say(400,380,'제사 음식을 하는 어른들을 빤히 바라보는 보리',{a:'middle',z:18}));
+  return s;},
+ quiz:{q:'어른들의 얼굴 대신 고개를 돌리는 보리만 보여 준 의도는?',o:[{t:'상황이 어린아이의 시선에 초점을 두고 전개됨을 알려 주려고',ok:1,fb:'맞아(④). 유인물의 ‘어린아이 초점화’.'},{t:'보리가 어른들의 말을 듣지 않는다는 것을 보여 주려고',fb:'반대로 보리는 소리 나는 쪽마다 고개를 돌리며 귀 기울이고 있어(③).'}]},
+ final:'S#1에서 말하는 어른들의 얼굴은 안 보이고, 소리 나는 쪽으로 고개를 돌리는 보리만 보인다 = 어린아이 초점화. 영화가 어린아이의 시선에 초점을 두고 전개됨을 알려 준다.',next:'보리는 왜 몰래 집을 나갔을까?'},
+
+/* 03 나 할 수 있어 */
+{nav:'“엄마, 나 할 수 있어!”',role:'S#1 · 보리와 엄마',goal:'보리와 엄마의 성격을 대사와 행동에서 찾아 말할 수 있다.',
+ easy:E([["동서","남편 형제의 아내끼리 부르는 말"],["자존감","스스로를 소중히 여기는 마음"],["붙임성","남과 잘 사귀는 성질"],["슬그머니","남이 모르게 살짝"]]),
+ q:'“넌 안 돼.”라는 말을 들은 보리는 어떻게 했을까?',
+ steps:[{cap:'보리에게 시키자는 작은동서의 말에, 엄마는 유치원도 혼자 못 다니고 길도 모른다며 안 된다고 한다.',s:[1]},
+  {cap:'보리는 입을 삐죽 내밀며 말한다. “엄마, 나 할 수 있어!” 하지만 엄마는 위험하다며 들어가 있으라고 한다.',btn:'보리의 대답',d:2.6,s:[2]},
+  {cap:'보리는 숨겨 둔 동전 지갑을 꺼내고 가방을 메고, 엄마의 눈치를 보며 슬그머니 집을 나선다.',btn:'그래서 보리는',d:2.6,s:[3],
+   ch:{q:'보리가 엄마의 눈치를 살핀 까닭은?',key:'eye',o:[{t:'엄마 몰래 콩나물을 사러 나가려고',v:1,fb:'맞아. 말려도 해 보겠다는 거야.'},{t:'엄마에게 용돈을 더 받으려고',v:0,ok:false,fb:'지갑은 이미 자기 것을 꺼냈어. 엄마가 조금 전에 뭐라고 했지?'}]}},
+  {cap:'보리는 자존감이 높고 고집이 있으며, 두려움이 적고 붙임성이 있다. 엄마는 보리를 어리다고 여겨, 콩나물을 키우듯 꽁꽁 싸매고 보호하려고만 한다.',btn:'두 사람의 성격',d:3.2,s:[4,5]}],
+ draw(p){const b=IN(p,1),c=IN(p,2),d=IN(p,3);let s=flat(BGC[0])+head('S#1 · 보리 ↔ 엄마',RED);
+  const go=ease(sub(p(2),.15,.85));
+  if(d<1)s+=G(1-d,G(1-c,still('w_s1',60,84,330,256,{z:L(1,1.12,b)}))
+    +G(OUT(p,1),pc('siru-covered',600,350,200)+bub(600,140,'유치원도 혼자 못 다녀','q',{z:17})+tag(600,385,'엄마: 길 하나도 몰라',{bg:'#F1A1BC',z:15}))
+    +G(b*(1-c),bub(250,130,'엄마, 나 할 수 있어!','m',{z:19,up:4})+G(IN(p,1,.5),pc('siru-covered',600,350,200)+bub(600,140,'안 돼. 위험해.','q',{z:19})))
+    +G(c,`<rect x="60" y="70" width="680" height="300" rx="6" fill="#e9dcc0"/><rect x="520" y="70" width="170" height="300" fill="#fff6d8"/><rect x="514" y="64" width="182" height="306" fill="none" stroke="#7b5a3a" stroke-width="9"/>`+tag(605,390,'열린 대문',{bg:CREAM,z:13})
+      +tag(165,100,'부엌: 요리하는 어른들',{bg:'#F1A1BC',z:14})+`<rect x="300" y="270" width="150" height="100" fill="#a9794a" stroke="#7b5a3a" stroke-width="4"/><rect x="290" y="296" width="170" height="36" fill="#c08f5c" stroke="#7b5a3a" stroke-width="4"/><ellipse cx="375" cy="288" rx="26" ry="18" fill="#d45a82" stroke="#8d3554" stroke-width="3"/><path d="M352 280H398" stroke="#ffd166" stroke-width="5"/>`+tag(375,236,'비밀 상자 속 동전 지갑',{bg:CREAM,z:13})+pc('k-bori',L(190,600,go),366,L(190,140,go))+G(IN(p,2,.3),tag(330,400,'동전 지갑 + 가방 → 슬그머니',{bg:'#FADE85',z:16}))));
+  if(d>0)s+=G(d,still('w_s1',70,76,250,190,{})+pc('siru-covered',600,266,190)+kw(195,312,'보리',1,{z:20})+kw(600,312,'엄마',1,{z:20,c:'#F1A1BC'})
+    +G(IN(p,3,.25),say(195,362,'자존감 높고 고집 있음',{a:'middle',z:18})+say(195,396,'두려움 적고 붙임성 있음',{a:'middle',z:18}))
+    +G(IN(p,3,.5),say(600,362,'콩나물 키우듯 꽁꽁 싸매고',{a:'middle',z:18})+say(600,396,'보호하려고만 함',{a:'middle',z:18,c:RED})));
+  return s;},
+ quiz:{q:'보리 엄마에 대한 설명으로 알맞은 것은?',o:[{t:'보리를 어리다고 여겨 보호하려고만 한다',ok:1,fb:'맞아(⑤). 콩나물에 천을 덮어 빛을 가리는 것과 닮았어.'},{t:'보리의 모험을 응원하며 길을 알려 준다',fb:'그건 밀짚모자 할아버지야. 엄마는 위험하다며 말렸어(②).'}]},
+ final:'보리 = 어리지만 자존감이 높고 고집이 있음, 두려움이 적고 붙임성이 있음 → 엄마 몰래 집을 나섬. 엄마 = 보리를 어리다고 여겨 콩나물을 키우듯 꽁꽁 싸매고 보호하려고만 함.',next:'보리가 나간 방에 무엇이 떨어져 있을까?'},
+
+/* 04 밀짚모자 */
+{nav:'바닥의 밀짚모자',role:'S#1 끝 · 인서트와 보이스 오버',goal:'밀짚모자를 인서트로 보여 준 까닭과, 대화를 목소리로만 들려준 효과를 말할 수 있다.',
+ easy:E([["인서트","특정한 상황이나 동작을 강조하려고 끼워 넣은 화면"],["암시","넌지시 알려 줌"],["복선","뒤에 일어날 일을 미리 슬쩍 보여 주는 것"],["형상화","보이지 않는 것을 보이거나 들리게 나타냄"]]),
+ q:'보리는 나갔는데, 카메라는 왜 방바닥의 모자를 찍을까?',
+ steps:[{cap:'보리가 가방을 빼낼 때 옆에 걸린 모자가 바닥으로 떨어진다.',s:[1]},
+  {cap:'보리가 집을 나서는 순간, 화면에는 방바닥의 갈색 밀짚모자만 나온다. 집 앞에서만 놀라는 엄마의 말과 “네!” 하는 보리의 대답은 목소리로만 들린다.',btn:'집을 나서는 순간',d:3,s:[2],
+   ch:{q:'모자를 따로 끼워 넣어 보여 준 까닭은?',key:'hat',o:[{t:'앞으로 중요한 소재가 된다고 암시하려고',v:1,fb:'맞아. 이 모자가 할아버지에게로 이어진다.'},{t:'보리의 방이 지저분하다고 알리려고',v:0,ok:false,fb:'방이 아니라 모자만 크게 보여 줬어. 뒤에서 누가 이 모자와 비슷한 것을 썼더라?'}]}},
+  {cap:'인서트는 밀짚모자가 앞으로 중요한 소재임을 암시한다. 말은 보이스 오버로 들리니, 관객의 눈은 모자에 집중된다. 아기자기하고 설레는 음악은 길을 떠나는 보리의 마음이다.',btn:'세 가지 효과',d:3.6,s:[3,4,5]}],
+ draw(p){const fall=ease(sub(p(0),.1,.8)),b=IN(p,1),c=IN(p,2);
+  let s=`<rect width="800" height="480" fill="#d9c6a0"/>`+[...Array(7)].map((_,j)=>`<path d="M0 ${230+j*38}H800" stroke="#b79c6d" stroke-width="2" opacity=".6"/>`).join('')+`<rect width="800" height="200" fill="#efe4cb"/><rect y="194" width="800" height="10" fill="#a98a5c"/>`;
+  s+=`<rect x="330" y="72" width="140" height="10" rx="4" fill="#7b5a3a"/><circle cx="360" cy="84" r="6" fill="#5b4028"/><circle cx="440" cy="84" r="6" fill="#5b4028"/>`;
+  const z=L(1,1.25,b);s+=`<ellipse cx="400" cy="${f1(396)}" rx="${f1(120*fall*z)}" ry="16" fill="#000" opacity="${f1(.25*fall)}"/>`+pc('k-hat',400,L(190,398,fall),150*z,{r:L(-30,4,fall)});
+  s+=head('S#1 끝 · 방바닥',RED);
+  if(b>0)s+=G(b,`<path d="M0 0H800V480H0ZM120 60V440H680V60Z" fill="#0c0a09" fill-rule="evenodd" opacity=".78"/>`)+G(b*OUT(p,2),sno(400,40,'(인서트) 갈색 밀짚모자'))
+    +G(IN(p,1,.3)*OUT(p,2),wave(52,130,'#F1A1BC',1)+tag(170,150,'엄마: 앞에서만 놀아!',{bg:'#F1A1BC',z:17,r:-3}))+G(IN(p,1,.6)*OUT(p,2),wave(724,180,'#ADCBE7',1)+tag(660,180,'보리: 네!',{bg:'#ADCBE7',z:17,r:3}));
+  if(c>0)s+=kw(400,32,'인서트 → 중요한 소재임을 암시(복선)',IN(p,2,0,.35),{z:20})+G(IN(p,2,.3),tag(235,130,'말은 목소리로만 → 눈은 모자에',{bg:'#FADE85',z:16,r:-2})+arrowTo(250,150,340,240,CORAL,{w:4}))
+    +G(IN(p,2,.6),[0,1,2,3].map(j=>noteM(150+j*165,458-(j%2)*14,['#ffd166','#F1A1BC','#8fd3d4','#ffd166'][j],1)).join('')+tag(400,452,'아기자기하고 설레는 음악 = 길 떠나는 마음',{bg:CREAM,z:16}));
+  return s;},
+ quiz:{q:'S#1의 마지막에 밀짚모자를 인서트로 보여 준 까닭은?',o:[{t:'밀짚모자가 앞으로 중요한 역할을 하는 소재임을 암시하려고',ok:1,fb:'맞아(③). 활동 1의 물음이기도 해.'},{t:'시간이 많이 흘렀음을 드러내려고',fb:'시간의 경과를 드러내는 것은 S#16의 인서트 몽타주야. 여기서는 중요한 소재임을 암시해(③).'}]},
+ final:'S#1 끝: 화면 = 방바닥의 밀짚모자(인서트) → 앞으로 중요한 소재임을 암시. 소리 = 엄마와 보리의 말(보이스 오버) → 관객이 모자에 집중. 아기자기하고 설레는 음악 → 길을 떠나는 보리의 마음.',next:'길에서 처음 만난 두 어른은 어떻게 달랐을까?'},
+
+/* 05 임신부와 인부 */
+{nav:'응원하는 이웃, 막는 이웃',role:'S#2~3 · 길에서 만난 사람들',goal:'임신부와 공사장 인부의 역할을 구분하고, 눈높이 촬영의 효과를 말할 수 있다.',
+ easy:E([["비탈지다","한쪽으로 기울어 있다"],["공동체","함께 살아가는 사람들의 모임"],["규범","지켜야 할 규칙"],["단호하다","맺고 끊음이 분명하다"]]),
+ q:'혼자 길을 나선 일곱 살을 본 어른들의 반응은?',
+ steps:[{cap:'S#2. 한여름 매미 소리 속에서, 보리는 콩나물 노래를 지어 부르며 비탈진 골목길을 내려간다.',s:[1]},
+  {cap:'옆집 임신부는 혼자 심부름하는 보리를 흐뭇해하며 빵을 준다. 보리의 모험을 응원하고 격려하는, 다정하고 따뜻한 이웃이다.',btn:'첫 번째 어른',d:3,s:[2,3]},
+  {cap:'S#3. 공사 중인 계단 길에서 인부가 위험하다며 막는다. 사회 규범과 안전을 강조하는, 엄격하고 단호한 이웃이다.',btn:'두 번째 어른',d:3,s:[4,5],
+   ch:{q:'두 어른의 공통점은?',key:'two',o:[{t:'보리와 같은 공동체의 일원이다',v:1,fb:'맞아. 방식은 달라도 둘 다 동네 공동체의 일원이야.'},{t:'보리의 모험을 응원한다',v:0,ok:false,fb:'응원한 사람은 임신부뿐이야. 인부는 안전을 강조하며 막았어.'}]}},
+  {cap:'S#2부터는 카메라를 보리의 눈높이에 맞췄다. 그래서 관객도 영화 속 상황을 어린아이의 시각으로 보게 된다.',btn:'카메라의 높이',d:3,s:[6]}],
+ draw(p){const b=IN(p,1),c=IN(p,2),d=IN(p,3);let s=flat(BGC[1])+head('S#2~3 · 길 위의 이웃',BLU);
+  s+=G(OUT(p,1),still('w_s2hill',110,62,580,320,{fy:.28,z:L(1,1.1,p(0))})+noteM(560,120,CORAL,1.2)+noteM(610,150,SUNC,1)+kw(400,425,'콩나물 노래를 부르며 출발!',1,{z:22}));
+  if(b>0)s+=G(b*OUT(p,3),still('w_s2',L(230,50,c),76,L(340,320,c),210,{})+sno(L(285,105,c),98,'S#2')+kw(L(400,210,c),330,'임신부: 응원 · 격려',1,{z:20,c:'#BFE0DD'})+say(L(400,210,c),384,'다정하고 따뜻함',{a:'middle',z:18}));
+  if(c>0)s+=G(c*OUT(p,3),still('w_s3',430,76,320,210,{})+sno(485,98,'S#3')+G(IN(p,2,.25),bub(650,130,'위험해. 저리 가.','q',{z:16,dir:-1}))+kw(590,330,'인부: 규범 · 안전',1,{z:20,c:'#F1A1BC'})+say(590,384,'엄격하고 단호함',{a:'middle',z:18})+G(IN(p,2,.6),tag(400,440,'둘 다 공동체의 일원',{bg:'#FADE85',z:17})));
+  if(d>0){const y=L(120,294,ease(sub(p(3),.1,.6)));s+=G(d,still('w_s3',360,90,380,262,{z:1.05})+`<path d="M60 400H330" stroke="${MUK}" stroke-width="4"/>`+pc('k-bori',110,400,130)+`<path d="M250 400V${f1(y)}M224 400L250 ${f1(y+46)}L276 400" stroke="${MUK}" stroke-width="5" fill="none"/>`+cam(250,y,1.3,{c:CORAL})
+     +G(IN(p,3,.55),`<path d="M60 294H340" stroke="${CORAL}" stroke-width="3" stroke-dasharray="9 6"/>`+tag(250,226,'보리의 눈높이로',{bg:'#FADE85',z:15}))+kw(400,440,'어린아이의 시각으로 보게 함',IN(p,3,.6,1),{z:23}));}
+  return s;},
+ quiz:{q:'공사장 인부에 대한 설명으로 알맞은 것은?',o:[{t:'사회 규범과 안전을 강조하는 공동체의 일원',ok:1,fb:'맞아(⑤). 엄격하고 단호해.'},{t:'모험을 응원하고 격려하는 공동체의 일원',fb:'그건 빵을 준 임신부야(③). 인부는 규범과 안전을 강조해(⑤).'}]},
+ final:'임신부 = 모험을 응원 · 격려하는 공동체의 일원(다정 · 따뜻). 공사장 인부 = 사회 규범과 안전을 강조하는 공동체의 일원(엄격 · 단호). S#2부터 보리의 눈높이로 촬영 → 어린아이의 시각으로 보게 함.',next:'골목을 막아선 건 사람만이 아니었다?'},
+
+/* 06 개와 중략 */
+{nav:'고난의 연속',role:'S#4 · 중략 줄거리',goal:'보리가 겪은 일을 차례대로 말하고, 고난을 어떻게 넘겼는지 설명할 수 있다.',
+ easy:E([["뒷걸음질","뒤로 물러나는 걸음"],["평상","나무로 넓게 만든 앉는 자리"],["고난","괴로움과 어려움"]]),
+ q:'큰 개가 골목을 막았다. 일곱 살이라면 어떻게 할까?',
+ steps:[{cap:'S#4. 골목 한가운데에 큰 개가 있다. 지나가던 젊은 여자를 따라가 보지만, 여자는 곧 자기 집으로 들어가 버린다.',s:[1],
+   ch:{q:'혼자 남은 보리는 어떻게 했을까?',key:'dog',o:[{t:'빵을 뜯어 던져 주고 빠져나갔다',v:1,fb:'맞아. 임신부에게 받은 그 빵이야!'},{t:'엄마를 부르며 집으로 돌아갔다',v:0,ok:false,fb:'보리는 돌아가지 않았어. 가방 안에 뭐가 있었지?'}]}},
+  {cap:'보리는 무서워하면서도 빵을 뜯어 던져 준다. 개가 먹는 사이, 빠른 걸음으로 골목을 빠져나간다.',d:2.6,s:[2]},
+  {cap:'가게에는 콩나물이 없었다. 채소 트럭을 찾아가다가, 떨어진 빨래를 주워 주느라 트럭을 놓치고 시장으로 향한다.',btn:'그다음 일',d:3,s:[3]},
+  {cap:'놀이터에서는 아이스크림 때문에 울음을 터뜨리고, 할머니가 무릎의 상처를 치료해 준다. 어른들이 물을 챙겨 주지만 실수로 막걸리를 마신다.',btn:'놀이터와 평상',d:3.2,s:[4,5]}],
+ draw(p){const b=IN(p,1),c=IN(p,2),d=IN(p,3),f=sub(p(1),.1,.55);let s=flat(BGC[1])+head('S#4 · 골목',BLU);
+  s+=G(OUT(p,2),still('w_s4',210,60,380,330,{z:L(1,1.05,b),fy:.5})+G(OUT(p,1),kw(400,430,'골목을 막아선 큰 개',1,{z:22}))
+    +(b>0?`<g transform="translate(${f1(L(520,290,f))} ${f1(L(180,350,f)-90*Math.sin(f*PI))}) rotate(${f1(f*300)})"><ellipse rx="20" ry="13" fill="#d99a4e" stroke="#9a6327" stroke-width="3"/><path d="M-9 -4L-4 4M0 -5L5 4" stroke="#9a6327" stroke-width="2"/></g>`+G(IN(p,1,.5),bub(470,120,'착하지?','m',{z:18}))+kw(400,430,'임신부가 준 빵이 위기를 넘기게 해 줌',IN(p,1,.6,1),{z:21}):''));
+  if(c>0){const road=`M-10 380C150 330 220 430 400 380S640 330 810 390`;
+   s+=G(c,`<path d="${road}" fill="none" stroke="#cdbb97" stroke-width="54" stroke-linecap="round"/><path d="${road}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/>`);
+   s+=G(c*OUT(p,3),tag(140,120,'동네 가게: 콩나물 없음',{bg:'#F1A1BC',z:17,r:-3})+G(IN(p,2,.3),pc('m-laundry',390,270,150)+tag(390,300,'빨래를 주워 줌',{bg:'#FADE85',z:16}))
+     +G(IN(p,2,.6),`<g transform="translate(${f1(L(600,690,ease(sub(p(2),.6,1))))} 250)"><rect x="-70" y="-48" width="90" height="54" fill="#5d9c59" stroke="${MUK}" stroke-width="3"/><path d="M20 -34H50L66 -10V6H20Z" fill="#f3ecdc" stroke="${MUK}" stroke-width="3"/><circle cx="-44" cy="10" r="13" fill="${MUK}"/><circle cx="42" cy="10" r="13" fill="${MUK}"/></g>`+tag(650,300,'채소 트럭을 놓침',{bg:CREAM,z:16}))
+     +pc('k-bori',L(120,470,ease(sub(p(2),.1,.95))),420,110)+tag(700,448,'→ 시장으로',{bg:CREAM,z:16}));
+   s+=G(d,still('w_s16ice',50,90,250,160,{})+tag(175,282,'놀이터: 아이스크림 때문에 엉엉',{bg:'#F1A1BC',z:14})+G(IN(p,3,.3),tag(400,170,'할머니가 무릎을 치료해 줌',{bg:'#BFE0DD',z:16,r:-2}))
+     +G(IN(p,3,.5),pc('k-bori',640,392,290)+tag(640,425,'물인 줄 알았는데 막걸리!',{bg:'#FADE85',z:16})));}
+  return s;},
+ quiz:{q:'보리가 큰 개가 있는 골목을 빠져나간 방법은?',o:[{t:'임신부에게 받은 빵을 던져 주고 그사이에 지나갔다',ok:1,fb:'맞아(②).'},{t:'젊은 여자가 개를 쫓아 주었다',fb:'젊은 여자는 자기 집으로 들어가 버렸어(①). 보리가 스스로 해결했지(②).'}]},
+ final:'S#4: 큰 개 → 임신부에게 받은 빵을 던져 주고 스스로 빠져나감. 중략: 가게에 콩나물 없음 → 빨래를 주워 주다 채소 트럭을 놓침 → 놀이터에서 울음 · 할머니가 무릎 치료 → 실수로 막걸리를 마심.',next:'어, 저 모자… 어디서 봤는데?'},
+
+/* 07 밀짚모자 할아버지 */
+{nav:'밀짚모자 할아버지',role:'S#12~14 · 필터 촬영',goal:'할아버지 장면의 흐릿한 필터가 주는 느낌과 할아버지의 역할을 말할 수 있다.',
+ easy:E([["필터","렌즈 앞에 끼워 화면 느낌을 바꾸는 도구"],["조력자","도와주는 사람"],["환상","현실에 없는 것을 보는 듯한 것"],["푸근하다","마음이 편안하고 따뜻하다"]]),
+ q:'언덕을 넘자 화면이 왜 뿌옇게 변했을까?',
+ steps:[{cap:'S#12. 평상에 앉은 보리가, 자기 방에 있던 것과 비슷한 밀짚모자를 쓴 할아버지를 본다. 궁금해진 보리는 따라나선다.',s:[1]},
+  {cap:'S#13~14. 언덕을 넘자 조금 다른 풍경이 나온다. 해바라기 마당에서 모자를 살펴보는데, 아까 본 구멍이 없다.',btn:'따라가 보기',d:3,s:[2,3],
+   ch:{q:'이 장면들은 다른 장면과 달리 어떻게 찍었을까?',key:'flt',o:[{t:'흐릿한 효과를 주는 필터로',v:1,fb:'맞아. 그래서 꿈같은 느낌이 난다.'},{t:'검은 화면에 소리만 들리게',v:0,ok:false,fb:'그건 S#1의 시작이야. 여기는 화면이 뿌옇게 보여.'}]}},
+  {cap:'S#12~14는 흐릿한 필터로 촬영해서, 환상이나 과거의 일 같은 느낌을 준다.',btn:'필터를 끼우면',d:3,s:[5]},
+  {cap:'할아버지는 잘못 온 것 같다는 보리에게 잘 왔다고 말하고 시장 가는 길을 알려 준다. 아이의 모험을 응원하고 격려하는 조력자이다.',btn:'할아버지의 역할',d:3,s:[4,6]}],
+ draw(p){const b=IN(p,1),c=IN(p,2),d=IN(p,3),hz=ease(sub(p(2),.1,.6));let s=flat(BGC[1])+head('S#12~14 · 언덕 너머',BLU);
+  s+=G(OUT(p,1),still('w_s12',420,64,300,290,{})+pc('k-bori',200,370,260)+pc('k-hat',200,130,62,{r:-6,op:.9})+arrowTo(290,180,400,150,CORAL,{w:4,dash:'9 6'})+kw(400,425,'내 방에 있던 모자랑 비슷한데?',1,{z:21}));
+  if(b>0&&d<1)s+=G(b*(1-d),still('w_s14',150,60,500,320,{z:L(1.25,1,b),fy:.45})+G(OUT(p,2)*IN(p,1,.45),bub(330,170,'어디 갔지? 구멍이 없네','m',{z:16})+tag(590,400,'S#14 해바라기 마당',{bg:NIGHT,fc:'#ffd166',z:14}))
+    +(c>0?`<rect x="${f1(L(650,400,hz))}" y="60" width="${f1(650-L(650,400,hz))}" height="320" fill="#fff3d6" opacity=".5"/>`+`<g transform="translate(${f1(L(650,400,hz))} 0)"><rect x="-7" y="46" width="14" height="348" rx="6" fill="${MUK}"/></g>`+G(IN(p,2,.3),tag(230,84,'필터가 없다면',{bg:CREAM,z:14})+tag(570,84,'흐릿한 필터',{bg:'#FADE85',z:14}))+kw(400,430,'흐릿한 필터 → 환상 · 과거 같은 느낌',IN(p,2,.45,.95),{z:23}):''));
+  if(d>0)s+=G(d,still('w_s14',60,70,430,290,{z:1.5,fx:.62,fy:.62})+`<rect x="60" y="70" width="430" height="290" fill="#fff6df" opacity=".25"/>`+bub(400,165,'잘 왔어요.','e',{z:20})
+    +G(IN(p,3,.35),arrowTo(520,130,740,130,GRN,{w:6})+say(630,112,'다리 건너 시장',{a:'middle',z:17,c:GRN}))+G(IN(p,3,.55),kw(635,225,'조력자',1,{z:26})+say(635,285,'모험을 응원 · 격려',{a:'middle',z:18})+say(635,320,'푸근하고 친절함',{a:'middle',z:18}))
+    +G(IN(p,3,.75),tag(400,420,'엄마: “안 돼, 위험해.”  ↔  할아버지: “잘 왔어요.”',{bg:'#FADE85',z:17})));
+  return s;},
+ quiz:{q:'S#12~14를 흐릿한 필터로 촬영한 효과는?',o:[{t:'환상이나 과거의 상황 같은 느낌을 준다',ok:1,fb:'맞아(⑤).'},{t:'공사장의 위험을 실감 나게 전한다',fb:'공사장은 S#3이야. 필터는 할아버지를 만나는 S#12~14에 쓰였어(⑤).'}]},
+ final:'S#12~14: 방의 밀짚모자와 비슷한 모자를 쓴 할아버지를 따라감 → 흐릿한 필터 촬영 = 환상이나 과거 같은 느낌. 할아버지 = 아이의 모험을 응원 · 격려하는 조력자(푸근 · 친절).',next:'드디어 채소 가게! 그런데 뭘 사려고 했더라?'},
+
+/* 08 다리와 채소 가게 */
+{nav:'노을과 채소 가게',role:'S#15~16 · 음악과 인서트 몽타주',goal:'잔잔한 음악의 효과와 인서트 몽타주의 의도를 말할 수 있다.',
+ easy:E([["석양","저녁때의 햇빛"],["서정적","감정이 잔잔하게 느껴지는"],["몽타주","짧은 화면을 이어 붙여 새 뜻을 만드는 편집"],["경과","시간이 지나감"]]),
+ q:'가게에 도착한 보리, 왜 아무 말도 못 할까?',
+ steps:[{cap:'S#15. 석양이 물든 다리. 보리가 지나온 골목 풍경이 하나씩 지나가고 잔잔한 음악이 흐른다. 여정이 마무리되어 간다는 느낌이다.',s:[1,2]},
+  {cap:'S#16. 저녁 무렵 시장 채소 가게에 도착한다. 그런데 무엇을 사야 하는지 도무지 생각나지 않는다.',btn:'채소 가게 도착',d:2.8,s:[3]},
+  {cap:'이때 짧은 화면들이 이어진다. 남은 음식, 빨간 고추, 아이스크림 봉지, 빨래, 개집, 통행금지 표지판, 전깃줄, 가로등과 계단.',btn:'이어지는 화면들',d:5,s:[4],
+   ch:{q:'이 화면들을 이어서 보여 준 의도는?',key:'mon',o:[{t:'낮 동안의 여정을 되짚고 시간이 흘렀음을 드러내려고',v:1,fb:'맞아. 모두 보리가 지나온 길의 모습이야.'},{t:'보리가 사야 할 물건을 알려 주려고',v:0,ok:false,fb:'콩나물은 없었어. 이것들을 낮에 어디에서 봤지?'}]}},
+  {cap:'인서트 몽타주는 보리의 낮 동안의 여정을 압축해 되짚어 주면서, 시간의 경과를 드러낸다.',btn:'의도 보기',d:2.8,s:[5]}],
+ draw(p){const b=IN(p,1),c=IN(p,2),d=IN(p,3);let s=c>0?`<rect width="800" height="480" fill="#17131c"/>`:flat(BGC[2]);
+  s+=G(OUT(p,1),still('w_s15',130,60,540,320,{z:L(1.12,1,p(0))})+sno(185,84,'S#15')+[0,1,2].map(j=>noteM(280+j*130,130+(j%2)*22,'#ffd166',1.3)).join('')+kw(400,425,'잔잔하고 서정적인 음악 = 여정의 마무리',1,{z:20}));
+  if(b>0)s+=G(b*OUT(p,2),still('bg_town',70,60,420,310,{z:L(2,3.6,b),fx:.61,fy:.78})+EXT(120,84,1,'상상 그림')+pc('k-bori',640,390,270)+bub(600,130,'음…….','m',{z:24,dir:-1})+kw(300,425,'뭘 사야 했는지 잊어버림',IN(p,1,.4,.9),{z:21}));
+  if(c>0){const F=[['m-table','남은 음식'],['m-chili','빨간 고추'],['w_s16ice','아이스크림 봉지'],['m-laundry','빨래'],['w_s16dog','개집'],['m-barrier','통행금지 표지판'],['m-wires','전깃줄'],['w_s16night','가로등과 계단']],W=300,x0=L(250,792-W*8,sub(p(2),.06,.96));
+   s+=G(c,`<rect x="0" y="92" width="800" height="262" fill="#000"/>`+F.map(([n,t],j)=>{const x=x0+j*W;if(x<-W||x>800)return '';
+      return `<rect x="${f1(x+8)}" y="122" width="${W-16}" height="180" fill="#3a3350"/>`+(n[0]==='w'?`<image href="img/${n}.jpg" x="${f1(x+8)}" y="122" width="${W-16}" height="180" preserveAspectRatio="xMidYMid slice"/>`:pc(n,x+W/2,292,n==='m-chili'?130:155,{sh:0}))+tx(x+W/2,326,t,{a:'middle',z:15,c:'#ffd166',w:700});}).join('')
+     +[...Array(21)].map((_,j)=>{const x=((x0+j*40)%840+840)%840-30;return `<rect x="${f1(x)}" y="99" width="20" height="13" rx="3" fill="#efe6d2"/><rect x="${f1(x)}" y="335" width="20" height="13" rx="3" fill="#efe6d2"/>`;}).join(''))
+     +head('S#16 · 인서트 몽타주',RED)+G(c*OUT(p,3),tx(400,410,'낮에 지나온 것들이 차례로…',{a:'middle',z:18,c:'#fbfaf4',w:700}));
+   if(d>0)s+=kw(400,400,'낮 동안의 여정을 압축해 되짚음',IN(p,3,0,.5),{z:22})+kw(400,450,'+ 시간의 경과를 드러냄',IN(p,3,.35,.9),{z:20,c:'#F1A1BC'});}
+  return s;},
+ quiz:{q:'S#16에 인서트 몽타주를 넣은 의도는?',o:[{t:'낮 동안의 여정을 압축해 되짚고 시간의 경과를 드러내려고',ok:1,fb:'맞아(⑤). 활동 1의 물음!'},{t:'밀짚모자가 중요한 소재임을 암시하려고',fb:'그건 S#1의 인서트야. S#16은 여정을 되짚는 몽타주(⑤).'}]},
+ final:'S#15: 석양 + 잔잔하고 서정적인 음악 → 여정이 마무리되어 감. S#16: 채소 가게에 왔지만 살 것을 잊음 → 인서트 몽타주로 낮 동안의 여정을 압축해 되짚고 시간의 경과를 드러냄.',next:'콩나물을 못 산 보리는 무엇을 들고 왔을까?'},
+
+/* 09 제사상 */
+{nav:'제사상 위의 해바라기',role:'S#17 · 결말',goal:'제사상에 콩나물 대신 해바라기가 놓인 장면의 의미를 생각해 본다.',
+ easy:E([["영정 사진","제사나 장례에 모시는 돌아가신 분의 사진"],["언뜻","잠깐 스치듯이"],["대단원","이야기의 마지막 단계"]]),
+ q:'제사상 위의 저 꽃, 보리는 어떻게 알고 가져왔을까?',
+ steps:[{cap:'S#17. 밤, 할아버지의 제사상이 차려졌다. 하지만 콩나물은 없다.',s:[1]},
+  {cap:'보리가 술잔을 올리고 절을 한다. 제사상 위에는 보리가 가져온 해바라기 한 송이. 아빠는 할아버지가 좋아하시던 꽃인데 어떻게 알았는지 궁금해한다.',btn:'콩나물 대신 놓인 것',d:3,s:[2,3],
+   ch:{q:'사진 속 할아버지를 본 보리가 한동안 서 있었던 까닭은?',key:'ph',o:[{t:'낮에 만난 해바라기 집 할아버지와 닮아 보여서',v:1,fb:'맞아. 밀짚모자를 씌워 보면…!'},{t:'절하는 방법을 잊어버려서',v:0,ok:false,fb:'절은 이미 올렸어. 사진 속 얼굴을 누구와 견주어 볼까?'}]}},
+  {cap:'사진 속 할아버지가 해바라기 집의 할아버지와 닮은 것도 같다. 보리는 한동안 가만히 사진을 쳐다본다.',btn:'사진 속 할아버지',d:3.2,s:[4]}],
+ draw(p){const b=IN(p,1),c=IN(p,2);let s=`<rect width="800" height="480" fill="#231b16"/>`;
+  s+=G(1-c,still('w_s17photo',60,66,430,290,{z:L(1.5,1,b),fy:L(.25,.5,b),fc:'#5b4028'})+G(OUT(p,1),pc('siru',640,330,170,{op:.35})+`<path d="M560 180L720 330M720 180L560 330" stroke="${CORAL}" stroke-width="9" stroke-linecap="round"/>`+kw(400,415,'제사상에 콩나물은 없다',1,{z:22}))
+     +G(b,still('w_s17',530,96,220,150,{fc:'#5b4028'})+G(IN(p,1,.25),`<circle cx="${f1(400)}" cy="${f1(318)}" r="52" fill="none" stroke="#ffd166" stroke-width="5"/>`+tag(640,290,'해바라기 한 송이',{bg:'#FADE85',z:18}))+kw(400,415,'할아버지가 좋아하시던 꽃',IN(p,1,.45,.95),{z:22})));
+  if(c>0)s+=G(c,still('w_s12',70,70,270,262,{z:1.5,fx:.45,fy:.2})+still('w_s17photo',460,70,270,262,{z:1.75,fx:.5,fy:.3,fc:'#5b4028'})
+     +pc('k-hat',602,L(40,140,ease(sub(p(2),.3,.75))),84,{r:-4,op:IN(p,2,.3)})+G(IN(p,2,.6),big(400,215,'≒',54,'#ffd166'))+tx(205,362,'낮에 만난 할아버지',{a:'middle',z:16,c:'#fbfaf4',w:700})+tx(595,362,'사진 속 할아버지',{a:'middle',z:16,c:'#fbfaf4',w:700})
+     +kw(400,425,'언뜻 닮은 것도 같다',IN(p,2,.6,1),{z:24}));
+  return s+head('S#17 · 거실 / 밤',RED);},
+ quiz:{q:'마지막 장면(대단원)에 대한 설명으로 알맞은 것은?',o:[{t:'보리가 해바라기 집 할아버지와 닮아 보이는 사진 속 할아버지를 쳐다본다',ok:1,fb:'맞아(④).'},{t:'보리가 사 온 콩나물을 제사상에 올린다',fb:'콩나물은 끝내 없었어(①). 놓인 것은 해바라기 한 송이야(②).'}]},
+ final:'S#17: 제사상에 콩나물은 없고, 보리가 가져온 해바라기 한 송이(할아버지가 좋아하시던 꽃)가 놓임. 보리는 해바라기 집 할아버지와 닮아 보이는 영정 사진 속 할아버지를 한동안 쳐다본다.',next:'콩나물과 해바라기, 왜 하필 이 둘일까?'},
+
+/* 10 콩나물 ↔ 해바라기 */
+{nav:'콩나물 ↔ 해바라기',role:'유인물 · 대조적인 소재',goal:'콩나물과 해바라기가 각각 어떤 태도와 이어지는지 대조해 말할 수 있다.',
+ easy:E([["대조","둘을 맞대어 다른 점을 드러냄"],["계기","어떤 일이 일어나게 된 까닭이나 기회"],["시루","콩나물을 기르거나 떡을 찌는 그릇"]]),
+ q:'하나는 해를 가려야 자라고, 하나는 해를 봐야 자란다면?',
+ steps:[{cap:'콩나물은 보리가 집을 나서는 계기이다. 해를 가려 주어야 잘 자란다.',s:[1],
+   ch:{q:'콩나물은 아이를 대하는 어떤 태도와 이어질까?',key:'spr',o:[{t:'보호하며 키우는 태도',v:1,fb:'맞아. 천을 덮어 해를 가려 주듯이!'},{t:'모험을 응원하는 태도',v:0,ok:false,fb:'해를 가려 주어야 자란다는 점을 떠올려 봐. 감싸는 쪽일까, 내보내는 쪽일까?'}]}},
+  {cap:'그래서 콩나물은 아이를 보호하며 키우는 태도, 곧 엄마의 태도와 이어진다.',btn:'누구의 태도?',d:2.4,s:[2]},
+  {cap:'해바라기는 보리가 집으로 가지고 들어온 것이다. 해를 보아야 잘 자란다.',btn:'해바라기는?',d:2.6,s:[3]},
+  {cap:'그래서 해바라기는 아이의 모험을 응원하고 격려하는 태도, 곧 할아버지의 태도와 이어진다.',btn:'누구의 태도?',d:2.8,s:[4]}],
+ draw(p){const a=ease(sub(p(0),.1,.8)),b=IN(p,1),c=IN(p,2),d=IN(p,3);
+  let s=`<rect width="400" height="480" fill="#39414f"/><rect x="400" width="400" height="480" fill="${mix('#39414f','#fff0bf',c)}"/>`;
+  s+=pc('siru',200,330,200,{op:1-a*.999})+pc('siru-covered',200,330,L(150,208,a),{op:a})+(c<1?G(1-c,big(600,270,'?',90,'#5a6475')+tx(600,320,'반대쪽에 놓일 것은?',{a:'middle',z:16,c:'#9aa5b8',w:600})):'')+G(a,tag(200,90,'해를 가려 주어야 잘 자람',{bg:CREAM,z:17}))+tag(200,362,'집을 나서는 계기',{bg:'#ADCBE7',z:16});
+  s+=G(b,kw(200,415,'보호하며 키우는 태도',IN(p,1,0,.6),{z:20,c:'#ADCBE7'})+G(IN(p,1,.5),tx(200,458,'= 엄마',{a:'middle',z:18,c:'#fbfaf4',w:800})));
+  if(c>0)s+=G(c,sunO(700,L(150,84,c),30)+still('w_sun',440,130,220,200,{z:L(1,1.3,c),fx:.5,fy:.6,fc:CREAM})+tag(540,90,'해를 보아야 잘 자람',{bg:CREAM,z:17})+tag(600,362,'집으로 가지고 들어옴',{bg:'#FADE85',z:16}));
+  if(d>0)s+=G(d,kw(600,415,'모험을 응원 · 격려하는 태도',IN(p,3,0,.6),{z:18})+G(IN(p,3,.5),tx(600,458,'= 할아버지',{a:'middle',z:18,c:MUK,w:800}))+`<circle cx="400" cy="240" r="34" fill="${CORAL}"/>`+tx(400,251,'↔',{a:'middle',z:26,c:'#fff',w:800}));
+  return s+head('대조적인 소재',RED);},
+ quiz:{q:'해바라기와 관련된 태도는?',o:[{t:'아이의 모험을 응원하고 격려하는 태도',ok:1,fb:'맞아(④). 해를 보아야 자라니까!'},{t:'아이를 보호하며 키우는 태도',fb:'그건 해를 가려 주어야 자라는 콩나물이야(②).'}]},
+ final:'콩나물: 집을 나서는 계기 · 해를 가려야 잘 자람 → 아이를 보호하며 키우는 태도(엄마). 해바라기: 집으로 가지고 들어옴 · 해를 보아야 잘 자람 → 모험을 응원 · 격려하는 태도(할아버지).',next:'보리가 걸어온 길을 지도로 보면?'},
+
+/* 11 여로형 구조 */
+{nav:'여로형 구조',role:'p.76 · 유인물 작품의 구성',goal:'여로형 구조의 뜻을 말하고, 다섯 단계의 줄거리를 순서대로 정리할 수 있다.',
+ easy:E([["여로","여행하는 길"],["서사","이야기"],["하강","최고조를 지나 내려오는 단계"],["대단원","이야기가 끝맺는 단계"]]),
+ q:'집에서 나가 집으로 돌아왔다. 그럼 제자리일까?',
+ steps:[{cap:'인물이 머물던 곳을 떠나 다른 곳을 여행하는 과정이 이야기의 중심이 되는 구조를 여로형 구조라고 한다. 보리도 집을 나와 동네를 돌고 집으로 돌아온다.',s:[1,2]},
+  {cap:'발단: 콩나물을 사러 몰래 집을 나선다. 전개: 길에서 임신부, 공사장 인부, 젊은 여자 등을 만난다.',btn:'발단 · 전개',d:3,s:[3]},
+  {cap:'절정: 밀짚모자를 쓴 할아버지를 따라가 이야기를 나눈다.',btn:'절정',d:2.6,s:[4],
+   ch:{q:'하강 단계에서 보리에게 일어난 일은?',key:'dn',o:[{t:'채소 가게에서 살 것을 잊어버린다',v:1,fb:'맞아. 할아버지가 알려 준 길로 도착했지만!'},{t:'공사장 인부에게 쫓겨난다',v:0,ok:false,fb:'그건 길에서 사람들을 만나는 전개 단계야.'}]}},
+  {cap:'하강: 채소 가게에 도착하지만 살 것을 잊는다. 대단원: 집에 돌아와 사진 속 할아버지를 쳐다본다. 길을 다녀온 보리는 그만큼 자랐다.',btn:'하강 · 대단원',d:3.4,s:[5,2]}],
+ draw(p){const sg=[0,.4,.66,1],v=p(3)>0?L(.66,1,ease(sub(p(3),0,.8))):p(2)>0?L(.4,.66,ease(sub(p(2),0,.7))):L(0,.4,ease(sub(p(1),0,.8)));
+  const pts=along(v),e=pts[pts.length-1],pin2=(j,n,t,op,dx=0,dy=-30)=>{const [x,y]=MAPP[j];return op>0?G(op,`<circle cx="${x}" cy="${y}" r="13" fill="${CORAL}" stroke="#fff" stroke-width="3"/>`+tx(x,y+5,String(n),{a:'middle',z:14,c:'#fff',w:800})+tag(x+dx,y+dy,t,{bg:CREAM,z:14})):'';};
+  let s=`<rect width="800" height="480" fill="#1d2433"/><image href="img/bg_town.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="none" opacity="${f1(p(1)>0?.82:1)}"/>`;
+  s+=`<polyline points="${MAPP.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round" opacity=".85"/>`
+    +(v>0?`<polyline points="${pts.map(q=>q.map(f1).join(',')).join(' ')}" fill="none" stroke="${CORAL}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`:'');
+  s+=pin2(0,1,'발단: 몰래 집을 나섬',IN(p,1),122,16)+pin2(1,2,'전개: 임신부 · 인부',IN(p,1,.45),20,-32)+pin2(2,2,'전개: 젊은 여자 · 개',IN(p,1,.7),20,34)+pin2(4,3,'절정: 밀짚모자 할아버지',IN(p,2,.5),-20,36)+pin2(6,4,'하강: 살 것을 잊음',IN(p,3,.35),0,-34);
+  s+=pc('k-bori',e[0],e[1]+6,74);
+  s+=G(OUT(p,1),kw(400,440,'여로형 구조: 떠남 → 여행 → 돌아옴',1,{z:24}))+(p(3)>.6?kw(400,440,'5 대단원: 집 · 사진 속 할아버지 → 성장',IN(p,3,.6,1),{z:22}):'');
+  return s+head('보리의 길 (상상 지도)',GRN);},
+ quiz:{q:'여로형 구조가 〈콩나물〉에서 하는 역할은?',o:[{t:'보리의 모험과 그를 통한 성장을 보여 준다',ok:1,fb:'맞아(②).'},{t:'보리가 집에만 머물러 있음을 강조한다',fb:'반대야. 머물던 곳을 떠나 여행하는 과정이 중심인 구조야(①).'}]},
+ final:'여로형 구조 = 머물던 곳을 떠나 여행하는 과정이 중심 → 보리의 모험과 성장. 발단(몰래 집을 나섬) → 전개(임신부 · 인부 · 젊은 여자) → 절정(밀짚모자 할아버지) → 하강(채소 가게, 살 것을 잊음) → 대단원(사진 속 할아버지).',next:'영화라서 할 수 있는 표현은 무엇일까?'},
+
+/* 12 영화의 특성 */
+{nav:'영화의 방법 총정리',role:'활동 1 · 3 · 양식의 특성',goal:'영화가 복합 양식임을 알고, 장면 번호와 기법을 짝지을 수 있다.',
+ easy:E([["양식","표현하는 방식"],["단일 양식","한 가지 방식(주로 문자)으로 나타내는 것"],["복합 양식","시각 · 청각 등 여러 방식을 함께 쓰는 것"]]),
+ q:'“엄마, 나 할 수 있어!”를 글로만 읽는다면?',
+ steps:[{cap:'소설은 주로 문자로 나타내는 단일 양식, 영화는 시각적 요소와 청각적 요소를 함께 쓰는 복합 양식이다.',s:[1,2]},
+  {cap:'“엄마, 나 할 수 있어!” 장면에서는 보리의 표정이 보이고 목소리가 들린다. 그래서 하고 싶은 마음이 바로 전해진다.',btn:'장면으로 보기',d:2.8,s:[3]},
+  {cap:'S#1에는 보이스 오버, 어린아이 초점화, 밀짚모자 인서트, 설레는 음악. S#2부터는 눈높이 촬영.',btn:'장면 번호와 기법 ①',d:3,s:[4],
+   ch:{q:'S#12~14에 쓰인 기법은?',key:'ft',o:[{t:'흐릿한 필터 촬영',v:1,fb:'맞아. 할아버지를 만나는 장면!'},{t:'검은 화면의 보이스 오버',v:0,ok:false,fb:'그건 영화의 시작 S#1이야.'}]}},
+  {cap:'S#12~14는 흐릿한 필터, S#15는 잔잔한 음악, S#16은 인서트 몽타주.',btn:'장면 번호와 기법 ②',d:3,s:[4]}],
+ draw(p){const b=IN(p,1),c=IN(p,2);let s=flat(BGC[3])+head('영화 = 복합 양식',HAN);
+  s+=G(OUT(p,1),paper(90,110,250,220,{c:'#fffdf6'})+[...Array(7)].map((_,j)=>ln(118,146+j*26,j===6?230:312,146+j*26,'#8b8174',{w:3})).join('')+kw(215,372,'소설: 문자 중심 → 단일 양식',1,{z:17})
+    +still('w_s2hill',460,110,250,220,{fy:.3})+tag(500,92,'시각',{bg:'#FADE85',z:17})+wave(722,190,HAN,1)+tag(725,120,'청각',{bg:'#CFC8EA',z:17})+kw(585,372,'영화: 시각 + 청각 → 복합 양식',1,{z:17}));
+  if(b>0)s+=G(b*OUT(p,2),still('w_s1',250,80,300,262,{z:L(1,1.15,b)})+G(IN(p,1,.2),tag(120,170,'시각: 삐죽 내민 입 · 표정',{bg:'#FADE85',z:15})+arrowTo(205,190,330,245,CORAL,{w:4}))+G(IN(p,1,.45),tag(680,170,'청각: 목소리 · 말투',{bg:'#CFC8EA',z:15})+wave(565,220,HAN,1))+bub(420,100,'엄마, 나 할 수 있어!','m',{z:15})+kw(400,410,'보고 들으며 심리를 바로 느낌',IN(p,1,.55,1),{z:23}));
+  if(c>0){const X=n=>50+(n-1)*43.5,T=[[1,90,'보이스 오버 · 초점화','상상 · 아이의 시선',2,0],[1,150,'밀짚모자 인서트','중요한 소재 암시',2,.2],[1,210,'설레는 음악','길 떠나는 마음',2,.4],[2,300,'눈높이 촬영(S#2~)','아이의 시각으로',2,.65]],
+     U2=[[13,240,'흐릿한 필터(S#12~14)','환상 · 과거 느낌',0,648],[15,165,'잔잔한 음악','여정의 마무리',.25,690],[16,90,'인서트 몽타주','여정 되짚기 · 시간 경과',.5,786]];
+   s+=G(c,ln(40,400,770,400,MUK,{w:5})+[1,2,3,4,12,13,14,15,16,17].map(n=>`<circle cx="${f1(X(n))}" cy="400" r="${n===1||n>11&&n<17||n===2?9:6}" fill="${n===1||n===2||(n>11&&n<17)?CORAL:'#fff'}" stroke="${MUK}" stroke-width="2.5"/>`+tx(X(n),428,'S#'+n,{a:'middle',z:n>11?10.5:12,c:MUK,w:700,m:n>11&&n%2?1:0})).join('')+tx((X(4)+X(12))/2,390,'중략',{a:'middle',z:13,c:'#8b8174',w:600}));
+   T.forEach(([n,y,t,e,j,at])=>{const v=IN(p,j,at);if(v>0)s+=G(v,`<path d="M${f1(X(n))} 390V${y}H${f1(X(n)+14+(n===2?10:0))}" fill="none" stroke="${CORAL}" stroke-width="2.5"/>`+tx(X(n)+28,y+1,t,{z:17,c:MUK,w:800})+tx(X(n)+28,y+23,'→ '+e,{z:14,c:RED,w:700}));});
+   U2.forEach(([n,y,t,e,at,ex])=>{const v=IN(p,3,at);if(v>0)s+=G(v,`<path d="M${f1(X(n))} 390V${y+34}" fill="none" stroke="${HAN}" stroke-width="2.5"/>`+tx(ex,y+1,t,{a:'end',z:17,c:MUK,w:800})+tx(ex,y+23,'→ '+e,{a:'end',z:14,c:HAN,w:700}));});}
+  return s;},
+ quiz:{q:'장면과 기법의 짝이 알맞은 것은?',o:[{t:'S#16 — 인서트 몽타주',ok:1,fb:'맞아(④). 낮 동안의 여정을 되짚는 장면.'},{t:'S#15 — 검은 화면의 보이스 오버',fb:'검은 화면은 S#1. S#15는 석양과 잔잔한 음악이야(④).'}]},
+ final:'영화 = 시각 + 청각의 복합 양식(소설 = 문자 중심의 단일 양식). S#1 보이스 오버 · 초점화 · 밀짚모자 인서트 · 설레는 음악 / S#2~ 눈높이 촬영 / S#12~14 흐릿한 필터 / S#15 잔잔한 음악 / S#16 인서트 몽타주.',next:'“재밌다”만 쓰면 비평문일까?'},
+
+/* 13 비평문 */
+{nav:'비평문의 평가와 근거',role:'활동 5 · 비평문의 요소',goal:'학생 비평문의 평가와 두 가지 근거를 찾아 말할 수 있다.',
+ easy:E([["비평","가치를 따져 평가함"],["타당하다","이치에 맞다"],["주체적","남에게 기대지 않고 스스로 하는"],["〈바리데기〉","버려진 공주가 부모를 살리려고 먼 길을 떠나는 설화"]]),
+ q:'“이 영화 훌륭해!” 다음에 꼭 와야 할 말은?',
+ steps:[{cap:'비평문은 대상의 가치를 논리적인 근거를 들어 평가한 글이다. 학생은 〈콩나물〉이 두 가지 점에서 훌륭하다고 평가했다.',s:[1,2]},
+  {cap:'첫째, 짧지만 짜임새 있는 여로형 구조이다. 고난을 이겨 내고 성장한다는 점에서 설화 〈바리데기〉를 떠올렸다.',btn:'근거 ①',d:3,s:[3]},
+  {cap:'둘째, 시각적 요소와 청각적 요소를 알맞게 썼다. 올려다보는 듯한 촬영, 흐릿한 필터, 장면에 어울리는 배경 음악이 그 예이다.',btn:'근거 ②',d:3,s:[4],
+   ch:{q:'비평문이 설득력을 얻으려면?',key:'cr',o:[{t:'주체적인 해석에 타당한 근거를 갖춘다',v:1,fb:'맞아. 내 생각 + 근거!'},{t:'전문가의 해석을 그대로 옮긴다',v:0,ok:false,fb:'기존 해석에만 기대면 내 비평이 아니야.'}]}},
+  {cap:'비평문에는 기존 해석에만 기대지 않은 주체적인 해석과 평가가 담겨야 하고, 타당한 근거가 있어야 설득력을 얻는다.',btn:'비평문의 조건',d:2.8,s:[5]}],
+ draw(p){const b=IN(p,1),c=IN(p,2),d=IN(p,3);let s=flat(BGC[3])+head('활동 5 · 학생 비평문',HAN);
+  const roof=L(150,96,Math.max(b,0));s+=`<path d="M150 ${f1(roof+46)}L400 ${f1(roof-26)}L650 ${f1(roof+46)}Z" fill="${CORAL}" stroke="${MUK}" stroke-width="4" stroke-linejoin="round"/>`+tx(400,roof+30,'평가: 훌륭한 영화!',{a:'middle',z:20,c:'#fff',w:800});
+  s+=G(OUT(p,1),pst('w_kong',400,330,200,{})+say(170,330,'근거가 없으면…',{a:'middle',z:18})+say(635,330,'그냥 감상일 뿐',{a:'middle',z:18}));
+  if(b>0)s+=G(b,`<rect x="160" y="${f1(L(440,146,b))}" width="215" height="262" fill="#FADE85" stroke="${MUK}" stroke-width="4"/>`+G(IN(p,1,.35),tx(268,178,'① 여로형 구조',{a:'middle',z:18,c:MUK,w:800})+pst('w_bari',268,275,150,{sh:0})+tx(268,396,'길 위의 고난 → 성장',{a:'middle',z:14,c:MUK,w:700})));
+  if(c>0)s+=G(c,`<rect x="425" y="${f1(L(440,146,c))}" width="215" height="262" fill="#CFC8EA" stroke="${MUK}" stroke-width="4"/>`+G(IN(p,2,.35),tx(532,178,'② 시각 + 청각',{a:'middle',z:18,c:MUK,w:800})+still('w_s14',452,200,160,96,{})+tx(532,334,'올려다보는 촬영',{a:'middle',z:14,c:MUK,w:700})+tx(532,360,'흐릿한 필터',{a:'middle',z:14,c:MUK,w:700})+tx(532,386,'장면에 맞는 음악',{a:'middle',z:14,c:MUK,w:700})));
+  if(b>0)s+=ln(110,410,690,410,MUK,{w:6});
+  s+=d>0?kw(400,446,'주체적 해석 · 평가 + 타당한 근거 = 설득력',IN(p,3,0,.7),{z:21}):G(IN(p,1,.5),tag(400,446,'두 근거가 평가를 떠받친다',{bg:CREAM,z:15}));
+  return s;},
+ quiz:{q:'이 비평문에서 평가의 근거로 든 것은?',o:[{t:'여로형 구조와 시각적 · 청각적 요소의 적절한 활용',ok:1,fb:'맞아(③④).'},{t:'유명한 배우와 많은 제작비',fb:'비평문에 없는 내용이야. 두 근거는 구조와 시각 · 청각 요소였어(③④).'}]},
+ final:'비평문 = 근거를 들어 가치를 평가한 글. 학생의 평가: 훌륭한 영화. 근거 ① 짧지만 짜임새 있는 여로형 구조(〈바리데기〉 연상) ② 시각 · 청각 요소의 적절한 활용(올려다보는 촬영 · 필터 · 음악). 주체적 해석 + 타당한 근거 → 설득력.',next:'같은 영화, 영화관과 휴대폰은 무엇이 다를까?'},
+
+/* 14 공유 매체 */
+{nav:'영화관 vs 온라인',role:'활동 4 · 매체에 따른 공유',goal:'전달 매체에 따라 공유의 특성과 효과가 어떻게 달라지는지 말할 수 있다.',
+ easy:E([["몰입","깊이 빠져듦"],["입체적 음향","여러 방향에서 들리는 소리"],["플랫폼","여러 사람이 콘텐츠를 올리고 보는 온라인 공간"]]),
+ q:'〈콩나물〉, 영화관에서 볼까 온라인으로 볼까?',
+ steps:[{cap:'영화관에서 보면 큰 화면과 입체적인 음향 덕분에 작품에 더 몰입할 수 있다.',s:[1]},
+  {cap:'온라인 동영상 플랫폼에서는 댓글로 감상을 나누고, 같은 감독의 다른 영화를 추천하고 이어서 볼 수 있다.',btn:'온라인으로 보면',d:3,s:[2],
+   ch:{q:'감상을 다른 사람과 바로 주고받기 쉬운 쪽은?',key:'md',o:[{t:'온라인 동영상 플랫폼',v:1,fb:'맞아. 댓글과 추천이 바로 이어지니까.'},{t:'영화관',v:0,ok:false,fb:'영화관의 장점은 큰 화면과 음향으로 몰입하는 것이야.'}]}},
+  {cap:'같은 작품이라도 전달 매체에 따라 공유의 특성과 효과가 달라진다.',btn:'정리',d:2.4,s:[3]}],
+ draw(p){const b=IN(p,1),c=IN(p,2),x=L(180,40,b),w=L(440,340,b);let s=flat(BGC[3])+head('활동 4 · 어디서 볼까',HAN);
+  s+=`<rect x="${f1(x)}" y="70" width="${f1(w)}" height="290" rx="6" fill="#1a1418"/><image href="img/w_s14.jpg" x="${f1(x+22)}" y="86" width="${f1(w-44)}" height="186" preserveAspectRatio="xMidYMid slice"/>`+[...Array(6)].map((_,j)=>`<path d="M${f1(x+20+j*(w-40)/6)} 360v-34q0 -18 ${f1((w-40)/12)} -18t${f1((w-40)/12)} 18v34Z" fill="#b03a3a" stroke="#7a2222" stroke-width="2"/>`).join('')
+    +wave(x+w+8,150,HAN,1-b)+kw(x+w/2,396,'영화관: 큰 화면 · 입체 음향 → 몰입',1,{z:L(21,16,b)});
+  if(b>0)s+=G(b,`<rect x="430" y="70" width="330" height="290" rx="16" fill="#fff" stroke="${MUK}" stroke-width="5"/><image href="img/w_s14.jpg" x="446" y="86" width="298" height="120" preserveAspectRatio="xMidYMid slice"/>`
+    +G(IN(p,1,.25),bx(452,216,220,30,{r:10,f:'#ADCBE7',c:'#8fb2d4',w:1})+tx(464,236,'어릴 때 심부름 생각난다',{z:13,c:MUK,w:600}))+G(IN(p,1,.4),bx(476,252,220,30,{r:10,f:'#CFC8EA',c:'#aaa0d6',w:1})+tx(488,272,'저도요! 괜히 울컥',{z:13,c:MUK,w:600}))
+    +G(IN(p,1,.6),`<image href="img/w_house.jpg" x="452" y="290" width="44" height="62"/>`+tx(508,318,'감독의 다른 영화',{z:13,c:MUK,w:600})+tx(508,338,'〈우리집〉 보러 가기 ▶',{z:13,c:BLU,w:800}))+kw(595,396,'온라인: 댓글 · 추천 → 소통',1,{z:16}));
+  if(c>0)s+=kw(400,446,'전달 매체가 다르면 공유의 특성과 효과도 다르다',c,{z:20});else s+=G(IN(p,1,.5),EXT(710,60,1,'댓글은 예시'));
+  return s;},
+ quiz:{q:'매체에 따른 공유의 특성을 알맞게 짝지은 것은?',o:[{t:'온라인 동영상 플랫폼 — 댓글과 추천으로 감상을 나눔',ok:1,fb:'맞아(②).'},{t:'영화관 — 보면서 댓글을 주고받음',fb:'영화관은 큰 화면과 입체적인 음향으로 몰입하는 것이 특징이야(①).'}]},
+ final:'영화관: 큰 화면 · 입체적 음향 → 몰입. 온라인 동영상 플랫폼: 댓글로 감상 나누기 · 다른 작품 추천. → 같은 작품도 전달 매체에 따라 공유의 특성과 효과가 달라진다.',next:'끝! 큰 틀 정리로 복습해 보자.'}];
+
+/* ---------- 상태와 화면 갱신 (워드투벡 엔진 그대로 + 2-2 수정: 쉬운 문장 카드 · 문장 번호 s · 무대 너비 FS · 새 예시 모드) ---------- */
+const N=SC.length;
+/* 진행 띠: 사건(1~3) → 전반전(4~8) → 후반전(9~15) → 마지막 반격(16~18) */
+const BAND=['S#1 집','S#2~14 길 위','S#15~17 돌아오다','정리: 소재 · 구조 · 비평'],BG=k=>k<5?0:k<8?1:k<10?2:3;
+const $=id=>document.getElementById(id);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k=0,i=0,t=1,st={},auto=false,raf=0,timer=0,full=false,Q={},mode='main',doneAtEnd=true;
+const done=new Set(),cutOpen=new Set();
+const S=()=>mode==='ex'?SC[k].ex:SC[k];
+const pFn=j=>i>j?1:i<j?0:t;
+const last=()=>S().steps.length-1;
+/* 엔진의 문장 나누기 = 스토리보드 ①②… 번호 (18장면 모두 일치 확인) */
+const SENT=SENTS;   /* 스토리보드의 문장 나눔을 그대로 씀(6-1은 엔진 규칙과 결과가 같음) */
+const CIRC='①②③④⑤⑥⑦⑧⑨⑩';
+const TAG='교과서에 실린 〈콩나물〉 장면 사진 · 지도와 조각은 상상 그림',TAGX='원문에 없는 예';
+
+function initDefs(){let d='';
+  for(const n in MK)d+=`<marker id="m-${n}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${MK[n]}"/></marker>`;
+  $('defs').innerHTML=d;
+  let s='';for(let x=20;x<800;x+=40)for(let y=20;y<330;y+=40)s+=`<circle cx="${x}" cy="${y}" r="1" fill="#cfd8ff" opacity=".12"/>`;
+  $('stars').innerHTML=s;}
+
+/* 가장 작은 무대 글자(14)가 화면에서 13px 이상 되게. 1.5배를 넘으면(세로 태블릿·휴대폰) 작은 이름표를 숨긴다 */
+function calcFS(){const w=$('svg').getBoundingClientRect().width||800;FS=Math.min(2.3,Math.max(1,13/(14*w/800)));SM=FS>1.5;FS=Math.min(FS,1.3);}
+const WHO={m:'인물',a:'인물',q:'인물',w:'설명',e:'예',p:'인물'};
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);}
+/* 좁은 화면: 무대에 남은 마지막 말풍선의 문장을 무대 아래 HTML 줄로 옮긴다 */
+function render(){$('layer').innerHTML=S().draw(pFn,st,i);const g=SM&&[...$('layer').querySelectorAll('[data-say]')].pop(),sy=$('say');
+  if(g){const [w,s]=g.dataset.say.split('|');sy.className='say-'+w;sy.innerHTML=`<b>${WHO[w]}</b><span>${esc(s)}</span>`;sy.hidden=false;}else sy.hidden=true;
+  board.draw();}
+
+function srcHTML(){if(mode==='ex')return `새 예시는 시험에 나오지 않아요. 원문은 ${k+1}장면이에요.`;
+  const ss=SENT[k],cur=new Set(S().steps[i].s||[]);
+  if(full)return ss.map((x,j)=>cur.has(j+1)?`<mark>${esc(x)}</mark>`:esc(x)).join(' ');
+  return ss.filter((_,j)=>cur.has(j+1)).map(esc).join(' ');}
+function ezHTML(){
+  if(mode==='ex')return '<table class="map">'+S().map.map(([a,b],j)=>`<tr data-a="mp${j}"><td>${a}</td><td>↔</td><td>${b}</td></tr>`).join('')+'</table>';
+  return (S().steps[i].s||[]).map((n,j)=>{const key=k+'-'+(n-1),c=CUT[key],open=cutOpen.has(key);
+    return `<div class="es"><p data-a="ez${j}"><b>${CIRC[n-1]}</b>${esc(EZ[k][n-1])}</p>`+(c?`<button class="link cut" type="button" data-cut="${key}" aria-expanded="${open}">${open?'끊어 읽기 닫기':'끊어 읽기'}</button>`+(open?`<span class="cutt" data-a="ezc${j}">${esc(c)}</span>`:''):'')+'</div>';}).join('');}
+
+function ui(){const s=S(),stp=s.steps[i],L1=last(),playing=t<1,ex=mode==='ex';
+  $('count').textContent=String(k+1).padStart(2,'0')+' / '+N;
+  $('band').innerHTML=BAND.map((b,j)=>`<span class="${j===BG(k)?'on':j<BG(k)?'past':''}">${b}</span>`).join('<i>→</i>');
+  $('eyebrow').textContent=ex?`${k+1}장면 · 새 예시 · 원문에 없는 예`:`${k+1}장면 · ${SC[k].role}`;$('q').textContent=s.q;
+  $('cap').textContent=stp.cap;
+  const n=$('note');n.textContent=st.note||'';n.className=st.noteBad?'bad':st.note?'good':'';
+  $('dots').innerHTML=s.steps.map((_,j)=>`<i class="${j===i?'now':j<i?'on':''}"></i>`).join('');
+  const c=$('controls');let h='';
+  if(stp.ch&&!playing&&i<L1){h+=`<p class="ask" data-a="ask">${stp.ch.q}</p>`+stp.ch.o.map((o,j)=>`<button class="btn choice" type="button" data-ch="${j}" data-a="ch${j}">${o.t}</button>`).join('');}
+  else if(i<L1){const nb=s.steps[i+1].btn||(i===0?'해 보기':'다음 단계');h+=`<button class="btn primary" type="button" id="bNext"><span>${playing?'바로 보기':nb} ▶</span><small>${i+1} / ${L1}단계</small></button>`;}
+  else if(!playing){if(!ex&&k<N-1)h+=`<button class="btn primary" type="button" id="bNextP"><span>다음 장면: ${SC[k+1].nav} ▶</span><small>${k+2} / ${N}장면</small></button>`;if(!ex&&SC[k].ex)h+=`<button class="btn ex" type="button" id="bEx">새 예시로 보기 ▸ <small>원문에 없는 예로 한 번 더</small></button>`;}
+  c.innerHTML=h;c.hidden=!h;
+  $('tools').innerHTML=(ex?`<button class="btn" type="button" id="bBack">◂ 지문으로 돌아가기</button>`:'')+`<button class="btn" type="button" id="bAuto"${auto?' aria-pressed="true"':''}>${auto?'자동 재생 멈춤':'자동으로 보기'}</button><button class="btn" type="button" id="bPrev"${i===0?' disabled':''}>이전 단계</button><button class="btn" type="button" id="bReset">다시 보기</button>`;
+  c.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{auto=false;pick(stp.ch.o[+b.dataset.ch]);});
+  if($('bNext'))$('bNext').onclick=()=>{if(t<1){t=1;cancelAnimationFrame(raf);fin(false);}else step();};
+  if($('bEx'))$('bEx').onclick=enterEx;if($('bNextP'))$('bNextP').onclick=()=>load(k+1);if($('bBack'))$('bBack').onclick=exitEx;
+  $('bAuto').onclick=toggleAuto;$('bPrev').onclick=prev;$('bReset').onclick=reset;
+  const showFinal=(i===L1&&t>=1)||Q.ok;
+  $('final').hidden=!showFinal;$('quizBox').hidden=!showFinal||!s.quiz;$('nextP').classList.toggle('primary',showFinal&&k<N-1&&!ex);$('finalT').textContent=s.final;$('finalN').textContent='다음 · '+s.next;
+  $('src').innerHTML=srcHTML();$('full').hidden=ex;$('full').textContent=full?'이 단계의 문장만 보기':'장면 전체 읽기';
+  $('ezH').textContent=ex?'지문과 이어 보기':'쉬운 문장';$('ez').innerHTML=ezHTML();
+  $('ez').querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{const key=b.dataset.cut;cutOpen.has(key)?cutOpen.delete(key):cutOpen.add(key);ui();});
+  $('hint').textContent=k<N-1?`다음 장면: ${SC[k+1].q}`:'마지막 장면이에요.';
+  $('prevP').disabled=k===0;$('nextP').disabled=k===N-1;
+  board.draw();sync.changed();}
+
+function quiz(){const z=S().quiz;if(!z)return;const box=$('qopts'),pk=$('picked');$('qq').textContent=z.q;
+  const fb=$('qfb');fb.textContent=Q.msg||'';fb.className='fb '+(Q.msg?(Q.ok?'good':'bad'):'');
+  pk.hidden=true;
+  box.innerHTML=z.o.map((o,j)=>`<button type="button" data-o="${j}" data-a="qo${j}" class="${Q.sel===j?(o.ok?'right':'wrong'):''}">${o.t}</button>`).join('');
+  box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const j=+b.dataset.o,o=z.o[j];Q.sel=j;Q.ok=!!o.ok;Q.msg=o.fb;if(o.ok&&mode==='main'){done.add(k);nav();}quiz();ui();});}
+
+function nav(){$('nav').innerHTML=SC.map((s,j)=>`<li><button type="button" data-k="${j}"${j===k?' aria-current="true"':''} class="${done.has(j)?'done':''}"><span class="n">${String(j+1).padStart(2,'0')}</span><span>${s.nav}</span></button></li>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.k));
+  const cur=$('nav').querySelector('[aria-current]'),bar=$('nav').parentElement;
+  if(cur&&innerWidth<=1120){const a=cur.getBoundingClientRect(),b=bar.getBoundingClientRect();bar.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2);}}
+
+function stopAll(){cancelAnimationFrame(raf);clearTimeout(timer);}
+function setMode(m){mode=m;$('stage').classList.toggle('ex',m==='ex');$('tag').textContent=m==='ex'?TAGX:TAG;}
+function load(n){stopAll();k=n;i=0;t=1;st={};auto=false;full=false;Q={msg:'',ok:false,sel:null};setMode('main');board.clear(true);
+  const s=SC[k];$('role').textContent=s.role;$('goal').textContent=s.goal;
+  $('easyBox').hidden=!s.easy;$('easy').innerHTML=s.easy||'';
+  nav();render();ui();quiz();
+  try{localStorage.setItem('sprout21-k',String(k));}catch(e){}
+  try{history.replaceState(null,'','#p'+(k+1));}catch(e){}}
+/* 새 예시 모드: 같은 엔진으로 SC[k].ex의 단계·그림·확인 질문을 잠시 대신 그린다 */
+function enterEx(){stopAll();setMode('ex');i=0;t=1;st={};auto=false;Q={msg:'',ok:false,sel:null};render();ui();quiz();}
+function exitEx(){stopAll();setMode('main');i=last();t=1;st={};auto=false;Q={msg:'',ok:false,sel:null};render();ui();quiz();}
+function step(){if(i>=last())return;i++;t=0;st.note='';st.noteBad=false;run();}
+function run(){stopAll();const d=(S().steps[i].d||2.8)*1500;
+  if(rm){t=1;render();fin();return;}
+  let t0=null;const f=now=>{if(t0===null)t0=now;t=cl((now-t0)/d);render();if(t<1)raf=requestAnimationFrame(f);else fin();};
+  raf=requestAnimationFrame(f);ui();}
+function fin(){render();if(doneAtEnd&&i===last()&&mode==='main'){done.add(k);nav();}ui();
+  if(auto){if(i<last()){timer=setTimeout(()=>{const ch=S().steps[i].ch;if(ch)pick(ch.o.find(o=>o.ok!==false));else step();},1200);}else{auto=false;ui();}}}
+function pick(o){const ch=S().steps[i].ch;
+  if(o.ok===false){st.wrong=o.v;st.note=o.fb;st.noteBad=true;render();ui();return;}
+  st[ch.key]=o.v;st.wrong=null;const fb=o.fb||'';step();st.note=fb;st.noteBad=false;ui();}
+function prev(){if(i===0)return;stopAll();auto=false;i--;t=1;st.note='';st.noteBad=false;st.wrong=null;render();ui();}
+function reset(){stopAll();auto=false;i=0;t=1;st={};render();ui();}
+function toggleAuto(){if(auto){auto=false;stopAll();if(t<1){t=1;render();}ui();return;}
+  auto=true;if(i===last()){i=0;t=1;st={};render();}
+  const ch=S().steps[i].ch;if(ch)pick(ch.o.find(o=>o.ok!==false));else step();}
+
+$('full').onclick=()=>{full=!full;ui();};
+['srcBox','easyBox'].forEach(id=>$(id).addEventListener('toggle',()=>{board.draw();sync.changed();}));
+$('prevP').onclick=()=>k>0&&load(k-1);$('nextP').onclick=()=>k<N-1&&load(k+1);
+if(innerWidth<=760){$('srcBox').open=false;}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const f=FS;calcFS();if(f!==FS)render();},150);});
+/* ---------- 칠판 선을 '무엇 위에 그렸는지'로 저장 ----------
+   무대 위 = 무대 너비 비율(n) · 글자 위 = 가장 가까운 글자 한 자 기준(c, 글자 크기 단위) · 그 밖 = 그 칸 왼쪽 위 기준(b).
+   그래서 학생 화면 크기·줄바꿈이 달라도 같은 그림·같은 글자 위에 다시 그려진다.
+   글자·칸 기준 선은 그 칸 글이 그릴 때와 같을 때만 보인다(단계가 바뀌어 글이 바뀌면 숨었다가 돌아오면 다시 보임). */
+const A=(()=>{
+  const BIG=new Set(['top','app','main','aside','body']);
+  const hash=s=>{let h=0;for(let j=0;j<s.length;j++)h=(h*31+s.charCodeAt(j))|0;return (h>>>0).toString(36);};
+  const el=id=>id==='body'?document.body:document.querySelector(`[data-a="${id}"]`);
+  const texts=e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),a=[];let n;while((n=w.nextNode()))a.push(n);return a;};
+  function box(e,ci){for(const n of texts(e)){if(ci<n.length){const r=document.createRange();r.setStart(n,ci);r.setEnd(n,ci+1);const b=r.getClientRects()[0];
+      return b&&b.height?{x:b.left+scrollX,y:b.top+scrollY,u:(parseFloat(getComputedStyle(n.parentElement).fontSize)||16)/100}:null;}ci-=n.length;}return null;}
+  function caret(x,y){if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);return c&&[c.offsetNode,c.offset];}
+    if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r&&[r.startContainer,r.startOffset];}return null;}
+  const map=(pts,f)=>pts.flatMap(([x,y])=>f(x,y).map(Math.round));
+  function pin(pts){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+    const cx=(x0+x1)/2-scrollX,cy=(y0+y1)/2-scrollY,g=$('stage').getBoundingClientRect();
+    if(cx>=g.left&&cx<=g.right&&cy>=g.top&&cy<=g.bottom){const L=g.left+scrollX,T=g.top+scrollY,W=g.width/1e4;return {m:'n',a:'stage',p:map(pts,(x,y)=>[(x-L)/W,(y-T)/W])};}
+    const c=caret(cx,cy),h=c&&c[0]&&c[0].nodeType===3&&c[0].parentElement.closest('[data-a]');
+    if(h&&!BIG.has(h.dataset.a)){const tx=h.textContent;let ci=0;for(const n of texts(h)){if(n===c[0]){ci+=Math.min(c[1],n.length-1);break;}ci+=n.length;}
+      if(/\s/.test(tx[ci]||' '))for(let d=1;d<6;d++){if(tx[ci+d]&&!/\s/.test(tx[ci+d])){ci+=d;break;}if(ci-d>=0&&!/\s/.test(tx[ci-d])){ci-=d;break;}}
+      const b=box(h,ci);if(b)return {m:'c',a:h.dataset.a,h:hash(tx),i:ci,p:map(pts,(x,y)=>[(x-b.x)/b.u,(y-b.y)/b.u])};}
+    const e=document.elementsFromPoint(cx,cy).map(x=>x.closest('[data-a]')).find(Boolean)||document.body,id=e===document.body?'body':e.dataset.a,r=e.getBoundingClientRect(),L=r.left+scrollX,T=r.top+scrollY;
+    return {m:'b',a:id,h:BIG.has(id)?'':hash(e.textContent),p:map(pts,(x,y)=>[(x-L)*2,(y-T)*2])};}
+  function place(s){const e=el(s.a);if(!e||(s.h&&hash(e.textContent)!==s.h))return null;let f;
+    if(s.m==='c'){const b=box(e,s.i);if(!b)return null;f=(x,y)=>[b.x+x*b.u,b.y+y*b.u];}
+    else{const r=e.getBoundingClientRect();if(!r.width)return null;const L=r.left+scrollX,T=r.top+scrollY,W=s.m==='n'?r.width/1e4:.5;f=(x,y)=>[L+x*W,T+y*W];}
+    const out=[];for(let j=0;j+1<s.p.length;j+=2)out.push(f(s.p[j],s.p[j+1]));return out;}
+  return {pin,place};})();
+
+/* ---------- 칠판: 페이지 위에 덧그리기 ----------
+   지문 데이터는 바꾸지 않는다. 혼자 볼 때 선은 메모리에만 있고, 수업 연결 중에는 학생 화면으로 보내려고 수업 기록(live/ink)에만 쓴다.
+   장면을 옮기면 지워진다. */
+const board=(()=>{const cv=$('board'),ctx=cv.getContext('2d'),bar=$('boardBar'),W={pen:3,hl:22};
+  let on=false,view=false,tool='pen',col={pen:'#e5484d',hl:'#ffe14d'},strokes=[],hist=[],cur=null,dpr=1,raf=0;
+  const api={hook:null},tell=d=>api.hook&&api.hook(d);
+  function size(){dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);draw();}
+  function line(s,P){ctx.globalAlpha=s.t==='hl'?.38:1;ctx.strokeStyle=s.c;ctx.lineWidth=W[s.t];ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+    P.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));if(P.length===1)ctx.lineTo(P[0][0]+.1,P[0][1]);ctx.stroke();}
+  function draw(){if(!on)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr,0,0,dpr,-scrollX*dpr,-scrollY*dpr);
+    for(const s of strokes){const P=A.place(s);if(P)line(s,P);}if(cur&&cur.raw)line(cur,cur.raw);ctx.globalAlpha=1;}
+  const pt=e=>[e.clientX+scrollX,e.clientY+scrollY];
+  /* 지우개는 닿은 선을 통째로 지운다 */
+  function erase(p){const hit=strokes.filter(s=>{const P=A.place(s);return P&&P.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<14+W[s.t]/2);});
+    if(hit.length){strokes=strokes.filter(s=>!hit.includes(s));hist.push({back:hit});draw();tell({del:hit.map(s=>s.id)});}}
+  /* 손을 떼면 점을 줄이고(1.5px 간격) 무엇 위에 그렸는지 기준으로 바꿔 저장한다. 판·도구 막대는 잠시 비켜서 아래를 본다 */
+  function finish(c){const P=[];for(const q of c.raw){const l=P[P.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>=1.5)P.push(q);}
+    const pe=cv.style.pointerEvents;cv.style.pointerEvents='none';bar.style.pointerEvents='none';
+    try{return {id:Math.random().toString(36).slice(2,9),t:c.t,c:c.c,...A.pin(P)};}finally{cv.style.pointerEvents=pe;bar.style.pointerEvents='';}}
+  cv.addEventListener('pointerdown',e=>{if(tool==='hand'||view)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const p=pt(e);
+    if(tool==='eraser'){cur={eraser:1};erase(p);return;}cur={t:tool,c:col[tool],raw:[p]};draw();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;const p=pt(e);if(cur.eraser){erase(p);return;}cur.raw.push(p);draw();});
+  const end=()=>{const c=cur;cur=null;if(c&&!c.eraser){const s=finish(c);strokes.push(s);hist.push({add:s});draw();tell({add:[s]});}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  function undo(){const h=hist.pop();if(!h)return;if(h.add){strokes=strokes.filter(s=>s!==h.add);tell({del:[h.add.id]});}else{strokes=strokes.concat(h.back);tell({add:h.back});}draw();}
+  function clear(reset){if(reset){strokes=[];hist=[];cur=null;draw();tell({clr:1});return;}if(strokes.length){hist.push({back:strokes});strokes=[];draw();tell({clr:1});}}
+  function setTool(t){tool=t;cv.style.pointerEvents=view||t==='hand'?'none':'auto';paint();}
+  function paint(){const b=$('bBoard');b.textContent=on?'칠판 끄기':'칠판 켜기';b.setAttribute('aria-pressed',on);
+    bar.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tool===tool));
+    bar.querySelectorAll('[data-col]').forEach(x=>{const [t,c]=x.dataset.col.split('|');x.hidden=t!==tool;x.setAttribute('aria-pressed',col[t]===c);});}
+  function setOn(v){on=v;document.body.classList.toggle('board-on',on);cv.hidden=!on;bar.hidden=!on||view;if(on){size();setTool(tool);}paint();}
+  function toggle(){setOn(!on);tell({on:1});}
+  $('bBoard').onclick=toggle;$('bBoardOff').onclick=toggle;$('bUndo').onclick=undo;$('bClear').onclick=()=>clear(false);
+  bar.querySelectorAll('[data-tool]').forEach(x=>x.onclick=()=>setTool(x.dataset.tool));
+  bar.querySelectorAll('[data-col]').forEach(x=>x.onclick=()=>{const [t,c]=x.dataset.col.split('|');col[t]=c;paint();});
+  api.draw=()=>{if(on&&strokes.length){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}};
+  addEventListener('scroll',api.draw,{passive:true});
+  addEventListener('resize',()=>{if(on)size();});
+  new ResizeObserver(api.draw).observe(document.querySelector('.app'));
+  if(document.fonts)document.fonts.ready.then(api.draw);
+  paint();
+  Object.assign(api,{clear,
+    set(list){strokes=list.slice();hist=[];cur=null;draw();},  // 학생 화면: 선생님 선으로 바꾸기
+    setOn(v){v=!!v;if(v!==on)setOn(v);},
+    view(v){view=v;cur=null;setOn(on);}});                     // 학생 화면: 그리기·도구 막대 없음
+  Object.defineProperties(api,{strokes:{get:()=>strokes},on:{get:()=>on}});
+  return api;})();
+
+/* ---------- 혼자 읽기(자습) ----------
+   수업 없이 지우가 5장면을 끝까지 읽는 판. 장면마다 ① 그림·쉬운 문장 → ② 지문 요약 다시 읽기 → ③ 확인 질문.
+   ✓는 확인 질문을 맞혀야 붙는다. 읽은 곳·맞힌 장면은 이 기기(브라우저)에만 저장한다. 칠판·수업 연결은 없다. */
+doneAtEnd=false;
+const SAVE='sprout21-solo';
+const solved=new Set(),rr=new Set();let first={},lastSaved='',celebrated=false;
+const sync={changed:soloUI,init(){}};   // 엔진의 ui()가 끝날 때마다 혼자 읽기 화면을 맞춘다
+
+function readSave(){try{const v=JSON.parse(localStorage.getItem(SAVE)||'null');if(v&&Number.isInteger(v.k)&&v.k>=0&&v.k<N)return v;}catch(e){}return null;}
+function writeSave(){const j=JSON.stringify({k,solved:[...solved],first,rr:[...rr]});if(j===lastSaved)return;lastSaved=j;try{localStorage.setItem(SAVE,j);}catch(e){}}
+const okK=x=>Number.isInteger(x)&&x>=0&&x<N;
+
+function soloUI(){const ex=mode==='ex',atEnd=i===last()&&t>=1;
+  if(!ex&&Q.sel!=null&&!(k in first))first[k]=!!Q.ok;                 // 처음 고른 답이 맞았는지
+  if(!ex&&Q.ok&&!solved.has(k)){solved.add(k);done.add(k);nav();}
+  const R=$('reread'),showR=!ex&&atEnd;
+  R.hidden=!showR;if(showR&&R.dataset.k!==String(k))fillReread();
+  $('rrDone').hidden=rr.has(k);
+  if(!ex)$('quizBox').hidden=!(showR&&rr.has(k))||!S().quiz;
+  $('nextP').classList.toggle('primary',!ex&&solved.has(k)&&k<N-1);
+  const step=solved.has(k)?3:!atEnd?0:rr.has(k)?2:1;
+  $('route').hidden=ex;$('route').querySelectorAll('li').forEach((li,j)=>li.className=j<step?'past':j===step?'now':'');
+  const live=$('live');live.hidden=false;live.className='live own'+(solved.size===N?' ok':'');live.textContent=`완료 ${solved.size} / ${N}`;
+  writeSave();
+  if(solved.size===N&&!celebrated){celebrated=true;setTimeout(()=>card('end'),900);}}
+
+/* ② 지문 요약 다시 읽기: 장면 전체를 원래 글로. 문장을 누르면 그 문장의 쉬운 말(+끊어 읽기)이 열린다 */
+function fillReread(){$('reread').dataset.k=k;
+  $('rrText').innerHTML=SENT[k].map((s,j)=>{const c=CUT[k+'-'+j];
+    return `<div class="rs"><button type="button" class="rs-s" aria-expanded="false"><b>${CIRC[j]}</b>${esc(s)}</button>`
+      +`<div class="rs-e" hidden><span class="rs-l">쉬운 말</span>${esc(EZ[k][j])}`+(c?`<span class="rs-l">끊어 읽기</span>${esc(c)}`:'')+'</div></div>';}).join('');
+  $('rrText').querySelectorAll('.rs-s').forEach(b=>b.onclick=()=>{const e=b.nextElementSibling,o=e.hidden;e.hidden=!o;b.setAttribute('aria-expanded',o);});}
+$('rrDone').onclick=()=>{rr.add(k);ui();$('quizBox').scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});};
+
+/* 첫 화면 · 내 진행 · 끝 화면 (한 카드를 내용만 바꿔 쓴다) */
+function grid(){return '<div class="g18">'+SC.map((s,j)=>{const c=solved.has(j)?(first[j]===false?'g2':'g1'):'';
+    return `<button type="button" class="${c}" data-go="${j}" title="${esc(s.nav)}">${String(j+1).padStart(2,'0')}${solved.has(j)?' ✓':''}</button>`;}).join('')+'</div>'
+  +'<p class="legend"><i class="g1"></i>처음에 바로 맞힘 <i class="g2"></i>다시 풀어서 맞힘 <i></i>아직</p>';}
+/* 이어 읽기: 마지막에 보던 장면을 이미 맞혔으면 그다음 안 끝낸 장면부터 */
+const resumeK=v=>{if(!solved.has(v))return v;for(let j=1;j<N;j++){const x=(v+j)%N;if(!solved.has(x))return x;}return v;};
+function card(kind){const I=$('intro'),c=$('introCard'),n=solved.size,sv=readSave(),rk=sv?resumeK(sv.k):0;let h='';
+  if(kind==='end'){const miss=[...solved].filter(j=>first[j]===false).sort((a,b)=>a-b),hit=n-miss.length;
+    h=`<p class="eyebrow">혼자 읽기 · 마침</p><h2>끝까지 읽었어요!</h2>`
+      +`<p class="big">확인 질문을 처음에 바로 맞힌 장면 <b>${hit} / ${N}</b></p>`
+      +(miss.length?`<p>다시 보면 좋은 장면: ${miss.map(j=>`<button type="button" class="link" data-go="${j}">${j+1}장면</button>`).join(' · ')}</p>`:'<p>모든 장면을 처음에 바로 맞혔어요.</p>')
+      +grid()+'<p class="small">이 화면을 캡처해서 선생님께 보내 주세요.</p><div class="acts"><button type="button" class="btn primary" data-act="close">닫기</button></div>';}
+  else{const back=sv&&(n>0||sv.k>0);
+    h=`<p class="eyebrow">혼자 읽기 · 문학과 영상 2-1</p><h2>콩나물 — 문학과 영상의 해석과 비평</h2>`
+      +(back?`<p>${n?`${N}장면 중 <b>${n}장면</b>을 끝냈어요.`:'읽던 곳이 저장돼 있어요.'} 이어서 읽어요.</p>`+grid()
+        :`<p>지문 요약과 그림 장면으로 혼자서 끝까지 읽어요. 한 장면은 이렇게 읽어요.</p>`)
+      +'<ol class="how"><li><b>그림 보며 쉬운 문장 읽기</b>버튼을 눌러 장면을 넘기면, 그 장면의 문장이 쉬운 말로 나와요.</li>'
+      +'<li><b>지문 요약 다시 읽기</b>같은 장면을 조금 더 자세한 글로 읽어요. 교과서를 펴고 함께 보세요. 막히는 문장은 누르면 쉬운 말이 나와요.</li>'
+      +'<li><b>확인 질문</b>맞히면 그 장면에 ✓가 붙어요.</li></ol>'
+      +'<p class="small">한 장면에 3~5분, 전체 1시간쯤 걸려요. 나눠 읽어도 돼요. 읽은 곳은 이 기기에 저장돼요.</p><div class="acts">'
+      +(back?`<button type="button" class="btn primary" data-act="resume">이어서 읽기 · ${rk+1}장면</button><button type="button" class="btn" data-act="restart">1장면부터</button><button type="button" class="link" data-act="tour">화면 사용법 보기</button>`
+        :'<button type="button" class="btn primary" data-act="tour1">사용법 보고 시작</button><button type="button" class="btn" data-act="start">바로 시작</button>')+'</div>';}
+  c.innerHTML=h;I.hidden=false;const p=c.querySelector('.primary');if(p)p.focus();
+  c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{I.hidden=true;load(+b.dataset.go);scrollTo(0,0);});
+  c.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;I.hidden=true;
+    if(a==='resume')load(rk);else if(a==='restart'||a==='start'||a==='tour1')load(0);
+    scrollTo(0,0);if(a==='tour'||a==='tour1')tour(0);});}
+$('live').onclick=()=>card(solved.size===N?'end':'intro');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('intro').hidden=true;tour(-1);}});
+
+/* 30초 화면 사용법: 화면의 한 곳씩 밝히고 설명한다 */
+const TOUR=[['#stage','그림이 이 장면 내용을 보여 줘요. 그림 아래 자막도 같이 읽어요.'],
+  ['#controls','이 버튼으로 다음 장면으로 넘어가요. 질문이 나오면 답을 골라야 넘어가요. 놓쳤으면 ‘이전 단계’로 돌아가요.'],
+  ['#ezBox','지금 장면의 문장을 쉬운 말로 바꾼 거예요. 이걸 먼저 읽어요. 어려운 문장은 ‘끊어 읽기’도 눌러 봐요.'],
+  ['#srcBox','같은 내용을 조금 더 자세히 쓴 글이에요. 쉬운 문장을 읽고 나서 교과서에서 같은 말을 찾아봐요.'],
+  ['#easyBox','모르는 낱말은 여기서 찾아요.'],
+  ['nav','장면 목록이에요. 확인 질문을 맞힌 장면에 ✓가 붙어요. 위쪽 ‘완료’를 누르면 내 진행이 보여요.']];
+let ti=-1;
+function tour(n){ti=n;const T=$('tour');if(n<0||n>=TOUR.length){T.hidden=true;ti=-1;return;}
+  const el=document.querySelector(TOUR[n][0]);if(el.tagName==='DETAILS')el.open=true;
+  $('tourMsg').textContent=TOUR[n][1];$('tourN').textContent=`${n+1} / ${TOUR.length}`;$('tourNext').textContent=n===TOUR.length-1?'시작하기':'다음';
+  T.hidden=false;el.scrollIntoView({block:'center'});place();$('tourNext').focus();}
+function place(){if(ti<0)return;const el=document.querySelector(TOUR[ti][0]),r=el.getBoundingClientRect(),g=$('tourRing'),c=$('tourCard'),p=6;
+  Object.assign(g.style,{left:r.left-p+'px',top:Math.max(-p,r.top-p)+'px',width:r.width+2*p+'px',height:Math.min(r.height+2*p,innerHeight+p-Math.max(-p,r.top-p))+'px'});
+  const w=Math.min(360,innerWidth-32);c.style.width=w+'px';const h=c.offsetHeight;
+  const y=r.bottom+14+h<=innerHeight-12?r.bottom+14:r.top-14-h>=12?r.top-14-h:innerHeight-h-12;
+  c.style.left=Math.min(Math.max(16,r.left),innerWidth-w-16)+'px';c.style.top=y+'px';}
+$('tourNext').onclick=()=>{if(ti===TOUR.length-1){tour(-1);scrollTo(0,0);}else tour(ti+1);};
+$('tourSkip').onclick=()=>{tour(-1);scrollTo(0,0);};
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+$('bHelp').onclick=()=>tour(0);
+
+/* 시작: 저장된 진행을 살리고 첫 화면을 띄운다 */
+initDefs();calcFS();
+{const sv=readSave();
+  if(sv){(Array.isArray(sv.solved)?sv.solved:[]).forEach(x=>okK(x)&&solved.add(x));(Array.isArray(sv.rr)?sv.rr:[]).forEach(x=>okK(x)&&rr.add(x));
+    if(sv.first&&typeof sv.first==='object')for(const [a,b] of Object.entries(sv.first))if(okK(+a)&&typeof b==='boolean')first[+a]=b;}
+  celebrated=solved.size===N;solved.forEach(x=>done.add(x));
+  load(sv?resumeK(sv.k):0);$('live').title='내 진행 보기';card('intro');}
+</script>
