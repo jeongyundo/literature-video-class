@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>단어 시험 · 매체 의사소통</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+/* Layout: 한 줄 단 하나. 고르기(범위 → 시작) → 문제(진행 줄 · 물음 · 선지 4 · 다음) → 결과(점수 · 틀린 단어). */
+:root{--bg:#eceff6;--surface:#fff;--ink:#141a2d;--muted:#596181;--line:#d6dbe8;--accent:#7a4bb0;--accent-ink:#fff;--ok:#12805a;--bad:#bf3a31;
+ --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;--serif:"Nanum Myeongjo","AppleMyungjo",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0e1b;--surface:#121a2e;--ink:#e5e9f5;--muted:#97a0bd;--line:#252e48;--accent:#c09bf0;--accent-ink:#0a0e1b;--ok:#3fcf92;--bad:#ff6f61;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:680px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:16px}
+header a{color:var(--muted);font-size:14px;text-decoration:none}header a:hover{text-decoration:underline}
+h1{margin:0;font:800 28px/1.3 var(--serif)}h2{margin:28px 0 8px;font-size:17px}
+p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
+fieldset{margin:0 0 18px;padding:0;border:0}legend{padding:0 0 6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-weight:500}
+.chips input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.main{display:block;width:100%;min-height:52px;margin:0 0 10px;padding:12px 16px;border:1.5px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:18px;font-weight:700}
+.main.sub{background:var(--surface);color:var(--ink);border-color:var(--line);font-size:16px;font-weight:600}.main:disabled{opacity:.45;cursor:default}
+progress{display:block;width:100%;height:8px;margin:0 0 20px;appearance:none;border:0;border-radius:4px;background:var(--line);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}
+.ask{margin:0 0 4px;color:var(--accent);font-weight:700}.word{margin:0 0 18px;font:800 32px/1.35 var(--serif)}.word.mean{font:700 22px/1.5 var(--sans)}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:0 6px;width:100%;min-height:52px;margin:0 0 8px;padding:12px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:17px;color:var(--ink)}
+.opt:hover:enabled{border-color:var(--accent)}.opt:disabled{cursor:default}
+.opt small{grid-column:2;color:var(--muted);font-size:14px;line-height:1.5}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.opt b{font-size:13px}.opt.ok b{color:var(--ok)}.opt.no b{color:var(--bad)}
+.res{margin:14px 0 8px;font-size:18px;font-weight:700}.res.ok{color:var(--ok)}.res.no{color:var(--bad)}
+.card{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.card p{margin:0}.card strong{font-size:18px}.score{margin:0;font:800 44px/1.2 var(--serif)}
+</style>
+</head>
+<body><div class="wrap">
+<header><a href="../">← 수업 첫 화면</a><span class="muted" id="where"></span></header>
+<main id="app"></main>
+<noscript>이 시험은 자바스크립트를 켜야 풀 수 있어.</noscript>
+</div>
+<script src="data.js"></script><script src="quiz.js"></script>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),C='①②③④',KEY='media-vocab',LV={3:'어려움',2:'보통',1:'쉬움'};
+let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const S=D.s||={},SET=D.set={u:'0',lv:'0',type:'mix',n:'20',...D.set};          // S[단어 번호] = 1 맞힘 · -1 틀림
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+const pool=()=>V.filter(v=>(SET.u==='0'||v.u==SET.u)&&(SET.lv==='0'||v.lv==SET.lv)&&(SET.type==='mix'||canAsk(v,SET.type)));
+const wrongList=()=>V.filter(v=>S[v.id]===-1);
+let T=null;                                                                    // 지금 시험 {qs, i, miss, picked}
+
+const chips=(name,title,list)=>`<fieldset><legend>${title}</legend><div class="chips">${list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${SET[name]===v?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
+function home(){T=null;$('where').textContent='';
+  app.innerHTML=`<h1>매체 의사소통 단어 시험</h1><p class="muted">맞힌 단어 ${V.filter(v=>S[v.id]===1).length}개 · 틀린 단어 ${wrongList().length}개 · 전체 ${V.length}개</p>
+  <form id="f">${chips('u','단원',[['0','전체'],...Object.keys(UNITS).map(u=>[u,u+'단원'])])}
+  <p class="muted" id="uname"></p>
+  ${chips('lv','난이도',[['0','전체'],['3','어려움'],['2','보통'],['1','쉬움']])}
+  ${chips('type','문제 종류',[['mix','섞어서'],...Object.entries(TYPES)])}
+  ${chips('n','문제 수',[['10','10문제'],['20','20문제'],['40','40문제']])}
+  <button class="main" id="go"></button></form>
+  <button type="button" class="main sub" id="again" ${wrongList().length?'':'disabled'}>틀린 단어만 다시 풀기 (${wrongList().length}개)</button>
+  <p class="muted">안 풀었거나 틀린 단어가 먼저 나와. 기록은 이 기기에만 남아.</p>`;
+  const show=()=>{const p=pool(),left=p.filter(v=>S[v.id]!==1).length;$('uname').textContent=UNITS[SET.u]||'';$('uname').hidden=!UNITS[SET.u];
+    $('go').textContent=`시험 시작 (남은 단어 ${left}개)`;$('go').disabled=!p.length};show();
+  $('f').onchange=e=>{SET[e.target.name]=e.target.value;save();show()};
+  $('f').onsubmit=e=>{e.preventDefault();start(pick(pool(),+SET.n,S),SET.type)};
+  $('again').onclick=()=>start(pick(wrongList(),+SET.n,S),'mix');scrollTo(0,0)}
+
+function start(words,type){if(!words.length)return home();
+  T={i:0,miss:[],picked:null,qs:words.map(v=>makeQ(v,type==='mix'?shuffle(Object.keys(TYPES).filter(t=>canAsk(v,t)))[0]:type))};ask()}
+
+const ASK={m2w:'이 뜻을 가진 단어는?',w2m:'이 단어의 뜻은?',syn:'뜻이 비슷한 말은?',ant:'뜻이 반대인 말은?'};
+const info=v=>`<div class="card"><p><strong>${v.w}</strong> <span class="muted">교과서 ${v.p.join(', ')}쪽</span></p><p>${v.m}</p>${v.syn.length?`<p class="muted">비슷한 말: ${v.syn.join(', ')}</p>`:''}${v.ant.length?`<p class="muted">반대말: ${v.ant.join(', ')}</p>`:''}</div>`;
+function ask(){const q=T.qs[T.i],n=T.qs.length,p=T.picked,done=p!==null;$('where').textContent=`${T.i+1} / ${n}`;
+  app.innerHTML=`<progress max="${n}" value="${T.i+done}" aria-label="진행"></progress><p class="ask">${ASK[q.type]}</p><p class="word ${q.type==='m2w'?'mean':''}" id="word" tabindex="-1">${q.type==='m2w'?q.v.m:q.v.w}</p>`
+  +q.opts.map((o,i)=>`<button type="button" class="opt ${done?(o.ok?'ok':i===p?'no':''):''}" data-o="${i}" ${done?'disabled':''}><span>${C[i]}</span><span>${o.t}${done&&(o.ok||i===p)?` <b>${o.ok?'정답':'내가 고른 답'}</b>`:''}</span>${done&&!o.ok?`<small>${o.ex}</small>`:''}</button>`).join('')
+  +(done?`<p class="res ${q.opts[p].ok?'ok':'no'}" role="status">${q.opts[p].ok?'맞았어!':'아쉬워. 정답은 '+C[q.opts.findIndex(o=>o.ok)]}</p>${info(q.v)}<button type="button" class="main" id="next">${T.i+1<n?'다음 문제':'결과 보기'}</button>`:'')
+  +(done&&T.i+1===n?'':'<button type="button" class="main sub" id="quit">그만 풀고 결과 보기</button>');
+  if(done){$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}else{scrollTo(0,0);$('word').focus({preventScroll:true})}}
+function answer(i){if(!T||T.picked!==null||!T.qs[T.i].opts[i])return;const q=T.qs[T.i];T.picked=i;S[q.v.id]=q.opts[i].ok?1:-1;if(!q.opts[i].ok)T.miss.push(q.v);save();ask()}
+function next(){if(T.i+1>=T.qs.length)return result();T.i++;T.picked=null;ask()}
+function result(){const n=T.i+(T.picked!==null),miss=T.miss;if(!n)return home();T=null;$('where').textContent='';
+  app.innerHTML=`<h1 tabindex="-1" id="rh">시험 결과</h1><p class="score">${n-miss.length} / ${n}</p><p class="muted">${miss.length?`틀린 단어 ${miss.length}개를 보고 다시 풀어 봐.`:'전부 맞았어!'}</p>
+  ${miss.length?'<button type="button" class="main" id="retry">방금 틀린 단어 다시 풀기</button>':''}<button type="button" class="main ${miss.length?'sub':''}" id="home">새 시험 고르기</button>
+  ${miss.length?'<h2>틀린 단어</h2>'+miss.map(info).join(''):''}`;
+  if(miss.length)$('retry').onclick=()=>start(shuffle(miss),'mix');$('home').onclick=home;scrollTo(0,0);$('rh').focus({preventScroll:true})}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o)answer(+b.dataset.o);else if(b.id==='next')next();else if(b.id==='quit')result()});
+addEventListener('keydown',e=>{if(T&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&'1234'.includes(e.key))answer(+e.key-1)});
+home();
+</script>
+</body>
+</html>
