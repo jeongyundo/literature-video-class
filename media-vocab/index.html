@@ -36,6 +36,8 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:16px 0}
 .topics a{position:relative;overflow:hidden;display:block;padding:12px 14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
 .topics a:hover{border-color:var(--accent)}.topics b,.topics span{display:block}.topics i{position:absolute;left:0;bottom:0;height:5px;background:var(--accent)}.topics .all{border-color:var(--ok)}.topics .all i{background:var(--ok)}
+.write{display:flex;gap:8px;margin:0 0 10px}.write input,.code input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:18px}
+.write button{flex:none;width:auto;margin:0}.code{display:block;margin:0 0 18px}.code input{display:block;width:100%;margin-top:6px}.half{display:flex;gap:8px}
 .back{color:var(--accent);font-weight:600;text-decoration:none}
 @media (max-width:480px){.topics{grid-template-columns:1fr 1fr}.topics a{padding:10px 12px 14px}}
 .card{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -51,9 +53,11 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 <script>
 const $=id=>document.getElementById(id),app=$('app'),C='①②③④',KEY='media-vocab',LV={3:'어려움',2:'보통',1:'쉬움'};
 let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const S=D.s||={},SET=D.set={type:'mix',n:'10',...D.set};                          // S[단어 번호] = 1 맞힘 · -1 틀림
+const S=D.s||={},SET=D.set={type:'mix',how:'pick',n:'10',...D.set};               // S[단어 번호] = 1 맞힘 · -1 틀림
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 const inTopic=t=>V.filter(v=>v.t==t),known=l=>l.filter(v=>S[v.id]===1).length,wrongList=()=>V.filter(v=>S[v.id]===-1);
+const GRADER='';                                                                // 타이핑 채점 서버 주소. API 키는 그 서버에만 있다(여기 쓰면 공개됨). 비어 있으면 스스로 채점한다
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),norm=s=>s.replace(/[^가-힣a-z0-9]/gi,'');
 let T=null,topic=null;                                                          // T = 지금 시험 {qs, i, miss, picked} · topic = 고른 주제
 
 /* 주소의 # 뒤가 주제 번호다: 뒤로 가기로 주제 목록에 돌아온다 */
@@ -68,25 +72,48 @@ function topicsView(){const w=wrongList().length;
 const chips=(name,title,list)=>`<fieldset><legend>${title}</legend><div class="chips">${list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${SET[name]===v?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
 function topicView(){const l=inTopic(topic),ok=()=>l.filter(v=>SET.type==='mix'||canAsk(v,SET.type));
   app.innerHTML=`<p><a class="back" href="#">← 주제 목록</a></p><h1>${TOPICS[topic]}</h1><p class="muted">단어 ${l.length}개 · 맞힌 단어 ${known(l)}개</p>
-  <form id="f">${chips('type','문제 종류',[['mix','섞어서'],...Object.entries(TYPES)])}${chips('n','문제 수',[['10','10문제'],['20','20문제'],['all','전부']])}
+  <form id="f">${chips('type','문제 종류',[['mix','섞어서'],...Object.entries(TYPES)])}${chips('how','답하는 방법',[['pick','고르기'],['write','직접 쓰기']])}${chips('n','문제 수',[['10','10문제'],['20','20문제'],['all','전부']])}
+  ${GRADER?`<label class="code" id="codeL">AI 채점 코드 <span class="muted">선생님께 받은 코드. 없으면 스스로 채점해.</span><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"></label>`:''}
   <button class="main" id="go"></button></form><h2>단어 모아 보기</h2>${l.map(info).join('')}`;
-  const n=()=>SET.n==='all'?ok().length:Math.min(+SET.n,ok().length),show=()=>{$('go').textContent=`시험 보기 (${n()}문제)`};show();
-  $('f').onchange=e=>{SET[e.target.name]=e.target.value;save();show()};
+  const n=()=>SET.n==='all'?ok().length:Math.min(+SET.n,ok().length),show=()=>{$('go').textContent=`시험 보기 (${n()}문제)`;if(GRADER)$('codeL').hidden=SET.how!=='write'};show();if(GRADER)$('code').value=D.code||'';
+  $('f').onchange=e=>{if(e.target.id==='code')D.code=e.target.value.trim();else SET[e.target.name]=e.target.value;save();show()};
   $('f').onsubmit=e=>{e.preventDefault();start(pick(ok(),n(),S),SET.type)}}
 
 function start(words,type){if(!words.length)return home();
-  T={i:0,miss:[],picked:null,qs:words.map(v=>makeQ(v,type==='mix'?shuffle(Object.keys(TYPES).filter(t=>canAsk(v,t)))[0]:type))};ask()}
+  T={i:0,miss:[],picked:null,write:SET.how==='write',w:null,qs:words.map(v=>makeQ(v,type==='mix'?shuffle(Object.keys(TYPES).filter(t=>canAsk(v,t)))[0]:type))};ask()}
 
 const ASK={m2w:'이 뜻을 가진 단어는?',w2m:'이 단어의 뜻은?',syn:'뜻이 비슷한 말은?',ant:'뜻이 반대인 말은?'};
 const info=v=>`<div class="card"><p><strong>${v.w}</strong> <span class="muted">교과서 ${v.p.join(', ')}쪽</span></p><p>${v.m}</p>${v.syn.length?`<p class="muted">비슷한 말: ${v.syn.join(', ')}</p>`:''}${v.ant.length?`<p class="muted">반대말: ${v.ant.join(', ')}</p>`:''}</div>`;
-function ask(){const q=T.qs[T.i],n=T.qs.length,p=T.picked,done=p!==null;$('where').textContent=`${T.i+1} / ${n}`;
+function ask(){if(T.write)return askWrite();const q=T.qs[T.i],n=T.qs.length,p=T.picked,done=p!==null;$('where').textContent=`${T.i+1} / ${n}`;
   app.innerHTML=`<progress max="${n}" value="${T.i+done}" aria-label="진행"></progress><p class="ask">${ASK[q.type]}</p><p class="word ${q.type==='m2w'?'mean':''}" id="word" tabindex="-1">${q.type==='m2w'?q.v.m:q.v.w}</p>`
   +q.opts.map((o,i)=>`<button type="button" class="opt ${done?(o.ok?'ok':i===p?'no':''):''}" data-o="${i}" ${done?'disabled':''}><span>${C[i]}</span><span>${o.t}${done&&(o.ok||i===p)?` <b>${o.ok?'정답':'내가 고른 답'}</b>`:''}</span>${done&&!o.ok?`<small>${o.ex}</small>`:''}</button>`).join('')
   +(done?`<p class="res ${q.opts[p].ok?'ok':'no'}" role="status">${q.opts[p].ok?'맞았어!':'아쉬워. 정답은 '+C[q.opts.findIndex(o=>o.ok)]}</p>${info(q.v)}<button type="button" class="main" id="next">${T.i+1<n?'다음 문제':'결과 보기'}</button>`:'')
   +(done&&T.i+1===n?'':'<button type="button" class="main sub" id="quit">그만 풀고 결과 보기</button>');
   if(done){$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}else{scrollTo(0,0);$('word').focus({preventScroll:true})}}
-function answer(i){if(!T||T.picked!==null||!T.qs[T.i].opts[i])return;const q=T.qs[T.i];T.picked=i;S[q.v.id]=q.opts[i].ok?1:-1;if(!q.opts[i].ok)T.miss.push(q.v);save();ask()}
-function next(){if(T.i+1>=T.qs.length)return result();T.i++;T.picked=null;ask()}
+/* 직접 쓰기. T.w = {text, state: wait 채점 중 · self 스스로 채점 · done, verdict, feedback} */
+const PUT={m2w:'이 뜻을 가진 단어를 써 봐',w2m:'이 단어의 뜻을 내 말로 써 봐',syn:'뜻이 비슷한 말을 써 봐',ant:'뜻이 반대인 말을 써 봐'},SAY={right:'맞았어!',close:'거의 맞았어. 한 번 더 볼 단어로 남겨 둘게.',wrong:'아쉬워.'};
+const accept=q=>({m2w:[q.v.w,...q.v.syn],w2m:[q.v.m],syn:q.v.syn,ant:q.v.ant})[q.type];
+function askWrite(){const q=T.qs[T.i],n=T.qs.length,w=T.w,done=w?.state==='done';$('where').textContent=`${T.i+1} / ${n}`;
+  app.innerHTML=`<progress max="${n}" value="${T.i+done}" aria-label="진행"></progress><p class="ask" id="lab">${PUT[q.type]}</p><p class="word ${q.type==='m2w'?'mean':''}">${q.type==='m2w'?q.v.m:q.v.w}</p>`
+  +(w?`<div class="card"><p class="muted">내가 쓴 답</p><p><strong>${esc(w.text)}</strong></p></div>`:`<form class="write" id="wf"><input id="ans" aria-labelledby="lab" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="main">확인</button></form><button type="button" class="main sub" id="skip">모르겠어</button>`)
+  +(w?.state==='wait'?'<p class="res" role="status">채점하고 있어…</p>':'')
+  +(w?.state==='self'?`<p class="res" role="status">${w.feedback||''}아래 답과 견주어 스스로 채점해 봐.</p>${info(q.v)}<div class="half"><button type="button" class="main" id="me1">맞았어</button><button type="button" class="main sub" id="me0">틀렸어</button></div>`:'')
+  +(done?`<p class="res ${w.verdict==='right'?'ok':'no'}" role="status">${SAY[w.verdict]}</p>${w.feedback?`<p>${esc(w.feedback)}</p>`:''}${info(q.v)}<button type="button" class="main" id="next">${T.i+1<n?'다음 문제':'결과 보기'}</button>`:'')
+  +(done&&T.i+1===n?'':'<button type="button" class="main sub" id="quit">그만 풀고 결과 보기</button>');
+  if(!w){$('wf').onsubmit=e=>{e.preventDefault();check($('ans').value.trim())};$('skip').onclick=()=>mark('wrong','','모르겠어');$('ans').focus()}
+  if(w?.state==='self'){$('me1').onclick=()=>mark('right');$('me0').onclick=()=>mark('wrong')}
+  if(done)$('next').focus()}
+function mark(verdict,feedback='',text=T.w?.text){if(T.picked!==null)return;const v=T.qs[T.i].v;T.picked=0;T.w={text,state:'done',verdict,feedback};S[v.id]=verdict==='right'?1:-1;if(verdict!=='right')T.miss.push(v);save();askWrite()}
+async function check(text){const q=T.qs[T.i],a=norm(text);if(!a)return;
+  if(accept(q).some(x=>norm(x)===a))return mark('right','',text);
+  if(q.type!=='m2w'&&a===norm(q.v.w))return mark('wrong','문제에 나온 단어를 그대로 썼어.',text);
+  const mine=T.w={text,state:GRADER&&D.code?'wait':'self'};askWrite();if(mine.state==='self')return;
+  let r;try{r=await(await fetch(GRADER,{method:'POST',body:JSON.stringify({code:D.code,id:q.v.id,type:q.type,answer:text}),signal:AbortSignal.timeout(25000)})).json()}catch{r={}}
+  if(T?.w!==mine)return;                                                        // 채점을 기다리다 그만뒀다
+  if(r.ok&&SAY[r.verdict])return mark(r.verdict,String(r.feedback),text);
+  mine.state='self';mine.feedback={BAD_CODE:'채점 코드가 맞지 않아. ',DAILY_CAP:'오늘 AI 채점 횟수를 다 썼어. ',SLOW_DOWN:'너무 빨리 풀었어. '}[r.error]||'지금은 AI 채점이 안 돼. ';askWrite()}
+function answer(i){if(!T||T.write||T.picked!==null||!T.qs[T.i].opts[i])return;const q=T.qs[T.i];T.picked=i;S[q.v.id]=q.opts[i].ok?1:-1;if(!q.opts[i].ok)T.miss.push(q.v);save();ask()}
+function next(){if(T.i+1>=T.qs.length)return result();T.i++;T.picked=T.w=null;ask()}
 function result(){const n=T.i+(T.picked!==null),miss=T.miss;if(!n)return home();T=null;$('where').textContent='';
   app.innerHTML=`<h1 tabindex="-1" id="rh">시험 결과</h1><p class="score">${n-miss.length} / ${n}</p><p class="muted">${miss.length?`틀린 단어 ${miss.length}개를 보고 다시 풀어 봐.`:'전부 맞았어!'}</p>
   ${miss.length?'<button type="button" class="main" id="retry">방금 틀린 단어 다시 풀기</button>':''}<button type="button" class="main ${miss.length?'sub':''}" id="home">${topic?'이 주제로 돌아가기':'주제 고르기'}</button>
