@@ -4,10 +4,10 @@
 <title>매체 의사소통 단어</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
 <style>
-/* Layout: 단 하나. 주제 타일 → 주제(시험 고르기 · 단어 모아 보기) → 문제(진행 줄 · 물음 · 선지 4 · 다음) → 결과(점수 · 틀린 단어). */
-:root{--bg:#eceff6;--surface:#fff;--ink:#141a2d;--muted:#596181;--line:#d6dbe8;--accent:#7a4bb0;--accent-ink:#fff;--ok:#12805a;--bad:#bf3a31;
+/* Layout: 단 하나. 주제 타일 → 주제(단어마다 O ? X 체크 → 시험 고르기, 아래에 붙은 체크 줄) → 문제(진행 줄 · 물음 · 선지 4 · 다음) → 결과(점수 · 틀린 단어). */
+:root{--bg:#eceff6;--surface:#fff;--ink:#141a2d;--muted:#596181;--line:#d6dbe8;--accent:#7a4bb0;--accent-ink:#fff;--ok:#12805a;--warn:#96610a;--bad:#bf3a31;
  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;--serif:"Nanum Myeongjo","AppleMyungjo",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0e1b;--surface:#121a2e;--ink:#e5e9f5;--muted:#97a0bd;--line:#252e48;--accent:#c09bf0;--accent-ink:#0a0e1b;--ok:#3fcf92;--bad:#ff6f61;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0e1b;--surface:#121a2e;--ink:#e5e9f5;--muted:#97a0bd;--line:#252e48;--accent:#c09bf0;--accent-ink:#0a0e1b;--ok:#3fcf92;--warn:#ffc04d;--bad:#ff6f61;color-scheme:dark}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:680px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
@@ -38,6 +38,10 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .topics a:hover{border-color:var(--accent)}.topics b,.topics span{display:block}.topics i{position:absolute;left:0;bottom:0;height:5px;background:var(--accent)}.topics .all{border-color:var(--ok)}.topics .all i{background:var(--ok)}
 .write{display:flex;gap:8px;margin:0 0 10px}.write input,.code input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:18px}
 .write button{flex:none;width:auto;margin:0}.code{display:block;margin:0 0 18px}.code input{display:block;width:100%;margin-top:6px}.half{display:flex;gap:8px}
+.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.marks button{min-height:44px;padding:6px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;font-weight:600}
+.marks button:hover{border-color:var(--accent)}.marks [aria-pressed=true]{color:var(--accent-ink)}.marks [data-m=o][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.marks [data-m=q][aria-pressed=true]{background:var(--warn);border-color:var(--warn)}.marks [data-m=x][aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
+.tally{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px;padding:10px 16px max(10px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.tally p{margin:0;font-size:15px;font-weight:600}.nomark .marks{display:none}.tally .main{flex:none;width:auto;margin:0;min-height:44px;font-size:16px}
 .back{color:var(--accent);font-weight:600;text-decoration:none}
 @media (max-width:480px){.topics{grid-template-columns:1fr 1fr}.topics a{padding:10px 12px 14px}}
 .card{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -53,9 +57,9 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 <script>
 const $=id=>document.getElementById(id),app=$('app'),C='①②③④',KEY='media-vocab',LV={3:'어려움',2:'보통',1:'쉬움'};
 let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const S=D.s||={},SET=D.set={type:'mix',how:'pick',n:'10',...D.set};               // S[단어 번호] = 1 맞힘 · -1 틀림
+const M=D.m||={},S=D.s||={},SET=D.set={range:'xq',type:'mix',how:'pick',n:'10',...D.set};   // M[단어 번호] = o 알아 · q 애매해 · x 몰라 · S[단어 번호] = 1 맞힘 · -1 틀림
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
-const inTopic=t=>V.filter(v=>v.t==t),known=l=>l.filter(v=>S[v.id]===1).length,wrongList=()=>V.filter(v=>S[v.id]===-1);
+const inTopic=t=>V.filter(v=>v.t==t),MARK={o:['O','알아'],q:['?','애매해'],x:['X','몰라']},marked=(l,k)=>l.filter(v=>k.includes(M[v.id]||'-')),tally=l=>Object.keys(MARK).map(k=>`${MARK[k][0]} ${marked(l,k).length}`).join(' · '),wrongList=()=>V.filter(v=>S[v.id]===-1);
 const GRADER='';                                                                // 타이핑 채점 서버 주소. API 키는 그 서버에만 있다(여기 쓰면 공개됨). 비어 있으면 스스로 채점한다
 const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),norm=s=>s.replace(/[^가-힣a-z0-9]/gi,'');
 let T=null,topic=null;                                                          // T = 지금 시험 {qs, i, miss, picked} · topic = 고른 주제
@@ -63,27 +67,40 @@ let T=null,topic=null;                                                          
 /* 주소의 # 뒤가 주제 번호다: 뒤로 가기로 주제 목록에 돌아온다 */
 function home(){T=null;const t=location.hash.slice(1);topic=TOPICS[t]?t:null;$('where').textContent='';topic?topicView():topicsView();scrollTo(0,0)}
 function topicsView(){const w=wrongList().length;
-  app.innerHTML=`<h1>매체 의사소통 단어</h1><p class="muted">주제를 고르면 단어를 모아 보고 시험도 볼 수 있어. 맞힌 단어 ${known(V)} / ${V.length}</p>
+  app.innerHTML=`<h1>매체 의사소통 단어</h1><p class="muted">주제를 골라 아는 단어를 체크하고 시험을 봐. 체크한 단어 ${marked(V,'oqx').length} / ${V.length} (${tally(V)})</p>
   ${w?`<button type="button" class="main sub" id="again">틀린 단어만 다시 풀기 (${w}개)</button>`:''}
-  <nav class="topics" aria-label="주제">${Object.entries(TOPICS).map(([t,name])=>{const l=inTopic(t),k=known(l);
-    return `<a href="#${t}" class="${k===l.length?'all':''}"><b>${name}</b><span class="muted">${k?`맞힌 단어 ${k} / ${l.length}`:l.length+'개'}</span><i style="width:${100*k/l.length}%"></i></a>`}).join('')}</nav>
+  <nav class="topics" aria-label="주제">${Object.entries(TOPICS).map(([t,name])=>{const l=inTopic(t),k=marked(l,'oqx').length,o=marked(l,'o').length;
+    return `<a href="#${t}" class="${o===l.length?'all':''}"><b>${name}</b><span class="muted">${k?tally(l):l.length+'개'}</span><i style="width:${100*k/l.length}%"></i></a>`}).join('')}</nav>
   <p class="muted">기록은 이 기기에만 남아.</p>`;
   if(w)$('again').onclick=()=>start(pick(wrongList(),20,S),'mix')}
 const chips=(name,title,list)=>`<fieldset><legend>${title}</legend><div class="chips">${list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${SET[name]===v?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
-function topicView(){const l=inTopic(topic),ok=()=>l.filter(v=>SET.type==='mix'||canAsk(v,SET.type));
-  app.innerHTML=`<p><a class="back" href="#">← 주제 목록</a></p><h1>${TOPICS[topic]}</h1><p class="muted">단어 ${l.length}개 · 맞힌 단어 ${known(l)}개</p>
-  <form id="f">${chips('type','문제 종류',[['mix','섞어서'],...Object.entries(TYPES)])}${chips('how','답하는 방법',[['pick','고르기'],['write','직접 쓰기']])}${chips('n','문제 수',[['10','10문제'],['20','20문제'],['all','전부']])}
+const RANGE={xq:'X와 ?',x:'X만',q:'?만',all:'주제 전체'};
+function topicView(){const l=inTopic(topic),scope=k=>k==='all'?l:marked(l,k),ok=()=>scope(SET.range).filter(v=>SET.type==='mix'||canAsk(v,SET.type));
+  app.innerHTML=`<p><a class="back" href="#">← 주제 목록</a></p><h1>${TOPICS[topic]}</h1><p class="muted">뜻이 바로 떠오르면 O, 헷갈리면 ?, 모르면 X. 체크하면 뜻이 나와.</p>
+  ${l.map(v=>card(v,!!M[v.id])).join('')}
+  <h2 id="test" tabindex="-1">체크한 단어로 시험 보기</h2>
+  <form id="f">${chips('range','시험 볼 단어',Object.entries(RANGE))}${chips('type','문제 종류',[['mix','섞어서'],...Object.entries(TYPES)])}${chips('how','답하는 방법',[['pick','고르기'],['write','직접 쓰기']])}${chips('n','문제 수',[['10','10문제'],['20','20문제'],['all','모두']])}
   ${GRADER?`<label class="code" id="codeL">AI 채점 코드 <span class="muted">선생님께 받은 코드. 없으면 스스로 채점해.</span><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"></label>`:''}
-  <button class="main" id="go"></button></form><h2>단어 모아 보기</h2>${l.map(info).join('')}`;
-  const n=()=>SET.n==='all'?ok().length:Math.min(+SET.n,ok().length),show=()=>{$('go').textContent=`시험 보기 (${n()}문제)`;if(GRADER)$('codeL').hidden=SET.how!=='write'};show();if(GRADER)$('code').value=D.code||'';
-  $('f').onchange=e=>{if(e.target.id==='code')D.code=e.target.value.trim();else SET[e.target.name]=e.target.value;save();show()};
+  <button class="main" id="go"></button></form>
+  <div class="tally"><p id="tally" role="status"></p><button type="button" class="main" id="toTest">시험 보기</button></div>`;
+  const n=()=>SET.n==='all'?ok().length:Math.min(+SET.n,ok().length);
+  app.onmark=()=>{$('tally').textContent=`체크 ${marked(l,'oqx').length}/${l.length} · ${tally(l)}`;
+    for(const k in RANGE)document.querySelector(`[name=range][value=${k}]+span`).textContent=`${RANGE[k]} (${scope(k).length})`;
+    $('go').disabled=!n();$('go').textContent=n()?`시험 보기 (${n()}문제)`:marked(l,'oqx').length?'이 조건에 맞는 단어가 없어':'먼저 단어를 체크해 줘';if(GRADER)$('codeL').hidden=SET.how!=='write'};app.onmark();
+  if(GRADER)$('code').value=D.code||'';
+  $('toTest').onclick=()=>{$('test').scrollIntoView();$('test').focus({preventScroll:true})};
+  $('f').onchange=e=>{if(e.target.id==='code')D.code=e.target.value.trim();else SET[e.target.name]=e.target.value;save();app.onmark()};
   $('f').onsubmit=e=>{e.preventDefault();start(pick(ok(),n(),S),SET.type)}}
+function mark3(b){const c=b.closest('.card'),id=c.dataset.id,k=b.dataset.m;M[id]===k?delete M[id]:M[id]=k;save();   // 같은 것을 한 번 더 누르면 체크를 지운다
+  c.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',M[id]===x.dataset.m));c.querySelector('.mean3').hidden=false;app.onmark?.()}
 
-function start(words,type){if(!words.length)return home();
+function start(words,type){if(!words.length)return home();app.onmark=null;
   T={i:0,miss:[],picked:null,write:SET.how==='write',w:null,qs:words.map(v=>makeQ(v,type==='mix'?shuffle(Object.keys(TYPES).filter(t=>canAsk(v,t)))[0]:type))};ask()}
 
 const ASK={m2w:'이 뜻을 가진 단어는?',w2m:'이 단어의 뜻은?',syn:'뜻이 비슷한 말은?',ant:'뜻이 반대인 말은?'};
-const info=v=>`<div class="card"><p><strong>${v.w}</strong> <span class="muted">교과서 ${v.p.join(', ')}쪽</span></p><p>${v.m}</p>${v.syn.length?`<p class="muted">비슷한 말: ${v.syn.join(', ')}</p>`:''}${v.ant.length?`<p class="muted">반대말: ${v.ant.join(', ')}</p>`:''}</div>`;
+/* 단어 카드. 체크 전에는 뜻을 가리고(open=false), 시험 뒤에는 늘 보여 준다. 어디서든 체크를 바꿀 수 있다 */
+const card=(v,open)=>`<div class="card" data-id="${v.id}"><p><strong>${v.w}</strong> <span class="muted">교과서 ${v.p.join(', ')}쪽</span></p><div class="mean3" ${open?'':'hidden'}><p>${v.m}</p>${v.syn.length?`<p class="muted">비슷한 말: ${v.syn.join(', ')}</p>`:''}${v.ant.length?`<p class="muted">반대말: ${v.ant.join(', ')}</p>`:''}</div>
+  <div class="marks" role="group" aria-label="${v.w} 체크">${Object.entries(MARK).map(([k,[s,name]])=>`<button type="button" data-m="${k}" aria-pressed="${M[v.id]===k}">${s} ${name}</button>`).join('')}</div></div>`,info=v=>card(v,true);
 function ask(){if(T.write)return askWrite();const q=T.qs[T.i],n=T.qs.length,p=T.picked,done=p!==null;$('where').textContent=`${T.i+1} / ${n}`;
   app.innerHTML=`<progress max="${n}" value="${T.i+done}" aria-label="진행"></progress><p class="ask">${ASK[q.type]}</p><p class="word ${q.type==='m2w'?'mean':''}" id="word" tabindex="-1">${q.type==='m2w'?q.v.m:q.v.w}</p>`
   +q.opts.map((o,i)=>`<button type="button" class="opt ${done?(o.ok?'ok':i===p?'no':''):''}" data-o="${i}" ${done?'disabled':''}><span>${C[i]}</span><span>${o.t}${done&&(o.ok||i===p)?` <b>${o.ok?'정답':'내가 고른 답'}</b>`:''}</span>${done&&!o.ok?`<small>${o.ex}</small>`:''}</button>`).join('')
@@ -97,7 +114,7 @@ function askWrite(){const q=T.qs[T.i],n=T.qs.length,w=T.w,done=w?.state==='done'
   app.innerHTML=`<progress max="${n}" value="${T.i+done}" aria-label="진행"></progress><p class="ask" id="lab">${PUT[q.type]}</p><p class="word ${q.type==='m2w'?'mean':''}">${q.type==='m2w'?q.v.m:q.v.w}</p>`
   +(w?`<div class="card"><p class="muted">내가 쓴 답</p><p><strong>${esc(w.text)}</strong></p></div>`:`<form class="write" id="wf"><input id="ans" aria-labelledby="lab" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="main">확인</button></form><button type="button" class="main sub" id="skip">모르겠어</button>`)
   +(w?.state==='wait'?'<p class="res" role="status">채점하고 있어…</p>':'')
-  +(w?.state==='self'?`<p class="res" role="status">${w.feedback||''}아래 답과 견주어 스스로 채점해 봐.</p>${info(q.v)}<div class="half"><button type="button" class="main" id="me1">맞았어</button><button type="button" class="main sub" id="me0">틀렸어</button></div>`:'')
+  +(w?.state==='self'?`<p class="res" role="status">${w.feedback||''}아래 답과 견주어 스스로 채점해 봐.</p><div class="nomark">${info(q.v)}</div><div class="half"><button type="button" class="main" id="me1">맞았어</button><button type="button" class="main sub" id="me0">틀렸어</button></div>`:'')
   +(done?`<p class="res ${w.verdict==='right'?'ok':'no'}" role="status">${SAY[w.verdict]}</p>${w.feedback?`<p>${esc(w.feedback)}</p>`:''}${info(q.v)}<button type="button" class="main" id="next">${T.i+1<n?'다음 문제':'결과 보기'}</button>`:'')
   +(done&&T.i+1===n?'':'<button type="button" class="main sub" id="quit">그만 풀고 결과 보기</button>');
   if(!w){$('wf').onsubmit=e=>{e.preventDefault();check($('ans').value.trim())};$('skip').onclick=()=>mark('wrong','','모르겠어');$('ans').focus()}
@@ -119,7 +136,7 @@ function result(){const n=T.i+(T.picked!==null),miss=T.miss;if(!n)return home();
   ${miss.length?'<button type="button" class="main" id="retry">방금 틀린 단어 다시 풀기</button>':''}<button type="button" class="main ${miss.length?'sub':''}" id="home">${topic?'이 주제로 돌아가기':'주제 고르기'}</button>
   ${miss.length?'<h2>틀린 단어</h2>'+miss.map(info).join(''):''}`;
   if(miss.length)$('retry').onclick=()=>start(shuffle(miss),'mix');$('home').onclick=home;scrollTo(0,0);$('rh').focus({preventScroll:true})}
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o)answer(+b.dataset.o);else if(b.id==='next')next();else if(b.id==='quit')result()});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)mark3(b);else if(b.dataset.o)answer(+b.dataset.o);else if(b.id==='next')next();else if(b.id==='quit')result()});
 addEventListener('keydown',e=>{if(T&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&'1234'.includes(e.key))answer(+e.key-1)});
 onhashchange=home;home();
 </script>
