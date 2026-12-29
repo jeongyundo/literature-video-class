@@ -4,7 +4,7 @@
 <title>매체 의사소통 단어</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
 <style>
-/* Layout: 단 하나. 주제 타일 → 세트 목록(10개씩) → 세트(5단계 표시 · 물음 · 선지 5 또는 쓰기 칸 · 해설 · 다음) → 세트 끝. */
+/* Layout: 단 하나. 주제 타일 → 세트 목록(10개씩) → 세트(5단계 표시 · 물음 · 선지 5 또는 쓰기 칸, 채점하면 화면 아래에 결과 레이어) → 세트 끝. */
 :root{--bg:#eceff6;--surface:#fff;--ink:#141a2d;--muted:#596181;--line:#d6dbe8;--accent:#7a4bb0;--accent-ink:#fff;--ok:#12805a;--bad:#bf3a31;
  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;--serif:"Nanum Myeongjo","AppleMyungjo",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#0a0e1b;--surface:#121a2e;--ink:#e5e9f5;--muted:#97a0bd;--line:#252e48;--accent:#c09bf0;--accent-ink:#0a0e1b;--ok:#3fcf92;--bad:#ff6f61;color-scheme:dark}}
@@ -34,6 +34,8 @@ p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
 .sets a:hover{border-color:var(--accent)}.sets .fin{border-color:var(--ok)}.sets b{margin-right:8px}.sets em{font-style:normal;font-weight:700;font-size:14px;color:var(--accent)}.sets .fin em{color:var(--ok)}.sets span{display:block}
 .write{display:flex;gap:8px;margin:0 0 10px}.write input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:20px}.write button{flex:none;width:auto;margin:0}
 .cho{margin:0 0 14px;font:700 24px/1.4 var(--sans);letter-spacing:.2em;color:var(--accent)}
+.sheet{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-width:680px;max-height:75dvh;margin:0 auto;padding:14px 16px max(12px,env(safe-area-inset-bottom,0px));border:1.5px solid var(--ok);border-bottom:0;border-radius:18px 18px 0 0;background:var(--surface);box-shadow:0 -10px 30px #0005}
+.sheet.no{border-color:var(--bad)}.sheet>div{min-height:0;overflow:auto}.sheet .res{margin-top:0}.sheet .card{padding:0;border:0}.sheet .main{flex:none;margin:0}.under{height:60dvh}
 .back{color:var(--accent);font-weight:600;text-decoration:none}
 @media (max-width:480px){.topics{grid-template-columns:1fr 1fr}.topics a{padding:10px 12px 14px}}
 .card{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -82,8 +84,8 @@ function draw(note=''){const {v,type}=Q,s=shown,n=R.q.length;$('where').textCont
     +(s?`<div class="card"><p class="muted">내가 쓴 답</p><p><strong>${esc(s.text)}</strong></p></div>`:`<form class="write" id="wf"><input id="ans" aria-labelledby="lab" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="main">확인</button></form><p class="ask" role="status">${note}</p><button type="button" class="main sub" id="skip">${Q.open+1<hintMax(v.w)?'한 글자 더 보기':'답 보기'}</button>`)
    :`<p class="ask">${ASK[type]}</p><p class="word ${type==='m2w'?'mean':''}" id="word" tabindex="-1">${type==='m2w'?v.m:v.w}</p>`
     +Q.opts.map((o,i)=>`<button type="button" class="opt ${s?(o.ok?'ok':i===s.i?'no':''):''}" data-o="${i}" ${s?'disabled':''}><span>${C[i]}</span><span>${o.t}${s&&(o.ok||i===s.i)?` <b>${o.ok?'정답':'내가 고른 답'}</b>`:''}</span>${s&&!o.ok?`<small>${o.ex}</small>`:''}</button>`).join(''))
-  +(s?`<p class="res ${s.ok||s.help?'ok':'no'}" role="status">${s.help?'맞았어! 이번엔 도움을 받았으니 조금 뒤에 한 번 더 써 보자.':s.ok?'맞았어!':`괜찮아. ${type==='write'?`답은 ‘${v.w}’`:`정답은 ${C[Q.opts.findIndex(o=>o.ok)]}`}. 이 단어는 조금 뒤에 다시 나와.`}</p>${info(v)}<button type="button" class="main" id="next">${s.ok&&n===1?(R.r===LAST?'세트 끝내기':`${R.r+2}단계로`):'다음'}</button>`:'');
-  if(s){$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}
+  +(s?`<div class="under"></div><section class="sheet ${s.ok||s.help?'':'no'}" aria-label="채점 결과"><div><p class="res ${s.ok||s.help?'ok':'no'}" role="status">${s.help?'맞았어! 이번엔 도움을 받았으니 조금 뒤에 한 번 더 써 보자.':s.ok?'맞았어!':`괜찮아. ${type==='write'?`답은 ‘${v.w}’`:`정답은 ${C[Q.opts.findIndex(o=>o.ok)]}${type==='syn'||type==='ant'?' '+Q.opts.find(o=>o.ok).t:''}`}. 이 단어는 조금 뒤에 다시 나와.`}</p>${s.i>=0&&!s.ok?`<p class="muted">내가 고른 답: ${C[s.i]} ${Q.opts[s.i].t} <br>${Q.opts[s.i].ex}</p>`:''}${info(v)}</div><button type="button" class="main" id="next">${s.ok&&n===1?(R.r===LAST?'세트 끝내기':`${R.r+2}단계로`):'다음'}</button></section>`:'');
+  if(s)$('next').focus({preventScroll:true});
   else if(type==='write'){$('wf').onsubmit=e=>{e.preventDefault();write($('ans').value)};$('ans').focus()}else $('word').focus({preventScroll:true})}
 function grade(ok,more){if(!Q||shown)return;shown={ok,...more};if(!ok&&!R.miss.includes(Q.v.id))R.miss.push(Q.v.id);save();draw()}
 function write(text){if(!norm(text))return;const g=checkWrite(Q.v,text);
