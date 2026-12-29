@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매체의 발달과 매체 의사소통 양상의 변화 큰 틀 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+/* 한 장짜리 정리: 위에 글 전체 지도(질문 → 네 덩어리 → 답), 아래로 덩어리마다 요약·문단·개념어·헷갈리는 것. 줄서기 수업 페이지와 같은 색·글꼴 */
+:root{
+  --bg:#eceff6; --surface:#ffffff; --ink:#141a2d; --muted:#596181; --line:#d6dbe8; --chip:#e2e7f3;
+  --accent:#2a61d6; --hot:#c95f17; --ok:#12805a; --bad:#bf3a31; --f1:#4f5a7a;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Nanum Myeongjo","AppleMyungjo",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48; --chip:#1c2540;
+  --accent:#6ea4ff; --hot:#ff9a3c; --ok:#3fcf92; --bad:#ff6f61; --f1:#a9b3d3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0e1b; --surface:#121a2e; --ink:#e5e9f5; --muted:#97a0bd; --line:#252e48; --chip:#1c2540;
+  --accent:#6ea4ff; --hot:#ff9a3c; --ok:#3fcf92; --bad:#ff6f61; --f1:#a9b3d3; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;
+  padding:28px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--hot)}
+h1{margin:4px 0 6px;font-family:var(--serif);font-weight:800;font-size:clamp(26px,4.6vw,36px);line-height:1.3;text-wrap:balance}
+h2{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(22px,3.6vw,27px);line-height:1.35;text-wrap:balance}
+h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.lead{margin:0;color:var(--muted)}
+.top-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.top-act button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.top-act button:hover{border-color:var(--muted)}
+
+/* 글 전체 지도 */
+.whole{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.qa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}
+.qa b{justify-self:start;font-size:13px;font-weight:700;letter-spacing:.04em;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.whole h3{margin:0}
+.qa .q{background:var(--chip);color:var(--ink)}
+.qa .a{background:var(--hot);color:var(--surface)}
+.qa p{margin:0;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.flow li{position:relative}
+.flow a{display:flex;flex-direction:column;gap:4px;height:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:var(--bg)}
+.flow a:hover{border-color:var(--c)}
+.flow .n{font-family:var(--mono);font-size:12px;color:var(--c)}
+.flow .t{font-weight:700;font-size:15px;line-height:1.4}
+.flow .d{font-size:13px;color:var(--muted);line-height:1.5}
+.flow li+li::before{content:"→";position:absolute;left:-10px;top:50%;transform:translate(-50%,-50%);color:var(--muted);font-size:14px}
+.f1{--c:var(--f1)} .f2{--c:var(--accent)} .f3,.f4{--c:var(--hot)}
+
+/* 덩어리 */
+.frame{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.fhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.fno{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--surface);background:var(--c);border-radius:8px;padding:2px 9px}
+.frange{font-size:14px;font-weight:600;color:var(--c)}
+.band{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.does{margin:0;font-size:15px;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sum ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.sum li{position:relative;padding-left:16px;font-size:16.5px;font-weight:500}
+.sum li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.paras{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.paras details{border-bottom:1px solid var(--line)}
+.paras summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:10px;align-items:baseline;padding:10px 2px}
+.paras summary::-webkit-details-marker{display:none}
+.paras summary::after{content:"＋";color:var(--muted);font-size:14px;text-align:right}
+.paras details[open] summary::after{content:"－"}
+.pn{font-family:var(--mono);font-size:13px;color:var(--c);font-variant-numeric:tabular-nums}
+.pl{display:flex;flex-direction:column;gap:1px}
+.pl small{font-size:12px;font-weight:600;color:var(--muted)}
+.pl span{font-size:15.5px;font-weight:600;line-height:1.5}
+.paras ul{margin:0 0 12px 44px;padding:10px 14px;list-style:none;border-radius:10px;background:var(--bg);font-size:15px;display:flex;flex-direction:column;gap:3px}
+.paras ul li::before{content:"· ";color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+dl{margin:0;display:flex;flex-direction:column;gap:9px}
+dt{font-weight:700;font-size:15px}
+dd{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.trap ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.trap li{display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.55}
+.trap .x{color:var(--muted)}
+.trap .o{color:var(--ok);font-weight:600}
+.trap .x::before{content:"✕";color:var(--bad);font-weight:700;margin-right:6px}
+.trap .o::before{content:"○";font-weight:700;margin-right:6px}
+
+/* 끝 정리 */
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.steps b{font-size:13px;font-weight:700;color:var(--surface);background:var(--hot);border-radius:8px;padding:2px 9px;white-space:nowrap}
+.steps .side b{background:var(--accent)}
+.steps p{margin:0;font-size:15.5px}
+.steps em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:4px}
+.order{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px;font-size:15.5px}
+.order li::marker{font-family:var(--mono);color:var(--hot)}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:720px){
+  .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .qa{grid-template-columns:minmax(0,1fr);gap:6px}
+  .qa p+b{margin-top:8px}
+  .steps li{grid-template-columns:minmax(0,1fr)}
+  .steps b{justify-self:start}
+  .flow li+li::before{display:none}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .paras ul{margin-left:0}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+/* 문제 ↔ 해결 짝 · 수치 표 · 덩어리 셋 */
+.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pairs .cm{border-left-color:var(--ok)}
+.nums{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.nums th,.nums td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.nums th{font-size:13px;color:var(--muted);font-weight:700}
+.nums td:first-child{font-family:var(--mono);font-weight:500;white-space:nowrap;color:var(--hot)}
+.nums td:last-child{white-space:nowrap;color:var(--muted);font-size:13px}
+.kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;line-height:1.55}
+.kv dt{font-weight:700;color:var(--muted);font-size:13.5px;padding-top:1px}
+.kv dd{margin:0}
+@media (max-width:720px){.flow{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr);gap:2px}.kv dd{margin-bottom:8px}.nums{font-size:14px}.nums th,.nums td{padding:7px 5px}.nums td:first-child{white-space:normal;min-width:4.5em}}
+.pairs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pairs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;font-size:15px;line-height:1.5}
+.pairs .cm{padding:8px 12px;border-radius:10px;background:var(--chip);border-left:4px solid var(--accent)}
+.pairs .cf{padding:8px 12px;border-radius:10px;background:var(--chip);border-left:4px solid var(--hot);font-weight:600}
+.pairs i{font-style:normal;color:var(--muted)}
+.pairs em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:4px}
+.pairs .hd span{background:none;border:0;padding:0 12px;font-size:13px;font-weight:700;color:var(--muted)}
+@media (max-width:720px){.pairs li{grid-template-columns:minmax(0,1fr)}.pairs i{display:none}.pairs .hd{display:none}}
+.flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:720px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">매체 의사소통 1-1 · 매체의 뜻과 기능 · 말과 몸짓에서 인공 지능까지 · 활동 1 · 3 · 4 · 5 · 14장면</div>
+  <h1>매체의 발달과 매체 의사소통 양상의 변화 · 큰 틀 정리</h1>
+  <p class="lead">단원을 네 덩어리로 나눠서 정리했어요. 장면 줄을 누르면 요약이 열려요.</p>
+  <div class="top-act"><button type="button" id="openAll">장면 요약 모두 펼치기</button></div>
+</header>
+<section class="whole" aria-label="단원 전체 지도">
+  <h3>단원 전체를 한 번에</h3>
+  <div class="qa"><b class="q">질문</b><p>매체는 어떻게 발달해 왔고, 그에 따라 소통하는 방식은 어떻게 달라졌을까? <small style="font-family:var(--sans);font-weight:500;font-size:13px;color:var(--muted)">(교과서 p.10~21)</small></p>
+  <b class="a">답</b><p>사람들은 메시지를 더 오래, 더 멀리 전하려고 말과 몸짓에서 기록 · 문자 · 인쇄 · 전기 · 전파 · 인터넷 · 인공 지능까지 매체를 발달시켰다. 새 매체는 소통 방식과 사회를 바꾸었지만, 기존의 것을 없애지 않고 점증적으로 더해져 서로 영향을 주고받으며 공존한다.</p></div>
+  <ol class="flow"><li class="f1"><a href="#f1"><span class="n">1 · 00~01장면</span><span class="t">의사소통과 매체</span><span class="d">마음이 건너가는 다리</span></a></li><li class="f2"><a href="#f2"><span class="n">2 · 02~05장면</span><span class="t">말 · 기록 · 인쇄</span><span class="d">더 오래, 더 많이</span></a></li><li class="f3"><a href="#f3"><span class="n">3 · 06~10장면</span><span class="t">전기에서 인공 지능까지</span><span class="d">더 빨리, 더 넓게, 더 가깝게</span></a></li><li class="f4"><a href="#f4"><span class="n">4 · 11~13장면</span><span class="t">공존과 활동</span><span class="d">버릴 것이 없는 가방</span></a></li></ol>
+</section>
+<section class="frame f1" id="f1"><div class="fhead"><span class="fno">1</span><span class="frange">00~01장면</span><span class="band">장면 탐험: 의사소통과 매체</span></div><h2>의사소통과 매체: 마음이 건너가는 다리</h2><p class="does">하는 일: 메시지 · 기호 · 텍스트의 구별, 매체의 의미와 기능</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>메시지(전하려는 감정 · 의미) → 기호(문자 · 이모티콘, 사회적 상징체계) → 텍스트(기호를 결합한 결과물)</li><li>매체 = 소통을 이어 주는 도구 · 기술 · 환경 / 의미 넷: 도구나 수단 · 건물이나 시설 · 기기 · 기업</li><li>기능 넷: 정보 수집 및 전달 · 갈등 조정 · 문화 전파 및 전수 · 오락</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">00</span><span class="pl"><small>교과서 12쪽 · 의사소통의 네 낱말</small><span>보고 싶어</span></span></summary><ul><li>전하려는 마음 = 메시지(의미) → 글자 · 이모티콘 = 기호(사회적 상징체계) → 기호를 엮은 결과물 = 텍스트. 텍스트는 기기 · 무선 통신 기술 · 통신 환경의 도움으로 전달된다.</li></ul></details><details><summary><span class="pn">01</span><span class="pl"><small>교과서 12쪽 · 활동 1 · 4</small><span>매체란 무엇일까</span></span></summary><ul><li>매체 = 소통을 이어 주는 도구 · 기술 · 환경. 의미 네 가지: 기록 · 저장하는 도구나 수단 / 건물이나 시설 / 주고받는 기기 / 사회적 의사소통을 맡는 기업. 기능 네 가지: 정보 수집 및 전달 · 갈등 조정 · 문화 전파 및 전수 · 오락.</li></ul></details></div></div></section>
+<section class="frame f2" id="f2"><div class="fhead"><span class="fno">2</span><span class="frange">02~05장면</span><span class="band">장면 탐험: 말 · 기록 · 인쇄</span></div><h2>말 · 기록 · 인쇄: 더 오래, 더 많이</h2><p class="does">하는 일: 음성 · 신체 표현에서 인쇄 텍스트까지</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>음성과 신체 표현: 생략 많음 · 즉각적 상호 작용 ↔ 시간 · 공간의 제약, 변형 · 왜곡</li><li>반구대 암각화: 기록하고 저장하는 방식을 체득 + 돌의 장점 활용</li><li>문자: 같은 의미 + 간단한 형태 → 지식의 저장 · 이동 · 전수, 암기의 속박에서 벗어남</li><li>인쇄술: 짧은 시간에 대량 복사 · 비용 감소 → 문자를 익힌 사람 증가 · 시민 사회 성장</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">02</span><span class="pl"><small>교과서 13쪽 · 음성과 신체 표현</small><span>말과 몸짓</span></span></summary><ul><li>말과 몸짓: 함께 아는 맥락 덕분에 생략이 많고 즉각적인 상호 작용이 활발하다. 그러나 시간 · 공간의 제약 때문에 암기에 의존했고, 옮길수록 변형 · 왜곡되기 쉬웠다. → 외우기 쉬운 형태로 가공 + 새로운 방식 시도.</li></ul></details><details><summary><span class="pn">03</span><span class="pl"><small>교과서 13쪽 · 기록의 시작</small><span>바위에 새긴 그림</span></span></summary><ul><li>반구대 암각화(신석기 시대로 추정, 300여 점): ① 이미 기록하고 저장하는 방식을 체득했고 ② 오랫동안 훼손 없이 전한다는 돌의 장점을 알고 활용했다. 돌은 지금도 표지석 · 묘비로 쓰인다.</li></ul></details><details><summary><span class="pn">04</span><span class="pl"><small>교과서 14쪽 · 문자와 기록 매체</small><span>문자의 등장</span></span></summary><ul><li>기록의 규칙: 같은 의미로 이해 + 간단한 형태 → 문자의 등장 · 발달. 기록 매체: 돌 · 점토판(보관 · 이동의 한계) → 더 가볍고 오래 보존되는 매체. 결과: 지식의 저장 · 이동 · 전수, 암기의 속박에서 벗어나 문명이 점진적으로 발전.</li></ul></details><details><summary><span class="pn">05</span><span class="pl"><small>교과서 14쪽 · 인쇄술과 인쇄 텍스트</small><span>베끼지 말고 찍기</span></span></summary><ul><li>『무구 정광 대다라니경』: 1966년 석가탑에서 발견, 8세기 무렵 목판 인쇄술의 증거. 인쇄 이전(소량 · 비쌈 · 오류) → 이후(짧은 시간에 대량 복사 · 비용 감소). 인쇄 텍스트 확산 → 문자를 익힌 사람 증가, 신문 · 잡지 → 시민 사회 성장.</li></ul></details></div></div></section>
+<section class="frame f3" id="f3"><div class="fhead"><span class="fno">3</span><span class="frange">06~10장면</span><span class="band">장면 탐험: 전기에서 인공 지능까지</span></div><h2>전기에서 인공 지능까지: 더 빨리, 더 넓게, 더 가깝게</h2><p class="does">하는 일: 전기 · 전파 · 인터넷 · 실재감 · 인공 지능</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>전기: 직접 이동하지 않고 실시간으로(모스 부호 → 전화기)</li><li>전파 매체: 본격적인 대중 매체 시대 / 특정 의도의 메시지 확산 우려 → 비판적 수용</li><li>인터넷: 거대한 소통 공동체 / 할 일을 놓침 · 허위 정보 · 집단 극화</li><li>실재감: VR · AR · MR ⊂ XR / 인공 지능: 비인간 소통 주체, 기대 ↔ 우려</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">06</span><span class="pl"><small>교과서 15쪽 · 전기를 이용한 소통</small><span>소식만 달려간다</span></span></summary><ul><li>이전: 달리기 · 비둘기 · 파발마 · 봉화대. 전기 이용: 사람이나 수단이 직접 이동하지 않고 거리의 제약을 극복, 실시간으로 주고받음(전자석 + 모스 부호 → 전화기로 목소리까지).</li></ul></details><details><summary><span class="pn">07</span><span class="pl"><small>교과서 15쪽 · 전파 매체의 등장</small><span>온 나라가 함께 듣다</span></span></summary><ul><li>전파 매체(라디오 · 텔레비전) → 메시지의 전파 범위가 폭발적으로 증가, 본격적인 대중 매체 시대. 좋은 점: 다양한 소식 · 대중문화 · 재난 대처. 우려: 특정 세력의 의도가 담긴 메시지의 막대한 영향 → 의도 · 관점 파악, 비판적 수용 능력.</li></ul></details><details><summary><span class="pn">08</span><span class="pl"><small>교과서 16쪽 · 인터넷과 디지털 기기</small><span>모두가 보내는 시대</span></span></summary><ul><li>인터넷 → 하나의 거대한 소통 공동체(정보 교류 · 지식 생산 · 경제 활동 · 친교 활동). 고민거리: 할 일을 놓침 · 소셜 미디어의 부정적 영향 · 익명의 허위 정보 · 집단 극화와 갈등 → 해결해 나가는 것이 큰 과제.</li></ul></details><details><summary><span class="pn">09</span><span class="pl"><small>교과서 16쪽 · 실재감을 높이는 도전</small><span>바로 앞에 있는 느낌</span></span></summary><ul><li>실재감 = 서로 다른 공간에 있으면서도 같은 공간에 마주 앉은 듯한 느낌. 전화(목소리) → 화상 통신(얼굴 + 목소리, 한계) → VR(가상 환경) · AR(현실 + 가상 이미지) · MR(현실과 가상 결합), 모두 포함하면 XR. 앞으로 실재감이 더 높은 소통이 실현될 것으로 예상.</li></ul></details><details><summary><span class="pn">10</span><span class="pl"><small>교과서 17쪽 · 인공 지능의 발달</small><span>사람이 아닌 상대</span></span></summary><ul><li>인공 지능 = 비인간 소통 주체: 맞춤형 정보 제공, 매체 자료 제작. 기대: 더 높은 수준의 지적 활동에 집중 ↔ 우려: 직업의 기회와 지적 활동 자체의 감소. 약(흉내) · 강(스스로 사고) · 초(인간보다 뛰어남).</li></ul></details></div></div></section>
+<section class="frame f4" id="f4"><div class="fhead"><span class="fno">4</span><span class="frange">11~13장면</span><span class="band">장면 탐험: 공존과 활동</span></div><h2>공존과 활동: 버릴 것이 없는 가방</h2><p class="does">하는 일: 단원의 결론과 활동 3 · 5</p><div class="box sum"><h3>큰 틀 요약</h3><ul><li>변화는 점증적: 기존 것이 사라지지 않고 새것과 영향을 주고받으며 공존</li><li>긍정적 측면 극대화 · 부정적 측면 최소화, 능동적 대응</li><li>활동 3: 비문해 인구 4.5퍼센트(약 200만 명), 60세 이상 14.2퍼센트</li><li>활동 5: 얻은 것(참여 · 사고 확장 · 튀니지 혁명) ↔ 잃어 가는 것(함께 나눌 기회 · 반대 의견)</li></ul></div><div class="box"><h3>장면별로</h3><div class="paras"><details><summary><span class="pn">11</span><span class="pl"><small>교과서 17쪽 · 점증적 변화와 공존</small><span>가방을 열면</span></span></summary><ul><li>매체 의사소통의 변화는 점증적이다: 새로운 매체 의사소통이 등장해도 기존의 것이 사라지지 않고, 서로 영향을 주고받으며 공존한다. → 긍정적 측면은 극대화, 부정적 측면은 최소화하며 능동적으로 대응하고, 두 방식 모두에 관심을 둔다.</li></ul></details><details><summary><span class="pn">12</span><span class="pl"><small>교과서 19쪽 · 활동 3</small><span>글자 앞의 벽</span></span></summary><ul><li>문자를 이용한 소통에서 어려움을 겪는 사람들이 있다: ‘수준 1’ 비문해 인구 4.5퍼센트(약 200만 명), 60세 이상 14.2퍼센트 · 여성 6.4퍼센트. 도움의 예: 화면 해설 음성, 자막, 수어 영상.</li></ul></details><details><summary><span class="pn">13</span><span class="pl"><small>교과서 20~21쪽 · 활동 5</small><span>얻은 것, 잃어 가는 것</span></span></summary><ul><li>얻은 것: 다양한 참여와 사고의 확장(가), 소셜 미디어가 큰 역할을 한 튀니지 민주화 혁명(나). 잃어 가는 것: 같은 프로그램을 보고 생각을 나눌 기회(다), 반대 의견을 들을 기회(라). 올바른 매체 의사소통에 필요한 태도는 스스로 정리해 보자.</li></ul></details></div></div></section>
+
+<div class="two">
+  <div class="box"><h3>꼭 알 개념어</h3><dl><dt>메시지 · 기호 · 텍스트</dt><dd>전하려는 의미 · 그것을 나타내는 표시 · 기호를 결합한 결과물 (00)</dd><dt>매체</dt><dd>소통하도록 이어 주는 각종 도구 · 기술 · 환경 (01)</dd><dt>암각화</dt><dd>바위에 새긴 그림 (03)</dd><dt>전파 매체</dt><dd>라디오 · 텔레비전처럼 전파로 전하는 매체 (07)</dd><dt>비판적 수용</dt><dd>의도나 관점을 따져 보며 받아들임 (07)</dd><dt>소셜 미디어</dt><dd>누구나 정보를 주고받고 친교를 나누며 공동 작업을 할 수 있는 미디어 (08)</dd><dt>집단 극화</dt><dd>비슷한 관점의 사람들끼리 소통하다 더 극단적인 주장을 지지하는 현상 (08)</dd><dt>실재감</dt><dd>다른 공간에 있어도 같은 공간에 마주 앉은 듯한 느낌 (09)</dd><dt>확장 현실(XR)</dt><dd>가상 · 증강 · 혼합 현실을 모두 포함하는 기술 (09)</dd><dt>점증적</dt><dd>조금씩 더해 가는 — 기존 것과 새것의 공존 (11)</dd></dl></div>
+  <div class="box trap"><h3>헷갈리기 쉬운 것</h3><ol><li><span class="x">전하려는 감정이 ‘기호’이다</span><span class="o">감정은 메시지(의미), 기호는 그것을 나타내는 문자 · 이모티콘</span></li><li><span class="x">신문사 같은 기업은 매체로 볼 수 없다</span><span class="o">사회적 의사소통을 전문으로 맡는 기업을 매체로 보기도 한다</span></li><li><span class="x">반구대 암각화는 문자로 쓴 기록이다</span><span class="o">바다 동물과 육지 동물을 나타낸 그림</span></li><li><span class="x">『무구 정광 대다라니경』은 1966년에 인쇄되었다</span><span class="o">1966년은 발견한 해, 8세기 무렵 인쇄술의 증거</span></li><li><span class="x">전화기 다음에 모스 부호 통신이 나왔다</span><span class="o">전자석과 모스 부호가 먼저, 이후 전화기</span></li><li><span class="x">집단 극화는 의견이 가운데로 모이는 현상이다</span><span class="o">더 극단적인 주장을 지지하게 되는 현상</span></li><li><span class="x">증강 현실이 가상 · 혼합 현실을 모두 포함한다</span><span class="o">모두 포함하는 것은 확장 현실(XR)</span></li><li><span class="x">새 매체가 나오면 기존 매체는 사라진다</span><span class="o">점증적으로 더해져 서로 영향을 주고받으며 공존</span></li></ol></div>
+</div>
+<p class="foot">교과서 10~21쪽과 대조해 만든 요약이에요. 시험 답은 교과서 표현으로 확인하세요.</p>
+</div>
+<script>
+const btn=document.getElementById('openAll'),all=[...document.querySelectorAll('.paras details')];
+btn.addEventListener('click',()=>{const open=!all.every(d=>d.open);all.forEach(d=>d.open=open);btn.textContent=open?'장면 요약 모두 접기':'장면 요약 모두 펼치기';});
+</script>
+</body>
+</html>
