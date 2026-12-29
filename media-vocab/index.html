@@ -4,10 +4,10 @@
 <title>매체 의사소통 단어</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
 <style>
-/* Layout: 단 하나. 주제 타일 → 주제(단어마다 O ? X 체크 → 시험 고르기, 아래에 붙은 체크 줄) → 문제(진행 줄 · 물음 · 선지 4 · 다음) → 결과(점수 · 틀린 단어). */
-:root{--bg:#eceff6;--surface:#fff;--ink:#141a2d;--muted:#596181;--line:#d6dbe8;--accent:#7a4bb0;--accent-ink:#fff;--ok:#12805a;--warn:#96610a;--bad:#bf3a31;
+/* Layout: 단 하나. 주제 타일 → 세트 목록(10개씩) → 세트(5단계 표시 · 물음 · 선지 5 또는 쓰기 칸 · 해설 · 다음) → 세트 끝. */
+:root{--bg:#eceff6;--surface:#fff;--ink:#141a2d;--muted:#596181;--line:#d6dbe8;--accent:#7a4bb0;--accent-ink:#fff;--ok:#12805a;--bad:#bf3a31;
  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;--serif:"Nanum Myeongjo","AppleMyungjo",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0e1b;--surface:#121a2e;--ink:#e5e9f5;--muted:#97a0bd;--line:#252e48;--accent:#c09bf0;--accent-ink:#0a0e1b;--ok:#3fcf92;--warn:#ffc04d;--bad:#ff6f61;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0e1b;--surface:#121a2e;--ink:#e5e9f5;--muted:#97a0bd;--line:#252e48;--accent:#c09bf0;--accent-ink:#0a0e1b;--ok:#3fcf92;--bad:#ff6f61;color-scheme:dark}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:680px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
@@ -16,16 +16,8 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 header a{color:var(--muted);font-size:14px;text-decoration:none}header a:hover{text-decoration:underline}
 h1{margin:0;font:800 28px/1.3 var(--serif)}h2{margin:28px 0 8px;font-size:17px}
 p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
-fieldset{margin:0 0 18px;padding:0;border:0}legend{padding:0 0 6px;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}
-.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chips span{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-weight:500}
-.chips input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700}
-.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .main{display:block;width:100%;min-height:52px;margin:0 0 10px;padding:12px 16px;border:1.5px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:18px;font-weight:700}
-.main.sub{background:var(--surface);color:var(--ink);border-color:var(--line);font-size:16px;font-weight:600}.main:disabled{opacity:.45;cursor:default}
-progress{display:block;width:100%;height:8px;margin:0 0 20px;appearance:none;border:0;border-radius:4px;background:var(--line);overflow:hidden}
-progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}
+.main.sub{background:var(--surface);color:var(--ink);border-color:var(--line);font-size:16px;font-weight:600}.link{text-align:center;text-decoration:none}.main:disabled{opacity:.45;cursor:default}
 .ask{margin:0 0 4px;color:var(--accent);font-weight:700}.word{margin:0 0 18px;font:800 32px/1.35 var(--serif)}.word.mean{font:700 22px/1.5 var(--sans)}
 .opt{display:grid;grid-template-columns:30px 1fr;gap:0 6px;width:100%;min-height:52px;margin:0 0 8px;padding:12px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:17px;color:var(--ink)}
 .opt:hover:enabled{border-color:var(--accent)}.opt:disabled{cursor:default}
@@ -36,12 +28,12 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:16px 0}
 .topics a{position:relative;overflow:hidden;display:block;padding:12px 14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
 .topics a:hover{border-color:var(--accent)}.topics b,.topics span{display:block}.topics i{position:absolute;left:0;bottom:0;height:5px;background:var(--accent)}.topics .all{border-color:var(--ok)}.topics .all i{background:var(--ok)}
-.write{display:flex;gap:8px;margin:0 0 10px}.write input,.code input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:18px}
-.write button{flex:none;width:auto;margin:0}.code{display:block;margin:0 0 18px}.code input{display:block;width:100%;margin-top:6px}.half{display:flex;gap:8px}
-.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.marks button{min-height:44px;padding:6px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;font-weight:600}
-.marks button:hover{border-color:var(--accent)}.marks [aria-pressed=true]{color:var(--accent-ink)}.marks [data-m=o][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.marks [data-m=q][aria-pressed=true]{background:var(--warn);border-color:var(--warn)}.marks [data-m=x][aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
-.tally{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px;padding:10px 16px max(10px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
-.tally p{margin:0;font-size:15px;font-weight:600}.nomark .marks{display:none}.tally .main{flex:none;width:auto;margin:0;min-height:44px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.steps li{height:6px;border-radius:3px;background:var(--line)}.steps .past{background:var(--ok)}.steps [aria-current]{background:var(--accent)}
+.sets{display:grid;gap:10px;margin:16px 0;padding:0;list-style:none}.sets a{display:block;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.sets a:hover{border-color:var(--accent)}.sets .fin{border-color:var(--ok)}.sets b{margin-right:8px}.sets em{font-style:normal;font-weight:700;font-size:14px;color:var(--accent)}.sets .fin em{color:var(--ok)}.sets span{display:block}
+.write{display:flex;gap:8px;margin:0 0 10px}.write input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:20px}.write button{flex:none;width:auto;margin:0}
+.cho{margin:0 0 14px;font:700 24px/1.4 var(--sans);letter-spacing:.2em;color:var(--accent)}
 .back{color:var(--accent);font-weight:600;text-decoration:none}
 @media (max-width:480px){.topics{grid-template-columns:1fr 1fr}.topics a{padding:10px 12px 14px}}
 .card{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -55,90 +47,62 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 </div>
 <script src="data.js"></script><script src="quiz.js"></script>
 <script>
-const $=id=>document.getElementById(id),app=$('app'),C='①②③④',KEY='media-vocab',LV={3:'어려움',2:'보통',1:'쉬움'};
+const $=id=>document.getElementById(id),app=$('app'),C='①②③④⑤',KEY='media-vocab';
 let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const M=D.m||={},S=D.s||={},SET=D.set={range:'xq',type:'mix',how:'pick',n:'10',...D.set};   // M[단어 번호] = o 알아 · q 애매해 · x 몰라 · S[단어 번호] = 1 맞힘 · -1 틀림
+const DONE=D.done||={};                                                         // DONE['주제-세트'] = 끝낸 횟수 · D.run = 풀던 세트 {k, r 단계, q 남은 단어 번호, miss 틀린 단어 번호}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
-const inTopic=t=>V.filter(v=>v.t==t),MARK={o:['O','알아'],q:['?','애매해'],x:['X','몰라']},marked=(l,k)=>l.filter(v=>k.includes(M[v.id]||'-')),tally=l=>Object.keys(MARK).map(k=>`${MARK[k][0]} ${marked(l,k).length}`).join(' · '),wrongList=()=>V.filter(v=>S[v.id]===-1);
-const GRADER='';                                                                // 타이핑 채점 서버 주소. API 키는 그 서버에만 있다(여기 쓰면 공개됨). 비어 있으면 스스로 채점한다
-const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),norm=s=>s.replace(/[^가-힣a-z0-9]/gi,'');
-let T=null,topic=null;                                                          // T = 지금 시험 {qs, i, miss, picked} · topic = 고른 주제
-
-/* 주소의 # 뒤가 주제 번호다: 뒤로 가기로 주제 목록에 돌아온다 */
-function home(){T=null;const t=location.hash.slice(1);topic=TOPICS[t]?t:null;$('where').textContent='';topic?topicView():topicsView();scrollTo(0,0)}
-function topicsView(){const w=wrongList().length;
-  app.innerHTML=`<h1>매체 의사소통 단어</h1><p class="muted">주제를 골라 아는 단어를 체크하고 시험을 봐. 체크한 단어 ${marked(V,'oqx').length} / ${V.length} (${tally(V)})</p>
-  ${w?`<button type="button" class="main sub" id="again">틀린 단어만 다시 풀기 (${w}개)</button>`:''}
-  <nav class="topics" aria-label="주제">${Object.entries(TOPICS).map(([t,name])=>{const l=inTopic(t),k=marked(l,'oqx').length,o=marked(l,'o').length;
-    return `<a href="#${t}" class="${o===l.length?'all':''}"><b>${name}</b><span class="muted">${k?tally(l):l.length+'개'}</span><i style="width:${100*k/l.length}%"></i></a>`}).join('')}</nav>
-  <p class="muted">기록은 이 기기에만 남아.</p>`;
-  if(w)$('again').onclick=()=>start(pick(wrongList(),20,S),'mix')}
-const chips=(name,title,list)=>`<fieldset><legend>${title}</legend><div class="chips">${list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${SET[name]===v?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
-const RANGE={xq:'X와 ?',x:'X만',q:'?만',all:'주제 전체'};
-function topicView(){const l=inTopic(topic),scope=k=>k==='all'?l:marked(l,k),ok=()=>scope(SET.range).filter(v=>SET.type==='mix'||canAsk(v,SET.type));
-  app.innerHTML=`<p><a class="back" href="#">← 주제 목록</a></p><h1>${TOPICS[topic]}</h1><p class="muted">뜻이 바로 떠오르면 O, 헷갈리면 ?, 모르면 X. 체크하면 뜻이 나와.</p>
-  ${l.map(v=>card(v,!!M[v.id])).join('')}
-  <h2 id="test" tabindex="-1">체크한 단어로 시험 보기</h2>
-  <form id="f">${chips('range','시험 볼 단어',Object.entries(RANGE))}${chips('type','문제 종류',[['mix','섞어서'],...Object.entries(TYPES)])}${chips('how','답하는 방법',[['pick','고르기'],['write','직접 쓰기']])}${chips('n','문제 수',[['10','10문제'],['20','20문제'],['all','모두']])}
-  ${GRADER?`<label class="code" id="codeL">AI 채점 코드 <span class="muted">선생님께 받은 코드. 없으면 스스로 채점해.</span><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"></label>`:''}
-  <button class="main" id="go"></button></form>
-  <div class="tally"><p id="tally" role="status"></p><button type="button" class="main" id="toTest">시험 보기</button></div>`;
-  const n=()=>SET.n==='all'?ok().length:Math.min(+SET.n,ok().length);
-  app.onmark=()=>{$('tally').textContent=`체크 ${marked(l,'oqx').length}/${l.length} · ${tally(l)}`;
-    for(const k in RANGE)document.querySelector(`[name=range][value=${k}]+span`).textContent=`${RANGE[k]} (${scope(k).length})`;
-    $('go').disabled=!n();$('go').textContent=n()?`시험 보기 (${n()}문제)`:marked(l,'oqx').length?'이 조건에 맞는 단어가 없어':'먼저 단어를 체크해 줘';if(GRADER)$('codeL').hidden=SET.how!=='write'};app.onmark();
-  if(GRADER)$('code').value=D.code||'';
-  $('toTest').onclick=()=>{$('test').scrollIntoView();$('test').focus({preventScroll:true})};
-  $('f').onchange=e=>{if(e.target.id==='code')D.code=e.target.value.trim();else SET[e.target.name]=e.target.value;save();app.onmark()};
-  $('f').onsubmit=e=>{e.preventDefault();start(pick(ok(),n(),S),SET.type)}}
-function mark3(b){const c=b.closest('.card'),id=c.dataset.id,k=b.dataset.m;M[id]===k?delete M[id]:M[id]=k;save();   // 같은 것을 한 번 더 누르면 체크를 지운다
-  c.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',M[id]===x.dataset.m));c.querySelector('.mean3').hidden=false;app.onmark?.()}
-
-function start(words,type){if(!words.length)return home();app.onmark=null;
-  T={i:0,miss:[],picked:null,write:SET.how==='write',w:null,qs:words.map(v=>makeQ(v,type==='mix'?shuffle(Object.keys(TYPES).filter(t=>canAsk(v,t)))[0]:type))};ask()}
-
+const STEP=['뜻 고르기','단어 고르기','비슷한 말 · 반대말 고르기','빈칸 쓰기','직접 쓰기'],WRITE=3,LAST=STEP.length-1;
 const ASK={m2w:'이 뜻을 가진 단어는?',w2m:'이 단어의 뜻은?',syn:'뜻이 비슷한 말은?',ant:'뜻이 반대인 말은?'};
-/* 단어 카드. 체크 전에는 뜻을 가리고(open=false), 시험 뒤에는 늘 보여 준다. 어디서든 체크를 바꿀 수 있다 */
-const card=(v,open)=>`<div class="card" data-id="${v.id}"><p><strong>${v.w}</strong> <span class="muted">교과서 ${v.p.join(', ')}쪽</span></p><div class="mean3" ${open?'':'hidden'}><p>${v.m}</p>${v.syn.length?`<p class="muted">비슷한 말: ${v.syn.join(', ')}</p>`:''}${v.ant.length?`<p class="muted">반대말: ${v.ant.join(', ')}</p>`:''}</div>
-  <div class="marks" role="group" aria-label="${v.w} 체크">${Object.entries(MARK).map(([k,[s,name]])=>`<button type="button" data-m="${k}" aria-pressed="${M[v.id]===k}">${s} ${name}</button>`).join('')}</div></div>`,info=v=>card(v,true);
-function ask(){if(T.write)return askWrite();const q=T.qs[T.i],n=T.qs.length,p=T.picked,done=p!==null;$('where').textContent=`${T.i+1} / ${n}`;
-  app.innerHTML=`<progress max="${n}" value="${T.i+done}" aria-label="진행"></progress><p class="ask">${ASK[q.type]}</p><p class="word ${q.type==='m2w'?'mean':''}" id="word" tabindex="-1">${q.type==='m2w'?q.v.m:q.v.w}</p>`
-  +q.opts.map((o,i)=>`<button type="button" class="opt ${done?(o.ok?'ok':i===p?'no':''):''}" data-o="${i}" ${done?'disabled':''}><span>${C[i]}</span><span>${o.t}${done&&(o.ok||i===p)?` <b>${o.ok?'정답':'내가 고른 답'}</b>`:''}</span>${done&&!o.ok?`<small>${o.ex}</small>`:''}</button>`).join('')
-  +(done?`<p class="res ${q.opts[p].ok?'ok':'no'}" role="status">${q.opts[p].ok?'맞았어!':'아쉬워. 정답은 '+C[q.opts.findIndex(o=>o.ok)]}</p>${info(q.v)}<button type="button" class="main" id="next">${T.i+1<n?'다음 문제':'결과 보기'}</button>`:'')
-  +(done&&T.i+1===n?'':'<button type="button" class="main sub" id="quit">그만 풀고 결과 보기</button>');
-  if(done){$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}else{scrollTo(0,0);$('word').focus({preventScroll:true})}}
-/* 직접 쓰기. T.w = {text, state: wait 채점 중 · self 스스로 채점 · done, verdict, feedback} */
-const PUT={m2w:'이 뜻을 가진 단어를 써 봐',w2m:'이 단어의 뜻을 내 말로 써 봐',syn:'뜻이 비슷한 말을 써 봐',ant:'뜻이 반대인 말을 써 봐'},SAY={right:'맞았어!',close:'거의 맞았어. 한 번 더 볼 단어로 남겨 둘게.',wrong:'아쉬워.'};
-const accept=q=>({m2w:[q.v.w,...q.v.syn],w2m:[q.v.m],syn:q.v.syn,ant:q.v.ant})[q.type];
-function askWrite(){const q=T.qs[T.i],n=T.qs.length,w=T.w,done=w?.state==='done';$('where').textContent=`${T.i+1} / ${n}`;
-  app.innerHTML=`<progress max="${n}" value="${T.i+done}" aria-label="진행"></progress><p class="ask" id="lab">${PUT[q.type]}</p><p class="word ${q.type==='m2w'?'mean':''}">${q.type==='m2w'?q.v.m:q.v.w}</p>`
-  +(w?`<div class="card"><p class="muted">내가 쓴 답</p><p><strong>${esc(w.text)}</strong></p></div>`:`<form class="write" id="wf"><input id="ans" aria-labelledby="lab" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="main">확인</button></form><button type="button" class="main sub" id="skip">모르겠어</button>`)
-  +(w?.state==='wait'?'<p class="res" role="status">채점하고 있어…</p>':'')
-  +(w?.state==='self'?`<p class="res" role="status">${w.feedback||''}아래 답과 견주어 스스로 채점해 봐.</p><div class="nomark">${info(q.v)}</div><div class="half"><button type="button" class="main" id="me1">맞았어</button><button type="button" class="main sub" id="me0">틀렸어</button></div>`:'')
-  +(done?`<p class="res ${w.verdict==='right'?'ok':'no'}" role="status">${SAY[w.verdict]}</p>${w.feedback?`<p>${esc(w.feedback)}</p>`:''}${info(q.v)}<button type="button" class="main" id="next">${T.i+1<n?'다음 문제':'결과 보기'}</button>`:'')
-  +(done&&T.i+1===n?'':'<button type="button" class="main sub" id="quit">그만 풀고 결과 보기</button>');
-  if(!w){$('wf').onsubmit=e=>{e.preventDefault();check($('ans').value.trim())};$('skip').onclick=()=>mark('wrong','','모르겠어');$('ans').focus()}
-  if(w?.state==='self'){$('me1').onclick=()=>mark('right');$('me0').onclick=()=>mark('wrong')}
-  if(done)$('next').focus()}
-function mark(verdict,feedback='',text=T.w?.text){if(T.picked!==null)return;const v=T.qs[T.i].v;T.picked=0;T.w={text,state:'done',verdict,feedback};S[v.id]=verdict==='right'?1:-1;if(verdict!=='right')T.miss.push(v);save();askWrite()}
-async function check(text){const q=T.qs[T.i],a=norm(text);if(!a)return;
-  if(accept(q).some(x=>norm(x)===a))return mark('right','',text);
-  if(q.type!=='m2w'&&a===norm(q.v.w))return mark('wrong','문제에 나온 단어를 그대로 썼어.',text);
-  const mine=T.w={text,state:GRADER&&D.code?'wait':'self'};askWrite();if(mine.state==='self')return;
-  let r;try{r=await(await fetch(GRADER,{method:'POST',body:JSON.stringify({code:D.code,id:q.v.id,type:q.type,answer:text}),signal:AbortSignal.timeout(25000)})).json()}catch{r={}}
-  if(T?.w!==mine)return;                                                        // 채점을 기다리다 그만뒀다
-  if(r.ok&&SAY[r.verdict])return mark(r.verdict,String(r.feedback),text);
-  mine.state='self';mine.feedback={BAD_CODE:'채점 코드가 맞지 않아. ',DAILY_CAP:'오늘 AI 채점 횟수를 다 썼어. ',SLOW_DOWN:'너무 빨리 풀었어. '}[r.error]||'지금은 AI 채점이 안 돼. ';askWrite()}
-function answer(i){if(!T||T.write||T.picked!==null||!T.qs[T.i].opts[i])return;const q=T.qs[T.i];T.picked=i;S[q.v.id]=q.opts[i].ok?1:-1;if(!q.opts[i].ok)T.miss.push(q.v);save();ask()}
-function next(){if(T.i+1>=T.qs.length)return result();T.i++;T.picked=T.w=null;ask()}
-function result(){const n=T.i+(T.picked!==null),miss=T.miss;if(!n)return home();T=null;$('where').textContent='';
-  app.innerHTML=`<h1 tabindex="-1" id="rh">시험 결과</h1><p class="score">${n-miss.length} / ${n}</p><p class="muted">${miss.length?`틀린 단어 ${miss.length}개를 보고 다시 풀어 봐.`:'전부 맞았어!'}</p>
-  ${miss.length?'<button type="button" class="main" id="retry">방금 틀린 단어 다시 풀기</button>':''}<button type="button" class="main ${miss.length?'sub':''}" id="home">${topic?'이 주제로 돌아가기':'주제 고르기'}</button>
-  ${miss.length?'<h2>틀린 단어</h2>'+miss.map(info).join(''):''}`;
-  if(miss.length)$('retry').onclick=()=>start(shuffle(miss),'mix');$('home').onclick=home;scrollTo(0,0);$('rh').focus({preventScroll:true})}
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)mark3(b);else if(b.dataset.o)answer(+b.dataset.o);else if(b.id==='next')next();else if(b.id==='quit')result()});
-addEventListener('keydown',e=>{if(T&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&'1234'.includes(e.key))answer(+e.key-1)});
-onhashchange=home;home();
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),byId=new Map(V.map(v=>[v.id,v]));
+const info=v=>`<div class="card"><p><strong>${v.w}</strong> <span class="muted">교과서 ${v.p.join(', ')}쪽</span></p><p>${v.m}</p>${v.syn.length?`<p class="muted">비슷한 말: ${v.syn.join(', ')}</p>`:''}${v.ant.length?`<p class="muted">반대말: ${v.ant.join(', ')}</p>`:''}</div>`;
+let R=null,words=[],Q=null,shown=null;                                          // R = D.run · words = 이 세트 단어 · Q = 지금 문제 · shown = 채점 결과 {ok, i 고른 선지, text 쓴 답}
+
+/* 주소: # 주제 목록 · #16 세트 목록 · #16-2 세트 풀기. 뒤로 가기로 한 단계씩 나온다 */
+function route(){const [t,i]=location.hash.slice(1).split('-'),sets=TOPICS[t]?setsOf(t):[];R=Q=shown=null;$('where').textContent='';
+  sets[i]?openSet(t+'-'+i,sets[i]):TOPICS[t]?topicView(t,sets):topicsView();scrollTo(0,0)}
+function topicsView(){const run=D.run&&byId.has(D.run.q[0])?D.run.k:null,[t0,i0]=(run||'').split('-');
+  app.innerHTML=`<h1>매체 의사소통 단어</h1><p class="muted">주제를 고르고 10개씩 익혀 봐. 고르기로 세 번 연습하고, 빈칸을 채워 쓴 다음, 직접 써서 끝내.</p>
+  ${run?`<a class="main link" href="#${run}">이어서 풀기: ${TOPICS[t0]} ${+i0+1}세트</a>`:''}
+  <nav class="topics" aria-label="주제">${Object.entries(TOPICS).map(([t,name])=>{const n=setsOf(t).length,k=Array.from({length:n},(_,i)=>DONE[t+'-'+i]).filter(Boolean).length;
+    return `<a href="#${t}" class="${k===n?'all':''}"><b>${name}</b><span class="muted">${k?`${k} / ${n}세트 끝냄`:n+'세트'}</span><i style="width:${100*k/n}%"></i></a>`}).join('')}</nav>
+  <p class="muted">기록은 이 기기에만 남아.</p>`}
+function topicView(t,sets){app.innerHTML=`<p><a class="back" href="#">← 주제 목록</a></p><h1>${TOPICS[t]}</h1><ol class="sets">${sets.map((s,i)=>{const k=t+'-'+i,n=DONE[k],now=D.run?.k===k;
+    return `<li><a href="#${k}" class="${n?'fin':''}"><b>${i+1}세트</b><em>${now?'풀던 중':n?`끝냄 ${n}번`:''}</em><span class="muted">${s.map(v=>v.w).join(', ')}</span></a></li>`}).join('')}</ol>`}
+
+const newRound=()=>shuffle(words.map(v=>v.id));
+function openSet(k,list){words=list;const run=D.run,ids=new Set(list.map(v=>v.id));
+  if(!(run?.k===k&&run.q.length&&run.q.every(id=>ids.has(id))&&STEP[run.r]))D.run={k,r:0,q:newRound(),miss:[]};R=D.run;save();ask()}
+function ask(){const v=byId.get(R.q[0]);shown=null;
+  const extra=['syn','ant'].filter(t=>canAsk(v,t));                             // 비슷한 말 · 반대말이 없는 단어는 뜻 고르기를 한 번 더
+  Q=R.r>=WRITE?{v,type:'write',open:R.r===LAST?0:Math.min(1,hintMax(v.w)-1),helped:false}:makeQ(v,R.r===0?'w2m':R.r===1?'m2w':shuffle(extra)[0]||'w2m');draw();scrollTo(0,0)}
+function draw(note=''){const {v,type}=Q,s=shown,n=R.q.length;$('where').textContent=`${TOPICS[v.t]} ${+R.k.split('-')[1]+1}세트`;
+  app.innerHTML=`<ol class="steps">${STEP.map((x,i)=>`<li class="${i<R.r?'past':''}" ${i===R.r?'aria-current="step"':''} aria-label="${i+1}단계 ${x}"></li>`).join('')}</ol>
+  <p class="muted">${R.r+1}단계 ${STEP[R.r]} · 남은 단어 ${n}개</p>`
+  +(type==='write'?`<p class="ask" id="lab">뜻을 보고 단어를 써 봐</p><p class="word mean">${v.m}</p><p class="cho" id="cho">${s?v.w:hint(v.w,Q.open)}</p>`
+    +(s?`<div class="card"><p class="muted">내가 쓴 답</p><p><strong>${esc(s.text)}</strong></p></div>`:`<form class="write" id="wf"><input id="ans" aria-labelledby="lab" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="main">확인</button></form><p class="ask" role="status">${note}</p><button type="button" class="main sub" id="skip">${Q.open+1<hintMax(v.w)?'한 글자 더 보기':'답 보기'}</button>`)
+   :`<p class="ask">${ASK[type]}</p><p class="word ${type==='m2w'?'mean':''}" id="word" tabindex="-1">${type==='m2w'?v.m:v.w}</p>`
+    +Q.opts.map((o,i)=>`<button type="button" class="opt ${s?(o.ok?'ok':i===s.i?'no':''):''}" data-o="${i}" ${s?'disabled':''}><span>${C[i]}</span><span>${o.t}${s&&(o.ok||i===s.i)?` <b>${o.ok?'정답':'내가 고른 답'}</b>`:''}</span>${s&&!o.ok?`<small>${o.ex}</small>`:''}</button>`).join(''))
+  +(s?`<p class="res ${s.ok||s.help?'ok':'no'}" role="status">${s.help?'맞았어! 이번엔 도움을 받았으니 조금 뒤에 한 번 더 써 보자.':s.ok?'맞았어!':`괜찮아. ${type==='write'?`답은 ‘${v.w}’`:`정답은 ${C[Q.opts.findIndex(o=>o.ok)]}`}. 이 단어는 조금 뒤에 다시 나와.`}</p>${info(v)}<button type="button" class="main" id="next">${s.ok&&n===1?(R.r===LAST?'세트 끝내기':`${R.r+2}단계로`):'다음'}</button>`:'');
+  if(s){$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}
+  else if(type==='write'){$('wf').onsubmit=e=>{e.preventDefault();write($('ans').value)};$('ans').focus()}else $('word').focus({preventScroll:true})}
+function grade(ok,more){if(!Q||shown)return;shown={ok,...more};if(!ok&&!R.miss.includes(Q.v.id))R.miss.push(Q.v.id);save();draw()}
+function write(text){if(!norm(text))return;const g=checkWrite(Q.v,text);
+  if(g==='near')return draw(`‘${esc(text.trim())}’도 비슷한 말이야. 초성에 맞는 단어로 다시 써 봐.`);
+  if(g==='right')return grade(!(Q.helped&&R.r===LAST),{text:text.trim(),help:Q.helped&&R.r===LAST});     // 마지막 단계는 도움 없이 써야 끝난다
+  help(text.trim(),`‘${esc(text.trim())}’ 말고 다른 단어야. 한 글자 더 보여 줄게.`)}
+/* 틀리거나 막히면 한 글자씩 연다. 다 열리면 답을 보여 주고 뒤로 보낸다 */
+function help(text,note=''){Q.open++;Q.helped=true;Q.open>=hintMax(Q.v.w)?grade(false,{text:text||'모르겠어'}):draw(note)}
+/* 맞히면 줄에서 빼고, 틀리면 맨 뒤로 보낸다. 줄이 비어야 다음 단계로 간다 */
+function next(){if(!shown)return;const id=R.q.shift();if(!shown.ok)R.q.push(id);
+  if(!R.q.length){if(R.r===LAST)return finish();R.r++;R.q=newRound()}save();ask()}
+function finish(){const k=R.k,[t,i]=k.split('-'),miss=R.miss.map(id=>byId.get(id)),n=words.length,more=setsOf(t).length>+i+1;DONE[k]=(DONE[k]||0)+1;D.run=null;R=Q=shown=null;save();$('where').textContent='';
+  app.innerHTML=`<h1 tabindex="-1" id="rh">세트 끝!</h1><p class="score">${n}개 모두 썼어</p><p class="muted">한 번도 안 틀린 단어 ${n-miss.length}개${miss.length?` · 틀린 적 있는 단어 ${miss.length}개`:''}</p>
+  ${more?`<a class="main link" href="#${t}-${+i+1}">다음 세트</a>`:''}<button type="button" class="main sub" id="redo">이 세트 한 번 더</button><a class="main sub link" href="#${t}">세트 목록</a>
+  ${miss.length?'<h2>틀린 적 있는 단어</h2>'+miss.map(info).join(''):''}`;
+  $('redo').onclick=route;scrollTo(0,0);$('rh').focus({preventScroll:true})}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o)grade(!!Q.opts[b.dataset.o].ok,{i:+b.dataset.o});else if(b.id==='next')next();else if(b.id==='skip')help('')});
+addEventListener('keydown',e=>{const i='12345'.indexOf(e.key);if(Q?.opts&&!shown&&i>=0&&e.key.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey)grade(!!Q.opts[i].ok,{i})});
+onhashchange=route;route();
 </script>
 </body>
 </html>

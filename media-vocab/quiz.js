@@ -26,13 +26,23 @@ function wrongs(v,ans,n,r){const a=stem(v.w),b=stem(ans),ban=new Set([...near(a)
 
 function makeQ(v,type,r=Math.random){let opts;
   if(type==='m2w'||type==='w2m'){const f=type==='m2w'?c=>({t:c.w,ex:c.m}):c=>({t:c.m,ex:c.w});
-    opts=[{...f(v),ok:1},...wrongs(v,v.w,3,r).map(f)]}
+    opts=[{...f(v),ok:1},...wrongs(v,v.w,4,r).map(f)]}
   else{const ans=shuffle(answers(v,type),r)[0],flip=type==='syn'?'ant':'syn';
     // 반대 관계인 말을 함정으로 하나 넣는다
     const trap=shuffle(answers(v,flip),r).find(x=>kind(x)===kind(ans)&&!(LINK.get(stem(ans))||new Set).has(stem(x)));
     opts=[{t:ans,ex:`‘${v.w}’의 ${TYPES[type]}`,ok:1},...(trap?[{t:trap,ex:`이건 ‘${v.w}’의 ${TYPES[flip]}이야`}]:[]),
-      ...wrongs(v,ans,trap?4:3,r).filter(c=>c.w!==trap).slice(0,trap?2:3).map(c=>({t:c.w,ex:c.m}))]}
+      ...wrongs(v,ans,trap?5:4,r).filter(c=>c.w!==trap).slice(0,trap?3:4).map(c=>({t:c.w,ex:c.m}))]}
   return {v,type,opts:shuffle(opts,r)}}
 
-/* 아직 못 맞힌 단어를 먼저 낸다. S[번호] = 1 맞힘 · -1 틀림 */
-const pick=(pool,n,S,r)=>shuffle(pool,r).sort((a,b)=>(S[a.id]===1)-(S[b.id]===1)).slice(0,n);
+/* 주제 하나를 10개 안팎(9~11개)으로 고르게 나눈다: 끝에 한두 개짜리 세트가 남지 않게 */
+const setsOf=t=>{const l=V.filter(v=>v.t==t),n=Math.round(l.length/10);return Array.from({length:n},(_,i)=>l.slice(Math.round(i*l.length/n),Math.round((i+1)*l.length/n)))};
+
+/* 뜻만 보고 쓰면 비슷한 말도 답이 되므로 초성을 같이 보여 준다 */
+const cho=w=>[...w].map(c=>/[가-힣]/.test(c)?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor((c.charCodeAt()-44032)/588)]:c).join('');
+/* 쓰기 힌트: 앞에서 k글자는 그대로, 나머지는 초성. 끝의 '하다' · '다'는 늘 보여 준다 */
+const hintMax=w=>[...stem(w)].filter(c=>c!==' ').length;                        // 이만큼 열면 답이 다 보인다
+const hint=(w,k)=>{const s=stem(w);return [...s].map(c=>c===' '?c:k-->0?c:cho(c)).join('')+w.slice(s.length)};
+const norm=s=>s.normalize('NFC').replace(/[^가-힣a-z0-9]/gi,'');
+/* 쓴 답: right 맞음 · near 비슷한 말이지만 초성이 다름(다시 쓰게 한다) · wrong */
+function checkWrite(v,text){const a=norm(text);if(a===norm(v.w))return 'right';
+  const s=v.syn.find(x=>norm(x)===a);return !s?'wrong':cho(norm(s))===cho(norm(v.w))?'right':'near'}
