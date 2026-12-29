@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>단어 시험 · 매체 의사소통</title>
+<title>매체 의사소통 단어</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
 <style>
-/* Layout: 한 줄 단 하나. 고르기(범위 → 시작) → 문제(진행 줄 · 물음 · 선지 4 · 다음) → 결과(점수 · 틀린 단어). */
+/* Layout: 단 하나. 주제 타일 → 주제(시험 고르기 · 단어 모아 보기) → 문제(진행 줄 · 물음 · 선지 4 · 다음) → 결과(점수 · 틀린 단어). */
 :root{--bg:#eceff6;--surface:#fff;--ink:#141a2d;--muted:#596181;--line:#d6dbe8;--accent:#7a4bb0;--accent-ink:#fff;--ok:#12805a;--bad:#bf3a31;
  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;--serif:"Nanum Myeongjo","AppleMyungjo",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#0a0e1b;--surface:#121a2e;--ink:#e5e9f5;--muted:#97a0bd;--line:#252e48;--accent:#c09bf0;--accent-ink:#0a0e1b;--ok:#3fcf92;--bad:#ff6f61;color-scheme:dark}}
@@ -33,6 +33,11 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
 .opt b{font-size:13px}.opt.ok b{color:var(--ok)}.opt.no b{color:var(--bad)}
 .res{margin:14px 0 8px;font-size:18px;font-weight:700}.res.ok{color:var(--ok)}.res.no{color:var(--bad)}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:16px 0}
+.topics a{position:relative;overflow:hidden;display:block;padding:12px 14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.topics a:hover{border-color:var(--accent)}.topics b,.topics span{display:block}.topics i{position:absolute;left:0;bottom:0;height:5px;background:var(--accent)}.topics .all{border-color:var(--ok)}.topics .all i{background:var(--ok)}
+.back{color:var(--accent);font-weight:600;text-decoration:none}
+@media (max-width:480px){.topics{grid-template-columns:1fr 1fr}.topics a{padding:10px 12px 14px}}
 .card{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .card p{margin:0}.card strong{font-size:18px}.score{margin:0;font:800 44px/1.2 var(--serif)}
 </style>
@@ -46,28 +51,28 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 <script>
 const $=id=>document.getElementById(id),app=$('app'),C='①②③④',KEY='media-vocab',LV={3:'어려움',2:'보통',1:'쉬움'};
 let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const S=D.s||={},SET=D.set={u:'0',lv:'0',type:'mix',n:'20',...D.set};          // S[단어 번호] = 1 맞힘 · -1 틀림
+const S=D.s||={},SET=D.set={type:'mix',n:'10',...D.set};                          // S[단어 번호] = 1 맞힘 · -1 틀림
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
-const pool=()=>V.filter(v=>(SET.u==='0'||v.u==SET.u)&&(SET.lv==='0'||v.lv==SET.lv)&&(SET.type==='mix'||canAsk(v,SET.type)));
-const wrongList=()=>V.filter(v=>S[v.id]===-1);
-let T=null;                                                                    // 지금 시험 {qs, i, miss, picked}
+const inTopic=t=>V.filter(v=>v.t==t),known=l=>l.filter(v=>S[v.id]===1).length,wrongList=()=>V.filter(v=>S[v.id]===-1);
+let T=null,topic=null;                                                          // T = 지금 시험 {qs, i, miss, picked} · topic = 고른 주제
 
+/* 주소의 # 뒤가 주제 번호다: 뒤로 가기로 주제 목록에 돌아온다 */
+function home(){T=null;const t=location.hash.slice(1);topic=TOPICS[t]?t:null;$('where').textContent='';topic?topicView():topicsView();scrollTo(0,0)}
+function topicsView(){const w=wrongList().length;
+  app.innerHTML=`<h1>매체 의사소통 단어</h1><p class="muted">주제를 고르면 단어를 모아 보고 시험도 볼 수 있어. 맞힌 단어 ${known(V)} / ${V.length}</p>
+  ${w?`<button type="button" class="main sub" id="again">틀린 단어만 다시 풀기 (${w}개)</button>`:''}
+  <nav class="topics" aria-label="주제">${Object.entries(TOPICS).map(([t,name])=>{const l=inTopic(t),k=known(l);
+    return `<a href="#${t}" class="${k===l.length?'all':''}"><b>${name}</b><span class="muted">${k?`맞힌 단어 ${k} / ${l.length}`:l.length+'개'}</span><i style="width:${100*k/l.length}%"></i></a>`}).join('')}</nav>
+  <p class="muted">기록은 이 기기에만 남아.</p>`;
+  if(w)$('again').onclick=()=>start(pick(wrongList(),20,S),'mix')}
 const chips=(name,title,list)=>`<fieldset><legend>${title}</legend><div class="chips">${list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${SET[name]===v?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
-function home(){T=null;$('where').textContent='';
-  app.innerHTML=`<h1>매체 의사소통 단어 시험</h1><p class="muted">맞힌 단어 ${V.filter(v=>S[v.id]===1).length}개 · 틀린 단어 ${wrongList().length}개 · 전체 ${V.length}개</p>
-  <form id="f">${chips('u','단원',[['0','전체'],...Object.keys(UNITS).map(u=>[u,u+'단원'])])}
-  <p class="muted" id="uname"></p>
-  ${chips('lv','난이도',[['0','전체'],['3','어려움'],['2','보통'],['1','쉬움']])}
-  ${chips('type','문제 종류',[['mix','섞어서'],...Object.entries(TYPES)])}
-  ${chips('n','문제 수',[['10','10문제'],['20','20문제'],['40','40문제']])}
-  <button class="main" id="go"></button></form>
-  <button type="button" class="main sub" id="again" ${wrongList().length?'':'disabled'}>틀린 단어만 다시 풀기 (${wrongList().length}개)</button>
-  <p class="muted">안 풀었거나 틀린 단어가 먼저 나와. 기록은 이 기기에만 남아.</p>`;
-  const show=()=>{const p=pool(),left=p.filter(v=>S[v.id]!==1).length;$('uname').textContent=UNITS[SET.u]||'';$('uname').hidden=!UNITS[SET.u];
-    $('go').textContent=`시험 시작 (남은 단어 ${left}개)`;$('go').disabled=!p.length};show();
+function topicView(){const l=inTopic(topic),ok=()=>l.filter(v=>SET.type==='mix'||canAsk(v,SET.type));
+  app.innerHTML=`<p><a class="back" href="#">← 주제 목록</a></p><h1>${TOPICS[topic]}</h1><p class="muted">단어 ${l.length}개 · 맞힌 단어 ${known(l)}개</p>
+  <form id="f">${chips('type','문제 종류',[['mix','섞어서'],...Object.entries(TYPES)])}${chips('n','문제 수',[['10','10문제'],['20','20문제'],['all','전부']])}
+  <button class="main" id="go"></button></form><h2>단어 모아 보기</h2>${l.map(info).join('')}`;
+  const n=()=>SET.n==='all'?ok().length:Math.min(+SET.n,ok().length),show=()=>{$('go').textContent=`시험 보기 (${n()}문제)`};show();
   $('f').onchange=e=>{SET[e.target.name]=e.target.value;save();show()};
-  $('f').onsubmit=e=>{e.preventDefault();start(pick(pool(),+SET.n,S),SET.type)};
-  $('again').onclick=()=>start(pick(wrongList(),+SET.n,S),'mix');scrollTo(0,0)}
+  $('f').onsubmit=e=>{e.preventDefault();start(pick(ok(),n(),S),SET.type)}}
 
 function start(words,type){if(!words.length)return home();
   T={i:0,miss:[],picked:null,qs:words.map(v=>makeQ(v,type==='mix'?shuffle(Object.keys(TYPES).filter(t=>canAsk(v,t)))[0]:type))};ask()}
@@ -84,12 +89,12 @@ function answer(i){if(!T||T.picked!==null||!T.qs[T.i].opts[i])return;const q=T.q
 function next(){if(T.i+1>=T.qs.length)return result();T.i++;T.picked=null;ask()}
 function result(){const n=T.i+(T.picked!==null),miss=T.miss;if(!n)return home();T=null;$('where').textContent='';
   app.innerHTML=`<h1 tabindex="-1" id="rh">시험 결과</h1><p class="score">${n-miss.length} / ${n}</p><p class="muted">${miss.length?`틀린 단어 ${miss.length}개를 보고 다시 풀어 봐.`:'전부 맞았어!'}</p>
-  ${miss.length?'<button type="button" class="main" id="retry">방금 틀린 단어 다시 풀기</button>':''}<button type="button" class="main ${miss.length?'sub':''}" id="home">새 시험 고르기</button>
+  ${miss.length?'<button type="button" class="main" id="retry">방금 틀린 단어 다시 풀기</button>':''}<button type="button" class="main ${miss.length?'sub':''}" id="home">${topic?'이 주제로 돌아가기':'주제 고르기'}</button>
   ${miss.length?'<h2>틀린 단어</h2>'+miss.map(info).join(''):''}`;
   if(miss.length)$('retry').onclick=()=>start(shuffle(miss),'mix');$('home').onclick=home;scrollTo(0,0);$('rh').focus({preventScroll:true})}
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o)answer(+b.dataset.o);else if(b.id==='next')next();else if(b.id==='quit')result()});
 addEventListener('keydown',e=>{if(T&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&'1234'.includes(e.key))answer(+e.key-1)});
-home();
+onhashchange=home;home();
 </script>
 </body>
 </html>
